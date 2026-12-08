@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌎 Códigos gestuales e iconográficos de Guatemala</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Comic Neue', 'Segoe UI', cursive, sans-serif; }
+body { background: linear-gradient(145deg, #f9e7b2 0%, #f5d98f 100%); min-height: 100vh; padding: 1.5rem 1rem 3rem; display: flex; flex-direction: column; align-items: center; position: relative; overflow-x: hidden; }
+.brillito-fondo { position: fixed; font-size: 1.5rem; z-index: 1; pointer-events: none; animation: brillarFlotando 4s infinite ease-in-out; filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.9)); }
+.brillito-fondo:nth-child(1) { top: 8%; left: 5%; animation-delay: 0s; }
+.brillito-fondo:nth-child(2) { top: 15%; left: 90%; animation-delay: 0.5s; font-size: 1.8rem; }
+.brillito-fondo:nth-child(3) { top: 30%; left: 3%; animation-delay: 1s; }
+.brillito-fondo:nth-child(4) { top: 45%; left: 95%; animation-delay: 1.5s; font-size: 2rem; }
+.brillito-fondo:nth-child(5) { top: 60%; left: 8%; animation-delay: 2s; }
+.brillito-fondo:nth-child(6) { top: 75%; left: 92%; animation-delay: 2.5s; font-size: 1.3rem; }
+@keyframes brillarFlotando { 0%, 100% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0.4; } 50% { transform: translateY(-25px) rotate(180deg) scale(1.4); opacity: 1; } }
+.cloud { position: absolute; background: #ffffff; border-radius: 1000px; box-shadow: 0 8px 20px rgba(255, 255, 200, 0.5); z-index: 0; pointer-events: none; animation: floatCloud 20s infinite alternate ease-in-out; }
+.cloud::before, .cloud::after { content: ''; position: absolute; background: inherit; border-radius: 50%; }
+.cloud1 { width: 140px; height: 60px; top: 30px; left: 5%; }
+.cloud1::before { width: 70px; height: 70px; top: -30px; left: 15px; }
+.cloud1::after { width: 90px; height: 90px; top: -45px; left: 50px; }
+.cloud2 { width: 180px; height: 70px; bottom: 50px; right: 3%; animation-delay: 3s;}
+.cloud2::before { width: 90px; height: 90px; top: -40px; left: 20px; }
+.cloud2::after { width: 110px; height: 110px; top: -55px; left: 70px; }
+.cloud3 { width: 120px; height: 50px; top: 200px; right: 10%; animation-delay: 5s;}
+.cloud3::before { width: 60px; height: 60px; top: -25px; left: 15px; }
+.cloud3::after { width: 80px; height: 80px; top: -40px; left: 45px; }
+@keyframes floatCloud { 0% { transform: translateX(0) translateY(0); } 100% { transform: translateX(40px) translateY(-10px); } }
+.main-title { font-size: 2.8rem; text-align: center; color: #6b3f1f; text-shadow: 5px 5px 0 #f0c674, 8px 8px 0 rgba(0,0,0,0.1); margin-bottom: 0.5rem; z-index: 2; letter-spacing: 2px; line-height: 1.2; animation: titlePulse 3s infinite ease-in-out; margin-top: 1rem; }
+@keyframes titlePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+.subhead { font-size: 1.5rem; background: #fff6e0; display: inline-block; padding: 0.5rem 1.8rem; border-radius: 60px; box-shadow: 0 6px 0 #b38b5b; color: #4a2c12; margin-bottom: 2rem; z-index: 2; border: 3px solid #d4a373; font-weight: bold; animation: subheadBounce 2s infinite ease-in-out; }
+@keyframes subheadBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.cards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; max-width: 1100px; width: 100%; z-index: 2; margin-bottom: 3rem; justify-items: center; padding: 0 1rem; }
+.card { width: 100%; max-width: 240px; background: #fffcf0; border-radius: 30px; padding: 1.5rem 1rem 1.2rem; box-shadow: 0 10px 0 #a57c52, 0 12px 20px rgba(0,0,0,0.2); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; border: 4px solid #e6c28b; position: relative; animation: cardFloat 4s infinite ease-in-out; min-height: 230px; }
+.card:nth-child(odd) { animation-delay: 0.5s; }
+.card:nth-child(even) { animation-delay: 1.2s; }
+@keyframes cardFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.card:hover { transform: translateY(-10px) scale(1.04); box-shadow: 0 16px 0 #a57c52, 0 20px 25px rgba(0,0,0,0.2); }
+.card:active { transform: translateY(2px); box-shadow: 0 6px 0 #a57c52; }
+.card-icon { font-size: 3.8rem; margin-bottom: 0.6rem; text-shadow: 3px 3px 0 #e9c891; animation: iconWiggle 3s infinite ease-in-out; }
+@keyframes iconWiggle { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+.card:hover .card-icon { transform: scale(1.15) rotate(5deg); }
+.card h3 { font-size: 1.2rem; color: #4a2c12; text-align: center; background: #faeac9; padding: 0.4rem 0.6rem; border-radius: 25px; width: 100%; border: 2px dashed #b38b5b; margin-top: 0.2rem; font-weight: bold; line-height: 1.2; }
+.card p { font-size: 0.9rem; color: #684f31; text-align: center; margin-top: 0.6rem; font-weight: 600; padding: 0 0.3rem; line-height: 1.3; }
+.card:nth-child(1) .card-icon { color: #c44536; }
+.card:nth-child(2) .card-icon { color: #2e6b4b; }
+.card:nth-child(3) .card-icon { color: #b5651d; }
+.card:nth-child(4) .card-icon { color: #1f6e8c; }
+.card:nth-child(5) .card-icon { color: #8e44ad; }
+.card:nth-child(6) .card-icon { color: #d4a017; }
+.card:nth-child(7) .card-icon { color: #e07c3c; }
+.card:nth-child(8) .card-icon { color: #16a085; }
+.card:nth-child(9) .card-icon { color: #9b59b6; }
+.card:nth-child(10) .card-icon { color: #e74c3c; }
+.card:nth-child(11) .card-icon { color: #27ae60; }
+.card-ejercicios { border-color: #e74c3c !important; background: linear-gradient(135deg, #ffe0e0, #ffc9c9) !important; }
+.btn-quiz { width: 100%; max-width: 240px; background: #e07c3c; border: 4px solid #ffd58c; padding: 1.5rem 1rem 1.2rem; border-radius: 30px; color: #fff6e0; font-weight: bold; text-shadow: 3px 3px 0 #8b4513; box-shadow: 0 10px 0 #8b4513, 0 12px 20px rgba(0,0,0,0.2); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0.5rem; animation: cardFloat 4s infinite ease-in-out; letter-spacing: 1px; text-align: center; position: relative; min-height: 230px; }
+.btn-quiz::before { content: '🎮'; position: absolute; top: 10px; right: 12px; font-size: 1.4rem; animation: iconWiggle 3s infinite ease-in-out; filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.8)); }
+.btn-quiz i { font-size: 3.8rem; filter: drop-shadow(2px 2px 0 #8b4513); animation: iconWiggle 3s infinite ease-in-out; margin-bottom: 0.6rem; }
+.btn-quiz .texto-btn { font-size: 1.2rem; color: #fff6e0; text-shadow: 3px 3px 0 #8b4513; line-height: 1.2; font-weight: bold; background: rgba(255, 255, 255, 0.15); padding: 0.4rem 0.6rem; border-radius: 25px; border: 2px dashed #ffd58c; width: 100%; }
+.btn-quiz:hover { transform: translateY(-10px) scale(1.04); }
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: #2e1b0e; display: flex; justify-content: center; align-items: center; z-index: 1000; visibility: hidden; opacity: 0; transition: opacity 0.3s ease, visibility 0s 0.3s; }
+.modal-overlay.active { visibility: visible; opacity: 1; transition: opacity 0.3s ease, visibility 0s 0s; }
+.modal-content { width: 95vw; height: 95vh; max-width: 95vw; max-height: 95vh; overflow-y: auto; border-radius: 40px; padding: 3rem; box-shadow: 0 20px 0 rgba(0,0,0,0.2), 0 25px 35px rgba(0,0,0,0.3); border: 8px solid #f5d98f; position: relative; background: #ffffff; animation: modalPop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); display: flex; flex-direction: column; gap: 1.2rem; }
+@keyframes modalPop { 0% { transform: scale(0.5) rotate(-5deg); opacity: 0; } 70% { transform: scale(1.02) rotate(1deg); } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+.close-btn { position: fixed; top: 20px; right: 25px; font-size: 1.8rem; cursor: pointer; background: #fff6e0; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 0 #b38b5b; border: 3px solid #b38b5b; color: #4a2c12; transition: 0.2s; font-weight: bold; z-index: 1100; }
+.close-btn:hover { background: #ffe0a3; transform: scale(1.15) rotate(90deg); }
+.modal-content h2 { font-size: 2.5rem; margin: 0 0 0.5rem 0; padding-bottom: 1rem; display: flex; align-items: center; gap: 1rem; border-bottom: 5px dotted #b38b5b; color: #4a2c12; flex-wrap: wrap; }
+.modal-content h3 { font-size: 1.7rem; margin: 1.5rem 0 0.8rem 0; padding-left: 0.8rem; color: #4a2c12; display: flex; align-items: center; gap: 0.8rem; border-left: 6px solid #f7b731; }
+.modal-content p { font-size: 1.2rem; line-height: 1.75; color: #2e1b0e; margin-bottom: 1rem; text-align: justify; }
+.modal-content ul { padding-left: 0; margin: 1rem 0 1.5rem 0; list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.modal-content ul li { position: relative; padding: 0.6rem 1rem 0.6rem 2.5rem; background: #ffffff; border-radius: 12px; border-left: 4px solid #f7b731; box-shadow: 0 3px 0 rgba(0,0,0,0.05); font-size: 1.15rem; line-height: 1.5; color: #2e1b0e; }
+.modal-content ul li::before { content: '🌟'; position: absolute; left: 0.8rem; top: 50%; transform: translateY(-50%); font-size: 1.1rem; }
+.icon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1.2rem; justify-content: center; margin: 1.5rem 0; padding: 0; width: 100%; }
+.icon-item { background: #ffffff; padding: 1.2rem 0.8rem; border-radius: 22px; text-align: center; box-shadow: 0 6px 0 rgba(0,0,0,0.12); transition: transform 0.2s, box-shadow 0.2s; border: 3px dashed #b38b5b; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; min-height: 130px; }
+.icon-item:hover { transform: translateY(-6px) scale(1.05); background: #fffbe0; }
+.icon-item i { font-size: 2.8rem; display: block; }
+.icon-item span { font-size: 1rem; font-weight: bold; color: #4a2c12; line-height: 1.2; }
+.fun-fact { background: #ffffff; border-left: 8px solid #f7b731; padding: 1.3rem 1.8rem; border-radius: 15px; margin: 1rem 0; font-size: 1.15rem; box-shadow: 0 5px 0 rgba(0,0,0,0.08); line-height: 1.6; color: #2e1b0e; }
+
+/* EJERCICIOS */
+.ejercicio-nav { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 12px 20px; background: linear-gradient(135deg, #fff6e0, #ffe0a3); border-radius: 20px; margin-bottom: 15px; border: 3px solid #b38b5b; }
+.ejercicio-nav .titulo-hoja { font-size: 1.2rem; color: #6b3f1f; font-weight: 700; flex: 1; text-align: center; }
+.btn-nav { background: #e07c3c; color: white; border: 3px solid white; padding: 10px 18px; border-radius: 20px; cursor: pointer; transition: all 0.2s; font-weight: 700; font-size: 0.9rem; }
+.btn-nav:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(224, 124, 60, 0.4); }
+.btn-nav:disabled { opacity: 0.4; cursor: not-allowed; }
+.ejercicio-contenido { flex: 1; overflow-y: auto; padding: 15px; background: #fffbe0; border-radius: 15px; margin-bottom: 15px; border: 2px dashed #b38b5b; }
+
+.ejercicio-sopa { display: grid; gap: 3px; justify-content: center; margin: 15px auto; }
+.ejercicio-sopa .celda { width: 34px; height: 34px; background: #fff6e0; border: 2px solid #b38b5b; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; color: #4a2c12; border-radius: 5px; cursor: pointer; }
+.ejercicio-sopa .celda.seleccionada { background: #fde047; border-color: #eab308; }
+.ejercicio-completar .banco { background: #fef3c7; border: 3px dashed #f59e0b; border-radius: 15px; padding: 12px; margin-bottom: 15px; display: flex; flex-wrap: wrap; gap: 8px; }
+.ejercicio-completar .banco span { background: white; padding: 6px 14px; border-radius: 12px; border: 2px solid #fbbf24; font-weight: 800; color: #92400e; cursor: pointer; }
+.ejercicio-completar .banco span.usada { opacity: 0.4; text-decoration: line-through; }
+.ejercicio-completar .oracion { background: white; padding: 12px 15px; border-radius: 12px; margin-bottom: 10px; font-size: 1rem; line-height: 1.7; border: 2px solid #e6c28b; }
+.ejercicio-completar .hueco { display: inline-block; min-width: 130px; border-bottom: 2px solid #e07c3c; padding: 2px 8px; color: #8b4513; font-weight: 800; text-align: center; cursor: pointer; background: #fff6e0; }
+.ejercicio-completar .hueco.lleno { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+.ejercicio-relacionar { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.ejercicio-relacionar .columna { display: flex; flex-direction: column; gap: 10px; }
+.ejercicio-relacionar .item { background: #fff6e0; padding: 12px 15px; border-radius: 12px; border: 2px solid #b38b5b; font-weight: 700; color: #4a2c12; cursor: pointer; }
+.ejercicio-relacionar .item.seleccionado { background: #fde047; border-color: #eab308; }
+.ejercicio-relacionar .item.conectado { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+.ejercicio-vf .item { display: flex; justify-content: space-between; align-items: center; gap: 15px; background: white; padding: 12px 15px; border-radius: 12px; margin-bottom: 10px; border: 2px solid #e6c28b; }
+.ejercicio-vf .item span { flex: 1; font-size: 0.95rem; }
+.ejercicio-vf .item .botones { display: flex; gap: 8px; }
+.ejercicio-vf .btn-vf { width: 45px; height: 45px; border-radius: 12px; border: 3px solid; font-size: 1.3rem; cursor: pointer; background: white; font-weight: 700; }
+.ejercicio-vf .btn-vf.v { border-color: #16a34a; color: #16a34a; }
+.ejercicio-vf .btn-vf.f { border-color: #dc2626; color: #dc2626; }
+.ejercicio-vf .btn-vf.seleccionado { background: #fde047; border-color: #eab308; }
+.ejercicio-crucigrama .pista-row { display: flex; align-items: center; gap: 10px; background: white; padding: 10px 15px; border-radius: 12px; margin-bottom: 8px; flex-wrap: wrap; border: 2px solid #e6c28b; }
+.ejercicio-crucigrama .pista-row .num { background: #e07c3c; color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; }
+.ejercicio-crucigrama .pista-row .pista { flex: 1; font-size: 0.9rem; font-weight: 700; min-width: 200px; }
+.ejercicio-crucigrama .pista-row .casillas { display: flex; gap: 3px; flex-wrap: wrap; }
+.ejercicio-crucigrama .pista-row .casilla { width: 30px; height: 30px; border: 2px solid #e07c3c; border-radius: 5px; text-align: center; font-size: 1rem; color: #8b4513; background: white; font-weight: 700; }
+.ejercicio-nombre .item { display: flex; align-items: center; gap: 15px; background: #fff6e0; border: 3px solid #e07c3c; border-radius: 15px; padding: 15px 20px; margin-bottom: 12px; }
+.ejercicio-nombre .item .pista-icono { font-size: 2.5rem; flex-shrink: 0; }
+.ejercicio-nombre .item .descripcion { flex: 1; font-weight: 700; color: #4a2c12; font-size: 1rem; }
+.ejercicio-nombre .item input { width: 200px; padding: 10px; border: 2px solid #e07c3c; border-radius: 10px; text-align: center; font-size: 1rem; font-weight: 700; background: white; }
+.ejercicio-preguntas .pregunta { background: white; padding: 15px; border-radius: 12px; margin-bottom: 12px; border: 2px solid #e6c28b; }
+.ejercicio-preguntas .pregunta p { font-weight: 700; margin-bottom: 8px; }
+.ejercicio-preguntas .pregunta textarea { width: 100%; min-height: 70px; padding: 10px; border: 2px solid #e07c3c; border-radius: 10px; font-family: inherit; font-size: 0.95rem; resize: vertical; }
+.ejercicio-clasificar .categorias { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 15px; }
+.ejercicio-clasificar .categoria { background: #fff6e0; border: 3px solid #b38b5b; border-radius: 15px; padding: 12px; min-height: 180px; }
+.ejercicio-clasificar .categoria h5 { color: #6b3f1f; text-align: center; margin-bottom: 10px; font-size: 0.95rem; font-weight: 700; }
+.ejercicio-clasificar .categoria .zona { min-height: 130px; border: 2px dashed #c084fc; border-radius: 10px; padding: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; }
+.palabras-suelta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; padding: 10px; background: #fef3c7; border-radius: 12px; border: 2px dashed #f59e0b; }
+.palabras-suelta .palabra-chip { background: white; padding: 8px 14px; border-radius: 12px; border: 2px solid #fbbf24; font-weight: 800; color: #92400e; cursor: pointer; }
+.ejercicio-escribir .palabra-bloque { background: #fff6e0; border: 2px solid #e07c3c; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+.ejercicio-escribir .palabra-bloque h5 { color: #8b4513; margin-bottom: 6px; font-weight: 700; }
+.ejercicio-escribir .palabra-bloque textarea { width: 100%; min-height: 55px; padding: 8px; border: 2px solid #e07c3c; border-radius: 8px; font-family: inherit; font-size: 0.95rem; resize: vertical; }
+.ejercicio-autoevaluacion .item { display: flex; align-items: center; gap: 12px; padding: 12px; background: white; border-radius: 12px; margin-bottom: 8px; border: 2px solid #e6c28b; }
+.ejercicio-autoevaluacion .item input[type="checkbox"] { width: 24px; height: 24px; accent-color: #e07c3c; cursor: pointer; }
+.pdf-loading { position: fixed; inset: 0; background: rgba(46, 27, 14, 0.85); backdrop-filter: blur(8px); z-index: 10000; display: none; flex-direction: column; align-items: center; justify-content: center; color: white; gap: 20px; }
+.pdf-loading.activo { display: flex; }
+.pdf-loading .spinner { width: 70px; height: 70px; border: 8px solid rgba(255,255,255,0.2); border-top-color: #e07c3c; border-radius: 50%; animation: girarSpinner 1s linear infinite; }
+.pdf-loading .texto-carga { font-size: 1.4rem; font-weight: 700; text-align: center; padding: 0 20px; }
+@keyframes girarSpinner { to { transform: rotate(360deg); } }
+@media (max-width: 900px) { .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
+@media (max-width: 600px) { .cards-grid { grid-template-columns: 1fr; gap: 1rem; } .main-title { font-size: 1.8rem; } .card { min-height: 200px; } .modal-content { padding: 2rem 1rem; } .modal-content h2 { font-size: 1.5rem; } .ejercicio-clasificar .categorias { grid-template-columns: 1fr; } .ejercicio-relacionar { grid-template-columns: 1fr; } .ejercicio-nombre .item { flex-direction: column; text-align: center; } .ejercicio-nombre .item input { width: 100%; } }
+</style>
+</head>
+<body>
+
+<div class="brillito-fondo">✨</div>
+<div class="brillito-fondo">⭐</div>
+<div class="brillito-fondo">💫</div>
+<div class="brillito-fondo">🌟</div>
+<div class="brillito-fondo">✨</div>
+<div class="brillito-fondo">⭐</div>
+<div class="cloud cloud1"></div>
+<div class="cloud cloud2"></div>
+<div class="cloud cloud3"></div>
+
+<h1 class="main-title">🌎 Códigos gestuales e iconográficos</h1>
+<div class="subhead">✨ de las culturas de Guatemala ✨</div>
+
+<div class="cards-grid">
+  <div class="card" onclick="openModal('modal1')"><div class="card-icon"><i class="fas fa-hand-peace"></i></div><h3>Saludo Maya</h3><p>Manos juntas y cabeza inclinada</p></div>
+  <div class="card" onclick="openModal('modal2')"><div class="card-icon"><i class="fas fa-mask"></i></div><h3>Máscaras</h3><p>Danzas y rituales</p></div>
+  <div class="card" onclick="openModal('modal3')"><div class="card-icon"><i class="fas fa-feather-alt"></i></div><h3>Plumas</h3><p>Poder y conexión con el cielo</p></div>
+  <div class="card" onclick="openModal('modal4')"><div class="card-icon"><i class="fas fa-water"></i></div><h3>Agua y maíz</h3><p>Vida y alimento sagrado</p></div>
+  <div class="card" onclick="openModal('modal5')"><div class="card-icon"><i class="fas fa-hands"></i></div><h3>Tejidos</h3><p>Colores que hablan</p></div>
+  <div class="card" onclick="openModal('modal6')"><div class="card-icon"><i class="fas fa-sun"></i></div><h3>Sol y Luna</h3><p>Dualidad y equilibrio</p></div>
+  <div class="card" onclick="openModal('modal8')"><div class="card-icon"><i class="fas fa-book"></i></div><h3>Diccionario Maya</h3><p>Aprende palabras nuevas</p></div>
+  <div class="card" onclick="openModal('modal9')"><div class="card-icon"><i class="fas fa-brain"></i></div><h3>Juego de Memoria</h3><p>5 niveles para jugar</p></div>
+  <div class="card" onclick="openModal('modal10')"><div class="card-icon"><i class="fas fa-icons"></i></div><h3>Lenguaje Iconográfico</h3><p>Sistema visual</p></div>
+  <div class="card" onclick="openModal('modal11')"><div class="card-icon"><i class="fas fa-scroll"></i></div><h3>Escritura Maya</h3><p>Yuri Knórozov</p></div>
+  <div class="card card-ejercicios" onclick="abrirEjercicios()"><div class="card-icon"><i class="fas fa-pencil-alt"></i></div><h3>Hojas de Trabajo</h3><p>10 hojas para responder</p></div>
+  <button class="btn-quiz" onclick="openModal('modal7')"><i class="fas fa-question-circle"></i><span class="texto-btn">¡Juega y aprende!</span><span style="font-size:0.9rem; color:#ffe0a3; margin-top:0.6rem;">10 preguntas divertidas</span></button>
+</div>
+
+<!-- MODALES -->
+<div id="modal1" class="modal-overlay"><div class="modal-content">
+  <span class="close-btn" onclick="closeModal('modal1')">×</span>
+  <h2><i class="fas fa-hand-peace" style="color:#c44536;"></i> Saludo Maya</h2>
+  <p>🙌 Los pueblos mayas usan gestos muy respetuosos. Cuando saludan, juntan las palmas de las manos frente al pecho y hacen una pequeña inclinación de cabeza.</p>
+  <h3><i class="fas fa-hands"></i> Gestos tradicionales</h3>
+  <ul><li><strong>B'atz' (Saludo del corazón):</strong> Manos abiertas sobre el pecho.</li><li><strong>Inclinación ligera:</strong> Respeto hacia los mayores.</li><li><strong>Tocar hombro derecho:</strong> "Estoy contigo".</li><li><strong>Beso en la frente:</strong> Bendición de las abuelas.</li></ul>
+  <div class="fun-fact">🧡 <strong>¿Sabías que...?</strong> En algunas comunidades mayas de Guatemala, los niños aprenden a saludar con las manos juntas desde muy pequeños.</div>
+</div></div>
+
+<div id="modal2" class="modal-overlay"><div class="modal-content">
+  <span class="close-btn" onclick="closeModal('modal2')">×</span>
+  <h2><i class="fas fa-mask" style="color:#2e6b4b;"></i> Máscaras de danza</h2>
+  <p>🎭 Las máscaras mayas representan animales, dioses, ancestros y personajes del Popol Vuh.</p>
+  <div class="icon-grid">
+    <div class="icon-item"><i class="fas fa-cat" style="color:#8b4513;"></i><span>Jaguar</span></div>
+    <div class="icon-item"><i class="fas fa-dove" style="color:#2e6b4b;"></i><span>Águila</span></div>
+    <div class="icon-item"><i class="fas fa-dragon" style="color:#b5651d;"></i><span>Serpiente</span></div>
+  </div>
+</div></div>
+
+<div id="modal3" class="modal-overlay"><div class="modal-content">
+  <span class="close-btn" onclick="closeModal('modal3')">×</span>
+  <h2><i class="fas fa-feather-alt" style="color:#b5651d;"></i> Plumas sagradas</h2>
+  <p>🪶 Para los mayas, las plumas del quetzal eran muy valiosas. Representan el cielo, el viento y la conexión con los dioses.</p>
+  <div class="fun-fact">🦜 <strong>¿Sabías que...?</strong> El quetzal es el ave nacional de Guatemala y su imagen aparece en la bandera y la moneda.</div>
+</div></div>
+
+<div id="modal4" class="modal-overlay"><div class="modal-content">
+  <span class="close-btn" onclick="closeModal('modal4')">×</span>
+  <h2><i class="fas fa-water" style="color:#1f6e8c;"></i> Agua y maíz</h2>
+  <p>💧 El agua es vida. 🌽 El maíz es el corazón de la cultura. La milpa es el cultivo sagrado.</p>
+  <ul><li><strong>Siembra:</strong> Se pide permiso a la Madre Tierra.</li><li><strong>Crecimiento:</strong> Rituales y danzas.</li><li><strong>Cosecha:</strong> Agradecimiento y ofrendas.</li></ul>
+</div></div>
+
+<div id="modal5" class="modal-overlay"><div class="modal-content">
+  <span class="close-btn" onclick="closeModal('modal5')">×</span>
+  <h2><i class="fas fa-hands" style="color:#8e44ad;"></i> Tejidos que hablan</h2>
+  <p>🧵 Los tejidos mayas son como libros de colores. Cada figura cuenta una historia.</p>
+  <ul><li><strong>❤️ Rojo:</strong> Energía y vida.</li><li><strong>💙 Azul:</strong> Cielo y agua.</li><li><strong>💛 Amarillo:</strong> Maíz y sol.</li><li><strong>🖤 Negro:</strong> Protección.</li></ul>
+</div></div>
+
+<div id="modal6" class="modal-overlay"><div class="modal-content">
+  <span class="close-btn" onclick="closeModal('modal6')">×</span>
+  <h2><i class="fas fa-sun" style="color:#d4a017;"></i> Sol y Luna</h2>
+  <p>☀️ El sol (Kin) es fuerza, día, padre. La luna (Ixchel) es sabiduría, noche, madre.</p>
+  <ul><li><strong>☀️ Kin:</strong> Dios del día y poder.</li><li><strong>🌙 Ixchel:</strong> Diosa de la luna y tejido.</li><li><strong>⭐ Venus:</strong> Guía de viajeros.</li></ul>
+</div></div>
+
+<div id="modal8" class="modal-overlay"><div class="modal-content">
+  <span class="close-btn" onclick="closeModal('modal8')">×</span>
+  <h2><i class="fas fa-book" style="color:#16a085;"></i> Diccionario Maya</h2>
+  <p>📖 ¡Aprende palabras en idioma maya! Haz clic en cada palabra.</p>
+  <div class="icon-grid" id="diccionarioGrid"></div>
+</div></div>
+
+<div id="modal9" class="modal-overlay"><div class="modal-content">
+  <span class="close-btn" onclick="closeModal('modal9')">×</span>
+  <h2><i class="fas fa-brain" style="color:#c2185b;"></i> Juego de Memoria</h2>
+  <p>🧠 ¡Encuentra todas las parejas! 5 niveles.</p>
+  <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:15px 0;">
+    <button class="btn-nav" onclick="iniciarNivel(1)">Nivel 1</button>
+    <button class="btn-nav" onclick="iniciarNivel(2)">Nivel 2</button>
+    <button class="btn-nav" onclick="iniciarNivel(3)">Nivel 3</button>
+    <button class="btn-nav" onclick="iniciarNivel(4)">Nivel 4</button>
+    <button class="btn-nav" onclick="iniciarNivel(5)">Nivel 5</button>
+  </div>
+  <div id="memoriaInfo" style="text-align:center; font-weight:700; margin:10px 0;">Nivel 1</div>
+  <div id="memoriaGrid" style="display:grid; gap:8px; justify-content:center; max-width:600px; margin:0 auto;"></div>
+</div></div>
+
+<div id="modal10" class="modal-overlay"><div class="modal-content">
+  <span class="close-btn" onclick="closeModal('modal10')">×</span>
+  <h2><i class="fas fa-icons" style="color:#9b59b6;"></i> Lenguaje Iconográfico</h2>
+  <p>🎨 <strong>¿Qué es?</strong> Sistema de representación lingüístico y visual. Se habla de lenguaje icónico al tratar la representación de la realidad a través de las imágenes.</p>
+  <p>La percepción de una imagen y su asociación a una realidad es posible mediante un proceso de reconocimiento que lleva a cabo el receptor.</p>
+  <h3><i class="fas fa-book-open"></i> La Iconografía</h3>
+  <p>La iconografía engloba todo lo referente a la descripción de cuadros, pinturas, monumentos, estatuas y retratos.</p>
+  <div class="fun-fact">💡 Las imágenes que vemos todos los días (señales, íconos de celular, emojis) son parte del lenguaje iconográfico.</div>
+</div></div>
+
+<div id="modal11" class="modal-overlay"><div class="modal-content">
+  <span class="close-btn" onclick="closeModal('modal11')">×</span>
+  <h2><i class="fas fa-scroll" style="color:#e74c3c;"></i> Escritura Maya y Yuri Knórozov</h2>
+  <p>El científico ruso <strong>Yuri Knórozov</strong> descifró la escritura maya. Estudió los códices mayas y el manuscrito de Diego de Landa.</p>
+  <p>Aplicó sus conocimientos de idiomas antiguos. Creó una hipótesis: cada glifo equivalía a un sonido o sílaba.</p>
+  <p>Utilizaban <strong>500 símbolos</strong>. La escritura era sobre piedra, estuco y códices.</p>
+  <div class="fun-fact">❓ <strong>Reflexión:</strong> Si vas a una comunidad y te invitan a presentar ritos mayas, ¿estarías de acuerdo?</div>
+</div></div>
+
+<!-- MODAL JUEGO -->
+<div id="modal7" class="modal-overlay"><div class="modal-content">
+  <span class="close-btn" onclick="closeModal('modal7')">×</span>
+  <h2>🎮 ¡Juega y Aprende!</h2>
+  <div id="quizArea"></div>
+</div></div>
+
+<!-- MODAL EJERCICIOS -->
+<div id="modalEjercicios" class="modal-overlay"><div class="modal-content">
+  <span class="close-btn" onclick="closeModal('modalEjercicios')">×</span>
+  <div class="ejercicio-nav">
+    <button class="btn-nav" id="btn-anterior" onclick="hojaAnterior()">⬅️ Anterior</button>
+    <div class="titulo-hoja" id="titulo-hoja-actual">Hoja 1 de 10</div>
+    <button class="btn-nav" id="btn-siguiente" onclick="hojaSiguiente()">Siguiente ➡️</button>
+  </div>
+  <h2 id="subtitulo-hoja" style="text-align:center; color:#6b3f1f; margin-bottom:15px;">Hoja 1</h2>
+  <div class="ejercicio-contenido" id="ejercicio-contenido"></div>
+  <div style="display:flex; gap:10px; margin-top:10px; padding-top:10px; border-top: 2px dashed #b38b5b;">
+    <button onclick="imprimirHojaActual()" style="flex:1; background:#ef4444; color:white; padding:14px; border-radius:20px; font-size:1rem; font-weight:700; border:none; cursor:pointer;">🖨️ Imprimir esta hoja</button>
+    <button onclick="imprimirTodasLasHojas()" id="btn-imprimir-todas" style="flex:1; background:linear-gradient(135deg,#7c3aed,#5b21b6); color:white; padding:14px; border-radius:20px; font-size:1rem; font-weight:700; border:none; cursor:pointer; display:none;">🖨️ Imprimir TODAS las hojas</button>
+  </div>
+</div></div>
+
+<div class="pdf-loading" id="pdfLoading"><div class="spinner"></div><div class="texto-carga">📚 Generando tus hojas...</div></div>
+
+<script>
+function openModal(id) { document.getElementById(id).classList.add('active'); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+const palabrasDiccionario = [
+  { nombre: "Ixim", traduccion: "Maíz", icono: "🌽", color: "#2e6b4b" },
+  { nombre: "Ja'", traduccion: "Agua", icono: "💧", color: "#1f6e8c" },
+  { nombre: "Kin", traduccion: "Sol", icono: "☀️", color: "#f7b731" },
+  { nombre: "Ixchel", traduccion: "Luna", icono: "🌙", color: "#8e44ad" },
+  { nombre: "Balam", traduccion: "Jaguar", icono: "🐆", color: "#8b4513" },
+  { nombre: "Kot", traduccion: "Águila", icono: "🦅", color: "#2e6b4b" },
+  { nombre: "Kan", traduccion: "Serpiente", icono: "🐍", color: "#b5651d" },
+  { nombre: "K'uk'ul", traduccion: "Quetzal", icono: "🦜", color: "#16a085" }
+];
+function renderDiccionario() {
+  const grid = document.getElementById('diccionarioGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  palabrasDiccionario.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'icon-item';
+    card.innerHTML = `<div style="font-size:2.5rem;">${p.icono}</div><span>${p.nombre}</span><div style="font-size:0.85rem; color:#684f31;">${p.traduccion}</div>`;
+    grid.appendChild(card);
+  });
+}
+renderDiccionario();
+
+const iconosMemoria = [
+  { icono: "☀️", color: "#f7b731" }, { icono: "🌙", color: "#8e44ad" },
+  { icono: "🌽", color: "#2e6b4b" }, { icono: "💧", color: "#1f6e8c" },
+  { icono: "🐆", color: "#8b4513" }, { icono: "🦅", color: "#2e6b4b" },
+  { icono: "🦜", color: "#16a085" }, { icono: "🐍", color: "#b5651d" }
+];
+let cartasVolteadas = [], bloqueadoMemoria = false, parejasEncontradas = 0, totalParejas = 0;
+
+function iniciarNivel(nivel) {
+  const configs = { 1: { parejas: 2, cols: 2 }, 2: { parejas: 3, cols: 3 }, 3: { parejas: 4, cols: 4 }, 4: { parejas: 6, cols: 4 }, 5: { parejas: 8, cols: 4 } };
+  const config = configs[nivel];
+  totalParejas = config.parejas; parejasEncontradas = 0; cartasVolteadas = []; bloqueadoMemoria = false;
+  document.getElementById('memoriaInfo').textContent = `Nivel ${nivel}: ${config.parejas} parejas`;
+  const sel = [...iconosMemoria].sort(() => Math.random() - 0.5).slice(0, config.parejas);
+  let cartas = [...sel, ...sel].sort(() => Math.random() - 0.5);
+  const grid = document.getElementById('memoriaGrid');
+  grid.style.gridTemplateColumns = `repeat(${config.cols}, 1fr)`;
+  grid.innerHTML = '';
+  cartas.forEach((carta, i) => {
+    const card = document.createElement('div');
+    card.style.cssText = `aspect-ratio:1; background:#e07c3c; border-radius:15px; display:flex; align-items:center; justify-content:center; font-size:2rem; cursor:pointer; color:white; border:3px solid #ffd58c;`;
+    card.dataset.icono = carta.icono;
+    card.textContent = '?';
+    card.onclick = () => voltearCarta(card, carta.icono);
+    grid.appendChild(card);
+  });
+}
+function voltearCarta(card, icono) {
+  if (bloqueadoMemoria || card.classList.contains('volteada') || card.classList.contains('encontrada')) return;
+  card.textContent = icono; card.classList.add('volteada');
+  cartasVolteadas.push(card);
+  if (cartasVolteadas.length === 2) {
+    bloqueadoMemoria = true;
+    if (cartasVolteadas[0].dataset.icono === cartasVolteadas[1].dataset.icono) {
+      setTimeout(() => {
+        cartasVolteadas.forEach(c => { c.classList.add('encontrada'); c.style.background = '#16a34a'; });
+        parejasEncontradas++; cartasVolteadas = []; bloqueadoMemoria = false;
+        if (parejasEncontradas === totalParejas) alert('🎉 ¡Nivel completado!');
+      }, 500);
+    } else {
+      setTimeout(() => {
+        cartasVolteadas.forEach(c => { c.textContent = '?'; c.classList.remove('volteada'); });
+        cartasVolteadas = []; bloqueadoMemoria = false;
+      }, 1000);
+    }
+  }
+}
+
+const preguntas = [
+  { texto: "¿Qué es el lenguaje iconográfico?", opciones: ["Sistema de representación visual y lingüístico", "Un tipo de idioma hablado", "Una danza tradicional"], correcta: 0 },
+  { texto: "¿Qué estudia la iconografía?", opciones: ["Los sonidos de los idiomas", "La descripción de imágenes, cuadros y monumentos", "Las matemáticas mayas"], correcta: 1 },
+  { texto: "¿En qué siglo y lugar empezó la iconografía?", opciones: ["Siglo XX en USA", "Siglo XIX en Londres", "Siglo XV en España"], correcta: 1 },
+  { texto: "¿Quién descifró la escritura maya?", opciones: ["Diego de Landa", "Yuri Knórozov", "José Antonio Villacorta"], correcta: 1 },
+  { texto: "¿Qué documento fue clave para descifrar la escritura maya?", opciones: ["El Popol Vuh", "El manuscrito de Diego de Landa", "La Constitución"], correcta: 1 },
+  { texto: "¿Qué representaba cada glifo maya según Knórozov?", opciones: ["Solo una letra", "Un sonido o sílaba", "Un número"], correcta: 1 },
+  { texto: "¿Cómo se llaman los signos con significado completo?", opciones: ["Logografías", "Fonemas", "Vocales"], correcta: 0 },
+  { texto: "¿Sobre qué material escribían los mayas?", opciones: ["Solo papel", "Piedra, estuco, artefactos y códices", "Solo tela"], correcta: 1 },
+  { texto: "¿Cuántos símbolos usaban en la escritura maya?", opciones: ["50 símbolos", "500 símbolos", "5000 símbolos"], correcta: 1 },
+  { texto: "¿Qué significa Balam?", opciones: ["Jaguar", "Perro", "Serpiente"], correcta: 0 }
+];
+let preguntaActual = 0, aciertos = 0, bloqueado = false;
+function resetQuiz() { preguntaActual = 0; aciertos = 0; bloqueado = false; renderPregunta(); }
+function renderPregunta() {
+  const area = document.getElementById('quizArea');
+  if (!area) return;
+  if (preguntaActual >= preguntas.length) { mostrarResultado(); return; }
+  const p = preguntas[preguntaActual];
+  let html = `<div style="padding:20px;"><h3>Pregunta ${preguntaActual + 1} de 10</h3><div style="background:#fff6e0; padding:20px; border-radius:15px; margin:15px 0; font-size:1.3rem; font-weight:700;">${p.texto}</div><div style="display:flex; flex-direction:column; gap:10px;">`;
+  p.opciones.forEach((op, i) => { html += `<button onclick="verificarRespuesta(${i}, this)" style="background:white; border:3px solid #b38b5b; border-radius:12px; padding:15px; font-size:1.1rem; cursor:pointer; text-align:left;">${op}</button>`; });
+  html += `</div><div id="feedbackQuiz" style="margin-top:15px; font-size:1.2rem; font-weight:700;"></div></div>`;
+  area.innerHTML = html;
+  bloqueado = false;
+}
+function verificarRespuesta(idx, btn) {
+  if (bloqueado) return;
+  bloqueado = true;
+  const p = preguntas[preguntaActual];
+  const botones = document.querySelectorAll('#quizArea button');
+  botones.forEach(b => b.disabled = true);
+  if (idx === p.correcta) { aciertos++; btn.style.background = '#dcfce7'; btn.style.borderColor = '#16a34a'; document.getElementById('feedbackQuiz').innerHTML = '✅ ¡Excelente!'; }
+  else { btn.style.background = '#fee2e2'; btn.style.borderColor = '#dc2626'; botones[p.correcta].style.background = '#dcfce7'; document.getElementById('feedbackQuiz').innerHTML = '❌ Casi...'; }
+  setTimeout(() => { preguntaActual++; renderPregunta(); }, 1500);
+}
+function mostrarResultado() {
+  const area = document.getElementById('quizArea');
+  area.innerHTML = `<div style="padding:30px; text-align:center;"><div style="font-size:4rem;">${aciertos >= 8 ? '🏆' : aciertos >= 5 ? '🌟' : '📚'}</div><h2>${aciertos >= 8 ? '¡Excelente!' : aciertos >= 5 ? '¡Bien!' : '¡Sigue!'}</h2><p style="font-size:2rem; font-weight:700;">${aciertos} / 10</p><button onclick="resetQuiz()" class="btn-nav" style="margin-top:20px;">🔄 Jugar de nuevo</button></div>`;
+}
+resetQuiz();
+
+// EJERCICIOS ÚNICOS DE CULTURAS GESTUALES
+const CONFIG_EJERCICIOS = {
+  titulo: "Codigos Gestuales e Iconograficos",
+  subtitulo: "Comunicacion de Guatemala",
+  materia: "Ciencias Sociales",
+  colorPrimario: [196, 69, 54],
+  colorSecundario: [46, 107, 75],
+  nombreArchivo: "Ejercicios_Culturas_Gestuales",
+  hojas: [
+    { titulo: "Hoja 1: Sopa de Letras - Gestos y Simbolos", tipo: "sopa", instrucciones: "Encuentra los conceptos de gestos y simbolos mayas.", contenido: { palabras: ["GESTO","ICONO","SIMBOLO","MAYA","MASCARA","PLUMA","TEJIDO","AGUA","MAIZ","SOL"], tamano: 14 } },
+    { titulo: "Hoja 2: Completar Oraciones", tipo: "completar", instrucciones: "Completa con las palabras del recuadro.", contenido: { banco: ["gesto","icono","mascara","pluma","tejido"], oraciones: ["Un ___________ es un movimiento del cuerpo.","Un ___________ es una imagen que representa algo.","Una ___________ se usa en danzas.","La ___________ del quetzal es sagrada.","El ___________ tiene colores y simbolos."] } },
+    { titulo: "Hoja 3: Relacionar Simbolos", tipo: "relacionar", instrucciones: "Une cada simbolo maya con su significado.", contenido: { columnaA: ["Jaguar","Quetzal","Maiz","Agua","Sol"], columnaB: ["Vida","Fuerza","Libertad","Energia","Alimento"] } },
+    { titulo: "Hoja 4: Verdadero o Falso", tipo: "verdadero_falso", instrucciones: "Escribe V o F.", contenido: { items: ["El quetzal es sagrado. ( )","Las mascaras se usan en danzas. ( )","El jaguar representa fuerza. ( )","El maiz es sagrado. ( )","Los tejidos tienen simbolos. ( )","El agua es vida. ( )","El sol es energia. ( )","Los gestos no comunican. ( )","Los iconos transmiten mensajes. ( )","Los simbolos mayas tienen significado. ( )"] } },
+    { titulo: "Hoja 5: Preguntas de Comprension", tipo: "preguntas", instrucciones: "Responde las siguientes preguntas.", contenido: { preguntas: ["Que es un gesto?","Que es un icono?","Que significa el jaguar en la cultura maya?","Que significa el quetzal?","Por que los tejidos son importantes?"] } },
+    { titulo: "Hoja 6: Clasificar Simbolos", tipo: "clasificar", instrucciones: "Clasifica cada simbolo en la categoria correcta.", contenido: { categorias: ["Animales","Naturaleza","Objetos"], palabras: ["Jaguar","Agua","Mascara","Quetzal","Maiz","Pluma","Serpiente","Sol","Tejido","Aguila"] } },
+    { titulo: "Hoja 7: Escribir Oraciones", tipo: "escribir", instrucciones: "Escribe una oracion con cada palabra.", contenido: { palabras: ["Gesto","Icono","Simbolo","Mascara","Pluma","Tejido","Agua","Maiz","Sol","Maya"] } },
+    { titulo: "Hoja 8: Crucigrama de Simbolos", tipo: "crucigrama", instrucciones: "Completa el crucigrama.", contenido: { palabras: [{ palabra: "GESTO", pista: "Movimiento del cuerpo" },{ palabra: "ICONO", pista: "Imagen que representa" },{ palabra: "MASCARA", pista: "Se usa en danzas" },{ palabra: "PLUMA", pista: "Del quetzal" },{ palabra: "TEJIDO", pista: "Tiene colores y simbolos" }] } },
+    { titulo: "Hoja 9: Escribe el Nombre del Simbolo", tipo: "nombre", instrucciones: "Observa cada pista y escribe el simbolo o concepto correcto.", contenido: { items: [{ icono: "🐆", pista: "Animal que representa la fuerza y el poder", respuesta: "Jaguar" },{ icono: "🦜", pista: "Ave sagrada que representa la libertad", respuesta: "Quetzal" },{ icono: "🌽", pista: "Alimento sagrado que representa la vida", respuesta: "Maiz" },{ icono: "💧", pista: "Elemento que representa la vida", respuesta: "Agua" },{ icono: "☀️", pista: "Astro que representa la energia", respuesta: "Sol" },{ icono: "🎭", pista: "Objeto que se usa en las danzas", respuesta: "Mascara" }] } },
+    { titulo: "Hoja 10: Autoevaluacion", tipo: "autoevaluacion", instrucciones: "Marca los aprendizajes que lograste.", contenido: { items: ["Se que es un gesto.","Se que es un icono.","Conozco el jaguar.","Conozco el quetzal.","Se del maiz sagrado.","Conozco los tejidos.","Conozco mascaras.","Entiendo simbolos.","Conozco el agua sagrada.","Valoro la cultura maya."] } }
+  ]
+};
+
+let hojaActual = 0;
+function abrirEjercicios() { hojaActual = 0; renderHojaActual(); openModal('modalEjercicios'); }
+function renderHojaActual() {
+  const hoja = CONFIG_EJERCICIOS.hojas[hojaActual];
+  document.getElementById('titulo-hoja-actual').innerText = `Hoja ${hojaActual + 1} de ${CONFIG_EJERCICIOS.hojas.length}`;
+  document.getElementById('subtitulo-hoja').innerText = hoja.titulo;
+  document.getElementById('btn-anterior').disabled = hojaActual === 0;
+  document.getElementById('btn-siguiente').disabled = hojaActual === CONFIG_EJERCICIOS.hojas.length - 1;
+  const btnTodas = document.getElementById('btn-imprimir-todas');
+  if (hojaActual === CONFIG_EJERCICIOS.hojas.length - 1) btnTodas.style.display = 'block'; else btnTodas.style.display = 'none';
+  const cont = document.getElementById('ejercicio-contenido');
+  let html = `<div style="background:#fef3c7; padding:12px 18px; border-radius:12px; margin-bottom:15px; border-left:5px solid #f59e0b;"><strong>📋 Instrucciones:</strong> ${hoja.instrucciones}</div>`;
+  switch (hoja.tipo) {
+    case 'sopa': html += renderSopaInteractiva(hoja.contenido); break;
+    case 'completar': html += renderCompletarInteractivo(hoja.contenido); break;
+    case 'relacionar': html += renderRelacionarInteractivo(hoja.contenido); break;
+    case 'verdadero_falso': html += renderVFInteractivo(hoja.contenido); break;
+    case 'crucigrama': html += renderCrucigramaInteractivo(hoja.contenido); break;
+    case 'nombre': html += renderNombreInteractivo(hoja.contenido); break;
+    case 'preguntas': html += renderPreguntasInteractivo(hoja.contenido); break;
+    case 'clasificar': html += renderClasificarInteractivo(hoja.contenido); break;
+    case 'escribir': html += renderEscribirInteractivo(hoja.contenido); break;
+    case 'autoevaluacion': html += renderAutoInteractivo(hoja.contenido); break;
+  }
+  cont.innerHTML = html; cont.scrollTop = 0;
+}
+function hojaAnterior() { if (hojaActual > 0) { hojaActual--; renderHojaActual(); } }
+function hojaSiguiente() { if (hojaActual < CONFIG_EJERCICIOS.hojas.length - 1) { hojaActual++; renderHojaActual(); } }
+
+function renderSopaInteractiva(cont) {
+  const tamano = cont.tamano;
+  const grid = Array(tamano).fill(null).map(() => Array(tamano).fill(''));
+  const dirs = [{ dx: 1, dy: 0 }, { dx: 0, dy: 1 }, { dx: 1, dy: 1 }, { dx: -1, dy: 1 }];
+  cont.palabras.forEach(palabra => {
+    let ok = false, int = 0;
+    while (!ok && int < 150) {
+      const d = dirs[Math.floor(Math.random() * dirs.length)];
+      const f = Math.floor(Math.random() * tamano);
+      const c = Math.floor(Math.random() * tamano);
+      let puede = true;
+      for (let i = 0; i < palabra.length; i++) {
+        const ff = f + i * d.dy, cc = c + i * d.dx;
+        if (ff < 0 || ff >= tamano || cc < 0 || cc >= tamano) { puede = false; break; }
+        if (grid[ff][cc] !== '' && grid[ff][cc] !== palabra[i]) { puede = false; break; }
+      }
+      if (puede) { for (let i = 0; i < palabra.length; i++) grid[f + i * d.dy][c + i * d.dx] = palabra[i]; ok = true; }
+      int++;
+    }
+  });
+  const letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  for (let f = 0; f < tamano; f++) for (let c = 0; c < tamano; c++) if (grid[f][c] === '') grid[f][c] = letras[Math.floor(Math.random() * letras.length)];
+  let html = '<div style="text-align:center;"><div class="ejercicio-sopa" style="grid-template-columns: repeat(' + tamano + ', 34px); display:inline-grid;">';
+  for (let f = 0; f < tamano; f++) for (let c = 0; c < tamano; c++) html += `<div class="celda" onclick="this.classList.toggle('seleccionada')">${grid[f][c]}</div>`;
+  html += '</div></div>';
+  html += '<div style="background:#fef3c7; padding:12px; border-radius:12px; margin-top:15px;"><strong>🔍 Palabras a buscar:</strong> ' + cont.palabras.join(' • ') + '</div>';
+  return html;
+}
+function renderCompletarInteractivo(cont) {
+  let html = '<div class="ejercicio-completar"><div class="banco">';
+  cont.banco.forEach((p, i) => html += `<span onclick="usarPalabra(this)" id="palabra-${i}">${p}</span>`);
+  html += '</div>';
+  cont.oraciones.forEach((o, i) => {
+    let oracionHTML = o.replace(/___________/g, `<span class="hueco" onclick="colocarPalabra(this)" id="hueco-${i}">___________</span>`);
+    html += `<div class="oracion"><strong>${i + 1}.</strong> ${oracionHTML}</div>`;
+  });
+  html += '</div>'; return html;
+}
+let palabraSeleccionada = null;
+function usarPalabra(el) { if (el.classList.contains('usada')) return; document.querySelectorAll('.banco span').forEach(p => p.style.transform = 'scale(1)'); el.style.transform = 'scale(1.1)'; palabraSeleccionada = el; }
+function colocarPalabra(el) { if (!palabraSeleccionada) return; el.textContent = palabraSeleccionada.textContent; el.classList.add('lleno'); palabraSeleccionada.classList.add('usada'); palabraSeleccionada = null; }
+function renderRelacionarInteractivo(cont) {
+  let html = '<div class="ejercicio-relacionar"><div class="columna">';
+  cont.columnaA.forEach((item, i) => html += `<div class="item" onclick="seleccionarItem(this)">${i + 1}. ${item}</div>`);
+  html += '</div><div class="columna">';
+  const colB = [...cont.columnaB].sort(() => Math.random() - 0.5);
+  colB.forEach((item, i) => html += `<div class="item" onclick="seleccionarItem(this)">${String.fromCharCode(65 + i)}. ${item}</div>`);
+  html += '</div></div>'; return html;
+}
+let itemSeleccionado = null;
+function seleccionarItem(el) {
+  if (!itemSeleccionado) { itemSeleccionado = el; el.classList.add('seleccionado'); }
+  else { if (itemSeleccionado === el) { el.classList.remove('seleccionado'); itemSeleccionado = null; return; } itemSeleccionado.classList.remove('seleccionado'); itemSeleccionado.classList.add('conectado'); el.classList.add('conectado'); itemSeleccionado = null; }
+}
+function renderVFInteractivo(cont) {
+  let html = '<div class="ejercicio-vf">';
+  cont.items.forEach((item, i) => { html += `<div class="item"><span><strong>${i + 1}.</strong> ${item.replace('( )', '')}</span><div class="botones"><button class="btn-vf v" onclick="marcarVF(this)">V</button><button class="btn-vf f" onclick="marcarVF(this)">F</button></div></div>`; });
+  html += '</div>'; return html;
+}
+function marcarVF(btn) { btn.parentElement.querySelectorAll('.btn-vf').forEach(b => b.classList.remove('seleccionado')); btn.classList.add('seleccionado'); }
+function renderCrucigramaInteractivo(cont) {
+  let html = '<div class="ejercicio-crucigrama">';
+  cont.palabras.forEach((item, i) => {
+    html += `<div class="pista-row"><div class="num">${i + 1}</div><div class="pista">${item.pista}</div><div class="casillas">`;
+    for (let c = 0; c < item.palabra.length; c++) html += `<input type="text" maxlength="1" class="casilla" oninput="saltarSiguiente(this)">`;
+    html += `</div></div>`;
+  });
+  html += '</div>'; return html;
+}
+function saltarSiguiente(input) { if (input.value.length === 1) { const next = input.nextElementSibling; if (next) next.focus(); } }
+function renderNombreInteractivo(cont) {
+  let html = '<div class="ejercicio-nombre">';
+  cont.items.forEach((item, i) => { html += `<div class="item"><div class="pista-icono">${item.icono}</div><div class="descripcion"><strong>${i + 1}.</strong> ${item.pista}</div><input type="text" placeholder="Escribe aqui..."></div>`; });
+  html += '</div>'; return html;
+}
+function renderPreguntasInteractivo(cont) {
+  let html = '<div class="ejercicio-preguntas">';
+  cont.preguntas.forEach((p, i) => { html += `<div class="pregunta"><p><strong>${i + 1}.</strong> ${p}</p><textarea placeholder="Escribe tu respuesta aqui..."></textarea></div>`; });
+  html += '</div>'; return html;
+}
+function renderClasificarInteractivo(cont) {
+  let html = '<div class="palabras-suelta">';
+  cont.palabras.forEach(p => html += `<span class="palabra-chip" onclick="seleccionarParaClasificar(this)">${p}</span>`);
+  html += '</div>';
+  html += '<p style="text-align:center; color:#6b3f1f; font-weight:700; margin-bottom:10px;">Selecciona un simbolo y luego haz clic en su categoria.</p>';
+  html += '<div class="ejercicio-clasificar"><div class="categorias">';
+  cont.categorias.forEach((cat, i) => { html += `<div class="categoria" onclick="colocarEnCategoria(${i})"><h5>${cat}</h5><div class="zona" id="zona-cat-${i}"></div></div>`; });
+  html += '</div></div>'; return html;
+}
+let palabraParaClasificar = null;
+function seleccionarParaClasificar(el) { if (el.classList.contains('usada')) return; if (palabraParaClasificar) palabraParaClasificar.style.borderColor = '#fbbf24'; palabraParaClasificar = el; el.style.borderColor = '#dc2626'; }
+function colocarEnCategoria(idx) { if (!palabraParaClasificar) return; const chip = palabraParaClasificar; chip.style.background = '#dcfce7'; chip.style.borderColor = '#16a34a'; chip.classList.add('usada'); document.getElementById(`zona-cat-${idx}`).appendChild(chip); palabraParaClasificar = null; }
+function renderEscribirInteractivo(cont) {
+  let html = '<div class="ejercicio-escribir">';
+  cont.palabras.forEach((p, i) => { html += `<div class="palabra-bloque"><h5>${i + 1}. ${p}</h5><textarea placeholder="Escribe tu oracion aqui..."></textarea></div>`; });
+  html += '</div>'; return html;
+}
+function renderAutoInteractivo(cont) {
+  let html = '<div class="ejercicio-autoevaluacion">';
+  cont.items.forEach(item => { html += `<label class="item"><input type="checkbox"><span>${item}</span></label>`; });
+  html += '</div>'; return html;
+}
+
+async function imprimirHojaActual() {
+  const hoja = CONFIG_EJERCICIOS.hojas[hojaActual];
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'letter' });
+  const config = CONFIG_EJERCICIOS;
+  const anchoPag = doc.internal.pageSize.getWidth();
+  const altoPag = doc.internal.pageSize.getHeight();
+  const margen = 15;
+  dibujarEncabezado(doc, config, hoja.titulo, anchoPag, hojaActual + 1);
+  let y = 48;
+  doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.setTextColor(60, 60, 60);
+  doc.text('Nombre: _________________________________', margen, y);
+  doc.text('Fecha: _______________', anchoPag - margen - 45, y); y += 8;
+  doc.text('Grado y Seccion: ______________________', margen, y);
+  doc.text('Punteo: _______ / 10', anchoPag - margen - 40, y); y += 10;
+  doc.setDrawColor(config.colorPrimario[0], config.colorPrimario[1], config.colorPrimario[2]);
+  doc.setLineWidth(0.8); doc.line(margen, y, anchoPag - margen, y); y += 8;
+  doc.setFontSize(11); doc.setFont('helvetica', 'bold');
+  doc.setTextColor(config.colorPrimario[0], config.colorPrimario[1], config.colorPrimario[2]);
+  doc.text('Instrucciones:', margen, y); y += 6;
+  doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40); doc.setFontSize(10);
+  const instr = doc.splitTextToSize(hoja.instrucciones, anchoPag - margen * 2);
+  doc.text(instr, margen, y); y += instr.length * 5 + 8;
+  dibujarPorTipo(doc, hoja, margen, y, anchoPag, config);
+  dibujarPiePagina(doc, config, anchoPag, altoPag, hojaActual + 1);
+  doc.save(`Hoja_${hojaActual + 1}_${config.nombreArchivo}.pdf`);
+}
+async function imprimirTodasLasHojas() {
+  const loading = document.getElementById('pdfLoading');
+  loading.classList.add('activo');
+  try {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'letter' });
+    const config = CONFIG_EJERCICIOS;
+    const anchoPag = doc.internal.pageSize.getWidth();
+    const altoPag = doc.internal.pageSize.getHeight();
+    const margen = 15;
+    dibujarPortada(doc, config, anchoPag, altoPag);
+    for (let i = 0; i < config.hojas.length; i++) {
+      doc.addPage();
+      const hoja = config.hojas[i];
+      dibujarEncabezado(doc, config, hoja.titulo, anchoPag, i + 1);
+      let y = 48;
+      doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.setTextColor(60, 60, 60);
+      doc.text('Nombre: _________________________________', margen, y);
+      doc.text('Fecha: _______________', anchoPag - margen - 45, y); y += 8;
+      doc.text('Grado y Seccion: ______________________', margen, y);
+      doc.text('Punteo: _______ / 10', anchoPag - margen - 40, y); y += 10;
+      doc.setDrawColor(config.colorPrimario[0], config.colorPrimario[1], config.colorPrimario[2]);
+      doc.setLineWidth(0.8); doc.line(margen, y, anchoPag - margen, y); y += 8;
+      doc.setFontSize(11); doc.setFont('helvetica', 'bold');
+      doc.setTextColor(config.colorPrimario[0], config.colorPrimario[1], config.colorPrimario[2]);
+      doc.text('Instrucciones:', margen, y); y += 6;
+      doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40); doc.setFontSize(10);
+      const instr = doc.splitTextToSize(hoja.instrucciones, anchoPag - margen * 2);
+      doc.text(instr, margen, y); y += instr.length * 5 + 8;
+      dibujarPorTipo(doc, hoja, margen, y, anchoPag, config);
+      dibujarPiePagina(doc, config, anchoPag, altoPag, i + 1);
+    }
+    doc.save(config.nombreArchivo + '_COMPLETO.pdf');
+    loading.classList.remove('activo');
+  } catch (error) { console.error(error); alert('Error al generar PDF.'); loading.classList.remove('activo'); }
+}
+function dibujarPorTipo(doc, hoja, margen, y, anchoPag, config) {
+  switch (hoja.tipo) {
+    case 'sopa': dibujarSopaLetras(doc, hoja.contenido, margen, y, anchoPag, config); break;
+    case 'completar': dibujarCompletar(doc, hoja.contenido, margen, y, anchoPag, config); break;
+    case 'relacionar': dibujarRelacionar(doc, hoja.contenido, margen, y, anchoPag, config); break;
+    case 'verdadero_falso': dibujarVerdaderoFalso(doc, hoja.contenido, margen, y, anchoPag, config); break;
+    case 'crucigrama': dibujarCrucigrama(doc, hoja.contenido, margen, y, anchoPag, config); break;
+    case 'nombre': dibujarNombre(doc, hoja.contenido, margen, y, anchoPag, config); break;
+    case 'preguntas': dibujarPreguntas(doc, hoja.contenido, margen, y, anchoPag, config); break;
+    case 'clasificar': dibujarClasificar(doc, hoja.contenido, margen, y, anchoPag, config); break;
+    case 'escribir': dibujarEscribir(doc, hoja.contenido, margen, y, anchoPag, config); break;
+    case 'autoevaluacion': dibujarAutoevaluacion(doc, hoja.contenido, margen, y, anchoPag, config); break;
+  }
+}
+function dibujarPortada(doc, config, anchoPag, altoPag) {
+  const [r, g, b] = config.colorPrimario; const [r2, g2, b2] = config.colorSecundario;
+  doc.setFillColor(250, 248, 245); doc.rect(0, 0, anchoPag, altoPag, 'F');
+  doc.setFillColor(r2, g2, b2, 0.3); doc.circle(30, 30, 20, 'F'); doc.circle(anchoPag - 25, altoPag - 25, 25, 'F');
+  doc.setFillColor(255, 255, 255); doc.roundedRect(15, 60, anchoPag - 30, altoPag - 140, 8, 8, 'F');
+  doc.setDrawColor(r, g, b); doc.setLineWidth(2); doc.roundedRect(15, 60, anchoPag - 30, altoPag - 140, 8, 8, 'S');
+  doc.setFontSize(60); doc.text('📚', anchoPag / 2, 110, { align: 'center' });
+  doc.setFontSize(24); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+  const tit = doc.splitTextToSize(config.titulo, anchoPag - 50); doc.text(tit, anchoPag / 2, 145, { align: 'center' });
+  doc.setFontSize(14); doc.setFont('helvetica', 'normal'); doc.setTextColor(80, 80, 80);
+  doc.text(config.subtitulo, anchoPag / 2, 170, { align: 'center' });
+  doc.setFillColor(250, 245, 235); doc.roundedRect(35, 190, anchoPag - 70, 50, 6, 6, 'F');
+  doc.setFontSize(12); doc.setTextColor(60, 60, 60); doc.setFont('helvetica', 'bold');
+  doc.text('CONTENIDO:', anchoPag / 2, 205, { align: 'center' });
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
+  doc.text('10 Hojas de trabajo imprimibles', anchoPag / 2, 215, { align: 'center' });
+  doc.text('Sopa, completar, relacionar, crucigrama,', anchoPag / 2, 222, { align: 'center' });
+  doc.text('preguntas, escribir el nombre y mas', anchoPag / 2, 229, { align: 'center' });
+  doc.setFontSize(14); doc.setFont('helvetica', 'bold'); doc.setTextColor(r2, g2, b2);
+  doc.text('Materia: ' + config.materia, anchoPag / 2, 260, { align: 'center' });
+  doc.setFontSize(10); doc.setFont('helvetica', 'italic'); doc.setTextColor(100, 100, 100);
+  doc.text('Material educativo - Formato Carta Vertical', anchoPag / 2, altoPag - 15, { align: 'center' });
+}
+function dibujarEncabezado(doc, config, titulo, anchoPag, numHoja) {
+  const [r, g, b] = config.colorPrimario;
+  doc.setFillColor(r, g, b); doc.rect(0, 0, anchoPag, 20, 'F');
+  doc.setFontSize(9); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
+  doc.text(config.titulo, 15, 8); doc.text('Hoja ' + numHoja + ' de 10', anchoPag - 15, 8, { align: 'right' });
+  doc.text(config.subtitulo, 15, 15);
+  doc.setFontSize(15); doc.setTextColor(r, g, b); doc.text(titulo, anchoPag / 2, 33, { align: 'center' });
+}
+function dibujarPiePagina(doc, config, anchoPag, altoPag, numHoja) {
+  const [r, g, b] = config.colorPrimario;
+  doc.setDrawColor(r, g, b); doc.setLineWidth(0.5); doc.line(15, altoPag - 15, anchoPag - 15, altoPag - 15);
+  doc.setFontSize(8); doc.setFont('helvetica', 'italic'); doc.setTextColor(120, 120, 120);
+  doc.text('Material educativo - Guatemala', 15, altoPag - 10);
+  doc.text('Pagina ' + numHoja + ' de 10', anchoPag - 15, altoPag - 10, { align: 'right' });
+}
+function dibujarSopaLetras(doc, contenido, margenX, margenY, anchoPag, config) {
+  const [r, g, b] = config.colorPrimario;
+  const tamano = contenido.tamano, celdasTam = 8;
+  const gridAncho = tamano * celdasTam;
+  const startX = (anchoPag - gridAncho) / 2, startY = margenY + 5;
+  const grid = Array(tamano).fill(null).map(() => Array(tamano).fill(''));
+  const dirs = [{ dx: 1, dy: 0 }, { dx: 0, dy: 1 }, { dx: 1, dy: 1 }, { dx: -1, dy: 1 }];
+  contenido.palabras.forEach(palabra => {
+    let ok = false, int = 0;
+    while (!ok && int < 150) {
+      const d = dirs[Math.floor(Math.random() * dirs.length)];
+      const f = Math.floor(Math.random() * tamano);
+      const c = Math.floor(Math.random() * tamano);
+      let puede = true;
+      for (let i = 0; i < palabra.length; i++) {
+        const ff = f + i * d.dy, cc = c + i * d.dx;
+        if (ff < 0 || ff >= tamano || cc < 0 || cc >= tamano) { puede = false; break; }
+        if (grid[ff][cc] !== '' && grid[ff][cc] !== palabra[i]) { puede = false; break; }
+      }
+      if (puede) { for (let i = 0; i < palabra.length; i++) grid[f + i * d.dy][c + i * d.dx] = palabra[i]; ok = true; }
+      int++;
+    }
+  });
+  const letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  for (let f = 0; f < tamano; f++) for (let c = 0; c < tamano; c++) if (grid[f][c] === '') grid[f][c] = letras[Math.floor(Math.random() * letras.length)];
+  doc.setFontSize(10); doc.setFont('helvetica', 'bold');
+  for (let f = 0; f < tamano; f++) for (let c = 0; c < tamano; c++) {
+    const x = startX + c * celdasTam, y = startY + f * celdasTam;
+    doc.setDrawColor(200, 200, 200); doc.setLineWidth(0.3); doc.rect(x, y, celdasTam, celdasTam);
+    doc.setTextColor(40, 40, 40); doc.text(grid[f][c], x + celdasTam / 2, y + celdasTam / 2 + 1, { align: 'center' });
+  }
+  const listaY = startY + gridAncho + 12;
+  doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+  doc.text('Palabras a buscar:', margenX, listaY);
+  doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+  let x = margenX, y = listaY + 7;
+  contenido.palabras.forEach(p => { if (x > anchoPag - margenX - 35) { x = margenX; y += 6; } doc.text('[ ] ' + p, x, y); x += 35; });
+}
+function dibujarCompletar(doc, contenido, margenX, margenY, anchoPag, config) {
+  const [r, g, b] = config.colorPrimario;
+  doc.setFillColor(255, 245, 200); doc.roundedRect(margenX, margenY, anchoPag - margenX * 2, 20, 4, 4, 'F');
+  doc.setDrawColor(200, 180, 100); doc.setLineWidth(0.8); doc.roundedRect(margenX, margenY, anchoPag - margenX * 2, 20, 4, 4, 'S');
+  doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+  doc.text('Banco de palabras:', margenX + 5, margenY + 7);
+  doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+  let xB = margenX + 5, yB = margenY + 14;
+  contenido.banco.forEach(p => {
+    doc.setFillColor(255, 255, 255); doc.roundedRect(xB, yB - 4, doc.getTextWidth(p) + 6, 6, 2, 2, 'F');
+    doc.setDrawColor(150, 150, 150); doc.roundedRect(xB, yB - 4, doc.getTextWidth(p) + 6, 6, 2, 2, 'S');
+    doc.text(p, xB + 3, yB); xB += doc.getTextWidth(p) + 12;
+  });
+  let y = margenY + 35;
+  doc.setFontSize(11); doc.setTextColor(40, 40, 40);
+  contenido.oraciones.forEach((o, i) => {
+    doc.setFont('helvetica', 'bold'); doc.text((i + 1) + '.', margenX, y);
+    doc.setFont('helvetica', 'normal');
+    const lineas = doc.splitTextToSize(o, anchoPag - margenX * 2 - 10);
+    doc.text(lineas, margenX + 8, y); y += lineas.length * 6 + 8;
+  });
+}
+function dibujarRelacionar(doc, contenido, margenX, margenY, anchoPag, config) {
+  const [r, g, b] = config.colorPrimario;
+  const yInicio = margenY + 8, esp = 18;
+  doc.setFontSize(11); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+  doc.text('COLUMNA A', margenX + 30, yInicio, { align: 'center' });
+  doc.text('COLUMNA B', anchoPag - margenX - 60, yInicio, { align: 'center' });
+  doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+  contenido.columnaA.forEach((item, i) => {
+    const y = yInicio + 12 + i * esp;
+    doc.setFillColor(240, 249, 255); doc.roundedRect(margenX, y - 5, 100, 12, 3, 3, 'F');
+    doc.setDrawColor(r, g, b); doc.setLineWidth(0.5); doc.roundedRect(margenX, y - 5, 100, 12, 3, 3, 'S');
+    doc.text((i + 1) + '. ' + item, margenX + 5, y + 2);
+  });
+  const colB = [...contenido.columnaB].sort(() => Math.random() - 0.5);
+  colB.forEach((item, i) => {
+    const y = yInicio + 12 + i * esp;
+    const xB = anchoPag - margenX - 100;
+    doc.setFillColor(255, 245, 240); doc.roundedRect(xB, y - 5, 100, 12, 3, 3, 'F');
+    doc.setDrawColor(200, 100, 100); doc.roundedRect(xB, y - 5, 100, 12, 3, 3, 'S');
+    doc.text(String.fromCharCode(65 + i) + '. ' + item, xB + 5, y + 2);
+  });
+}
+function dibujarVerdaderoFalso(doc, contenido, margenX, margenY, anchoPag, config) {
+  const [r, g, b] = config.colorPrimario;
+  doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+  doc.text('Escribe V (Verdadero) o F (Falso):', margenX, margenY);
+  let y = margenY + 12;
+  doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+  contenido.items.forEach((item, i) => {
+    const lineas = doc.splitTextToSize(item, anchoPag - margenX * 2 - 15);
+    doc.setFont('helvetica', 'bold'); doc.text((i + 1) + '.', margenX, y);
+    doc.setFont('helvetica', 'normal'); doc.text(lineas, margenX + 8, y); y += lineas.length * 6 + 6;
+  });
+}
+function dibujarCrucigrama(doc, contenido, margenX, margenY, anchoPag, config) {
+  const [r, g, b] = config.colorPrimario;
+  doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+  doc.text('PISTAS:', margenX, margenY);
+  let y = margenY + 10;
+  doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+  contenido.palabras.forEach((item, i) => {
+    doc.setFont('helvetica', 'bold'); doc.text((i + 1) + '.', margenX, y);
+    doc.setFont('helvetica', 'normal');
+    doc.text(item.pista + ' (' + item.palabra.length + ' letras)', margenX + 8, y);
+    const xC = anchoPag - margenX - (item.palabra.length * 8);
+    for (let c = 0; c < item.palabra.length; c++) { doc.setDrawColor(150, 150, 150); doc.setLineWidth(0.4); doc.rect(xC + c * 8, y - 5, 7, 7); }
+    y += 12;
+  });
+}
+function dibujarNombre(doc, contenido, margenX, margenY, anchoPag, config) {
+  const [r, g, b] = config.colorPrimario;
+  let y = margenY + 5;
+  contenido.items.forEach((item, i) => {
+    doc.setFillColor(254, 243, 199); doc.roundedRect(margenX, y - 3, anchoPag - margenX * 2, 22, 4, 4, 'F');
+    doc.setDrawColor(245, 158, 11); doc.setLineWidth(0.6); doc.roundedRect(margenX, y - 3, anchoPag - margenX * 2, 22, 4, 4, 'S');
+    doc.setFillColor(r, g, b); doc.circle(margenX + 8, y + 8, 4, 'F');
+    doc.setFontSize(9); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
+    doc.text(String(i + 1), margenX + 8, y + 10, { align: 'center' });
+    doc.setFontSize(20); doc.text(item.icono, margenX + 22, y + 12);
+    doc.setFontSize(11); doc.setFont('helvetica', 'normal'); doc.setTextColor(120, 53, 15);
+    const desc = doc.splitTextToSize(item.pista, 90); doc.text(desc, margenX + 35, y + 8);
+    doc.setDrawColor(120, 53, 15); doc.setLineWidth(0.5);
+    doc.line(anchoPag - margenX - 60, y + 15, anchoPag - margenX - 5, y + 15);
+    doc.setFontSize(8); doc.setFont('helvetica', 'italic'); doc.setTextColor(150, 100, 50);
+    doc.text('Respuesta:', anchoPag - margenX - 60, y + 12); y += 30;
+  });
+}
+function dibujarPreguntas(doc, contenido, margenX, margenY, anchoPag, config) {
+  const [r, g, b] = config.colorPrimario;
+  let y = margenY + 5;
+  contenido.preguntas.forEach((pregunta, i) => {
+    doc.setFillColor(r, g, b); doc.circle(margenX + 4, y - 2, 4, 'F');
+    doc.setFontSize(9); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
+    doc.text(String(i + 1), margenX + 4, y, { align: 'center' });
+    doc.setFontSize(11); doc.setTextColor(40, 40, 40);
+    const lineas = doc.splitTextToSize(pregunta, anchoPag - margenX * 2 - 15);
+    doc.text(lineas, margenX + 12, y); y += lineas.length * 6 + 6;
+    doc.setDrawColor(200, 200, 200); doc.setLineWidth(0.4);
+    for (let l = 0; l < 3; l++) { doc.line(margenX + 12, y, anchoPag - margenX, y); y += 6; }
+    y += 6;
+  });
+}
+function dibujarClasificar(doc, contenido, margenX, margenY, anchoPag, config) {
+  const [r, g, b] = config.colorPrimario;
+  doc.setFillColor(240, 245, 255); doc.roundedRect(margenX, margenY, anchoPag - margenX * 2, 25, 4, 4, 'F');
+  doc.setDrawColor(100, 130, 200); doc.roundedRect(margenX, margenY, anchoPag - margenX * 2, 25, 4, 4, 'S');
+  doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+  doc.text('Palabras para clasificar:', margenX + 5, margenY + 7);
+  doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+  let x = margenX + 5, y = margenY + 16;
+  contenido.palabras.forEach(p => { if (x > anchoPag - margenX - 30) { x = margenX + 5; y += 7; } doc.text('* ' + p, x, y); x += doc.getTextWidth(p) + 15; });
+  const yTabla = margenY + 35;
+  const anchoCol = (anchoPag - margenX * 2) / contenido.categorias.length;
+  contenido.categorias.forEach((cat, i) => {
+    const xCol = margenX + i * anchoCol;
+    doc.setFillColor(r, g, b); doc.rect(xCol, yTabla, anchoCol - 3, 10, 'F');
+    doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
+    doc.text(cat, xCol + anchoCol / 2 - 1.5, yTabla + 7, { align: 'center' });
+    doc.setDrawColor(150, 150, 150); doc.setLineWidth(0.4);
+    for (let f = 0; f < 6; f++) doc.rect(xCol, yTabla + 10 + f * 10, anchoCol - 3, 10);
+  });
+}
+function dibujarEscribir(doc, contenido, margenX, margenY, anchoPag, config) {
+  const [r, g, b] = config.colorPrimario;
+  let y = margenY + 5;
+  contenido.palabras.forEach(palabra => {
+    doc.setFillColor(r, g, b); doc.roundedRect(margenX, y - 4, doc.getTextWidth(palabra) + 16, 8, 3, 3, 'F');
+    doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
+    doc.text(palabra, margenX + 8, y + 1);
+    doc.setDrawColor(180, 180, 180); doc.setLineWidth(0.4);
+    y += 12; doc.line(margenX, y, anchoPag - margenX, y); y += 10;
+  });
+}
+function dibujarAutoevaluacion(doc, contenido, margenX, margenY, anchoPag, config) {
+  const [r, g, b] = config.colorPrimario;
+  doc.setFontSize(10); doc.setFont('helvetica', 'italic'); doc.setTextColor(100, 100, 100);
+  doc.text('Marca con un check si cumpliste:', margenX, margenY);
+  let y = margenY + 12;
+  doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+  contenido.items.forEach(item => {
+    doc.setDrawColor(r, g, b); doc.setLineWidth(0.8); doc.rect(margenX, y - 4, 6, 6);
+    const lineas = doc.splitTextToSize(item, anchoPag - margenX * 2 - 15);
+    doc.text(lineas, margenX + 10, y); y += lineas.length * 6 + 5;
+  });
+  y += 15;
+  doc.setDrawColor(100, 100, 100); doc.setLineWidth(0.5);
+  doc.line(margenX + 20, y, margenX + 90, y);
+  doc.line(anchoPag - margenX - 90, y, anchoPag - margenX - 20, y);
+  doc.setFontSize(9);
+  doc.text('Firma del estudiante', margenX + 55, y + 5, { align: 'center' });
+  doc.text('Firma del maestro/a', anchoPag - margenX - 55, y + 5, { align: 'center' });
+}
+</script>
+
+</body>
+</html>

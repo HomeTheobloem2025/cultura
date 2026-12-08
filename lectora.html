@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Nuestras Leyes e Idiomas Geniales de Guatemala!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Quicksand', 'sans-serif'], title: ['Fredoka', 'sans-serif'], book: ['Playfair Display', 'serif'] },
+                    colors: {
+                        woodDark: '#5d3a1a', woodMid: '#8b5a2b', woodLight: '#c19a6b',
+                        parchment: '#fdf6e3', parchmentDark: '#f5e6c8',
+                        bookRed: '#8b0000', bookGreen: '#2d5016', bookBlue: '#1e3a5f',
+                        bookGold: '#d4af37', inkDark: '#3e2723'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #3e2723;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.1) 0%, transparent 40%),
+                repeating-linear-gradient(90deg, rgba(93, 58, 26, 0.4) 0px, rgba(93, 58, 26, 0.4) 2px, rgba(139, 90, 43, 0.3) 2px, rgba(139, 90, 43, 0.3) 4px);
+            background-attachment: fixed;
+            font-family: 'Quicksand', sans-serif;
+            color: #3e2723;
+            min-height: 100vh;
+        }
+        
+        @keyframes floatSlow { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
+        @keyframes dustFloat { 0%, 100% { transform: translateY(0) translateX(0); opacity: 0.4; } 50% { transform: translateY(-20px) translateX(10px); opacity: 0.8; } }
+        .animate-float { animation: floatSlow 4s ease-in-out infinite; }
+        
+        .dust-particle {
+            position: fixed;
+            width: 4px; height: 4px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.8) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            animation: dustFloat 6s ease-in-out infinite;
+        }
+        
+        .bookshelf {
+            background: linear-gradient(180deg, #8b5a2b 0%, #5d3a1a 100%);
+            border-top: 8px solid #3e2723;
+            border-bottom: 8px solid #3e2723;
+            box-shadow: inset 0 10px 20px rgba(0,0,0,0.4), inset 0 -10px 20px rgba(0,0,0,0.4);
+            position: relative;
+        }
+        .bookshelf::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 100%;
+            background-image: repeating-linear-gradient(90deg, transparent 0px, transparent 60px, rgba(0,0,0,0.2) 60px, rgba(0,0,0,0.2) 62px);
+            pointer-events: none;
+        }
+        
+        .module-card {
+            background: linear-gradient(135deg, #fdf6e3 0%, #f5e6c8 100%);
+            border: 4px solid #5d3a1a;
+            border-radius: 8px 20px 20px 8px;
+            box-shadow: 
+                0 0 0 3px #d4af37,
+                8px 8px 0 0 #3e2723,
+                15px 15px 30px rgba(0,0,0,0.5);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 12px; height: 100%;
+            background: linear-gradient(90deg, #8b0000, #5d3a1a);
+            border-right: 2px solid #d4af37;
+        }
+        .module-card::after {
+            content: '📖';
+            position: absolute;
+            top: 10px; right: 10px;
+            font-size: 1.5rem;
+            opacity: 0.4;
+        }
+        .module-card:hover {
+            transform: translateY(-8px) scale(1.02) rotate(-1deg);
+            box-shadow: 
+                0 0 0 3px #d4af37,
+                12px 12px 0 0 #3e2723,
+                20px 20px 40px rgba(0,0,0,0.6);
+        }
+        
+        .info-card-container {
+            background: linear-gradient(145deg, #fdf6e3 0%, #f5e6c8 100%);
+            border: 3px double #8b5a2b;
+            border-radius: 12px;
+            box-shadow: inset 0 0 30px rgba(139, 90, 43, 0.15), 3px 3px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .info-card-container::before {
+            content: '';
+            position: absolute;
+            top: 6px; left: 6px; right: 6px; bottom: 6px;
+            border: 1px dashed rgba(139, 90, 43, 0.3);
+            border-radius: 8px;
+            pointer-events: none;
+        }
+        .info-card-container:hover {
+            transform: translateY(-3px);
+            box-shadow: inset 0 0 30px rgba(139, 90, 43, 0.25), 5px 5px 15px rgba(0,0,0,0.3);
+            border-color: #d4af37;
+        }
+        
+        .highlight-badge {
+            border: 2px solid #d4af37;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #fff9e6 0%, #ffe9a8 100%);
+            box-shadow: 0 3px 8px rgba(212, 175, 55, 0.4), inset 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+        
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: #3e2723; }
+        ::-webkit-scrollbar-thumb { background: #8b5a2b; border-radius: 10px; border: 2px solid #d4af37; }
+        ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+        
+        @keyframes modalPop { 0% { transform: scale(0.9) translateY(20px); opacity: 0; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
+        .animate-pop { animation: modalPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        
+        .frase-motivacional {
+            background: linear-gradient(135deg, #8b5a2b 0%, #5d3a1a 100%);
+            border: 4px double #d4af37;
+            border-radius: 12px;
+            padding: 15px 25px; margin: 15px auto; max-width: 800px;
+            text-align: center; font-weight: 700; color: #fdf6e3;
+            box-shadow: 
+                inset 0 0 20px rgba(212, 175, 55, 0.3),
+                0 8px 20px rgba(0,0,0,0.5),
+                0 0 0 3px #3e2723;
+            font-size: 1rem; position: relative; z-index: 5;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .icono-gigante-deco { 
+            font-size: 4rem; text-align: center; margin: 10px 0; 
+            filter: drop-shadow(0 6px 8px rgba(0,0,0,0.6)); 
+            animation: flotarIcono 3s infinite ease-in-out; 
+            position: relative; z-index: 5; 
+        }
+        @keyframes flotarIcono { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-10px) rotate(5deg); } }
+        
+        .library-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            color: #d4af37;
+            text-shadow: 
+                2px 2px 0 #3e2723,
+                4px 4px 8px rgba(0,0,0,0.6),
+                0 0 30px rgba(212, 175, 55, 0.5);
+            letter-spacing: 1px;
+        }
+        
+        .library-header {
+            background: linear-gradient(180deg, rgba(61, 39, 35, 0.95) 0%, rgba(93, 58, 26, 0.95) 100%);
+            border: 4px double #d4af37;
+            border-radius: 20px;
+            box-shadow: 
+                0 10px 30px rgba(0,0,0,0.6),
+                inset 0 0 40px rgba(212, 175, 55, 0.15);
+            padding: 25px 20px;
+            position: relative;
+        }
+        .library-header::before {
+            content: '📚';
+            position: absolute;
+            top: -25px; left: 30px;
+            font-size: 2rem;
+        }
+        .library-header::after {
+            content: '📚';
+            position: absolute;
+            top: -25px; right: 30px;
+            font-size: 2rem;
+        }
+
+        .modal-95 { width: 95vw !important; max-width: 95vw !important; height: 95vh !important; max-height: 95vh !important; }
+        
+        .modal-content-library {
+            background: linear-gradient(135deg, #fdf6e3 0%, #f5e6c8 100%);
+            border: 6px double #8b5a2b;
+            border-radius: 20px;
+            box-shadow: 
+                0 0 0 4px #d4af37,
+                0 25px 60px rgba(0,0,0,0.7),
+                inset 0 0 60px rgba(139, 90, 43, 0.15);
+            position: relative;
+        }
+        .modal-content-library::before {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 2px dashed rgba(139, 90, 43, 0.4);
+            border-radius: 12px;
+            pointer-events: none;
+        }
+
+        .btn-library {
+            background: linear-gradient(180deg, #8b5a2b 0%, #5d3a1a 100%);
+            color: #fdf6e3;
+            border: 3px solid #d4af37;
+            border-radius: 12px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            box-shadow: 
+                0 4px 0 #3e2723,
+                inset 0 1px 0 rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        .btn-library:hover {
+            background: linear-gradient(180deg, #a06b35 0%, #8b5a2b 100%);
+            transform: translateY(-3px);
+            box-shadow: 
+                0 7px 0 #3e2723,
+                inset 0 1px 0 rgba(255,255,255,0.3),
+                0 0 20px rgba(212, 175, 55, 0.4);
+        }
+        .btn-library:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #3e2723;
+        }
+
+        /* EJERCICIOS INTERACTIVOS */
+        .ejercicio-nav { 
+            display: flex; align-items: center; justify-content: space-between; gap: 15px; 
+            padding: 12px 20px; 
+            background: linear-gradient(135deg, #f5e6c8, #fdf6e3);
+            border-radius: 16px; margin-bottom: 15px; 
+            border: 3px double #8b5a2b;
+            box-shadow: inset 0 0 20px rgba(139, 90, 43, 0.1);
+        }
+        .ejercicio-nav .titulo-hoja { 
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem; color: #3e2723; font-weight: 700; flex: 1; text-align: center; 
+        }
+        .btn-nav { 
+            background: linear-gradient(180deg, #8b5a2b, #5d3a1a);
+            color: #fdf6e3; border: 2px solid #d4af37; 
+            padding: 10px 18px; border-radius: 12px; cursor: pointer; 
+            transition: all 0.2s; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 0.9rem;
+            box-shadow: 0 3px 0 #3e2723;
+        }
+        .btn-nav:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #3e2723, 0 0 15px rgba(212, 175, 55, 0.4); }
+        .btn-nav:disabled { opacity: 0.4; cursor: not-allowed; }
+        .ejercicio-contenido { 
+            flex: 1; overflow-y: auto; padding: 15px; 
+            background: rgba(255,255,255,0.5); 
+            border-radius: 15px; margin-bottom: 15px;
+            border: 2px dashed #8b5a2b;
+        }
+
+        .ejercicio-sopa { display: grid; gap: 3px; justify-content: center; margin: 15px auto; }
+        .ejercicio-sopa .celda { width: 34px; height: 34px; background: #fdf6e3; border: 2px solid #8b5a2b; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; color: #3e2723; border-radius: 5px; cursor: pointer; }
+        .ejercicio-sopa .celda.seleccionada { background: #d4af37; border-color: #8b0000; color: white; }
+
+        .ejercicio-completar .banco { background: #f5e6c8; border: 3px dashed #8b5a2b; border-radius: 15px; padding: 12px; margin-bottom: 15px; display: flex; flex-wrap: wrap; gap: 8px; }
+        .ejercicio-completar .banco span { background: #fdf6e3; padding: 6px 14px; border-radius: 12px; border: 2px solid #d4af37; font-weight: 800; color: #3e2723; cursor: pointer; }
+        .ejercicio-completar .banco span.usada { opacity: 0.4; text-decoration: line-through; }
+        .ejercicio-completar .oracion { background: #fdf6e3; padding: 12px 15px; border-radius: 12px; margin-bottom: 10px; font-size: 1rem; line-height: 1.7; border: 2px solid #8b5a2b; color: #3e2723; }
+        .ejercicio-completar .hueco { display: inline-block; min-width: 130px; border-bottom: 2px solid #8b5a2b; padding: 2px 8px; color: #8b0000; font-weight: 800; text-align: center; cursor: pointer; background: #f5e6c8; }
+        .ejercicio-completar .hueco.lleno { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+
+        .ejercicio-relacionar { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .ejercicio-relacionar .columna { display: flex; flex-direction: column; gap: 10px; }
+        .ejercicio-relacionar .item { background: #fdf6e3; padding: 12px 15px; border-radius: 12px; border: 2px solid #8b5a2b; font-weight: 700; color: #3e2723; cursor: pointer; }
+        .ejercicio-relacionar .item.seleccionado { background: #d4af37; border-color: #8b0000; color: white; }
+        .ejercicio-relacionar .item.conectado { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+
+        .ejercicio-vf .item { display: flex; justify-content: space-between; align-items: center; gap: 15px; background: #fdf6e3; padding: 12px 15px; border-radius: 12px; margin-bottom: 10px; border: 2px solid #8b5a2b; }
+        .ejercicio-vf .item span { flex: 1; font-size: 0.95rem; color: #3e2723; }
+        .ejercicio-vf .item .botones { display: flex; gap: 8px; }
+        .ejercicio-vf .btn-vf { width: 45px; height: 45px; border-radius: 12px; border: 3px solid; font-size: 1.3rem; cursor: pointer; background: #fdf6e3; font-weight: 700; }
+        .ejercicio-vf .btn-vf.v { border-color: #16a34a; color: #16a34a; }
+        .ejercicio-vf .btn-vf.f { border-color: #dc2626; color: #dc2626; }
+        .ejercicio-vf .btn-vf.seleccionado { background: #d4af37; border-color: #8b0000; color: white; }
+
+        .ejercicio-crucigrama .pista-row { display: flex; align-items: center; gap: 10px; background: #fdf6e3; padding: 10px 15px; border-radius: 12px; margin-bottom: 8px; flex-wrap: wrap; border: 2px solid #8b5a2b; }
+        .ejercicio-crucigrama .pista-row .num { background: #8b5a2b; color: #d4af37; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; border: 2px solid #d4af37; }
+        .ejercicio-crucigrama .pista-row .pista { flex: 1; font-size: 0.9rem; font-weight: 700; min-width: 200px; color: #3e2723; }
+        .ejercicio-crucigrama .pista-row .casillas { display: flex; gap: 3px; flex-wrap: wrap; }
+        .ejercicio-crucigrama .pista-row .casilla { width: 30px; height: 30px; border: 2px solid #8b5a2b; border-radius: 5px; text-align: center; font-size: 1rem; color: #3e2723; background: #fdf6e3; font-weight: 700; }
+
+        .ejercicio-nombre .item { display: flex; align-items: center; gap: 15px; background: #f5e6c8; border: 3px solid #8b5a2b; border-radius: 15px; padding: 15px 20px; margin-bottom: 12px; }
+        .ejercicio-nombre .item .pista-icono { font-size: 2.5rem; flex-shrink: 0; }
+        .ejercicio-nombre .item .descripcion { flex: 1; font-weight: 700; color: #3e2723; font-size: 1rem; }
+        .ejercicio-nombre .item input { width: 200px; padding: 10px; border: 2px solid #8b5a2b; border-radius: 10px; text-align: center; font-size: 1rem; font-weight: 700; background: #fdf6e3; }
+
+        .ejercicio-preguntas .pregunta { background: #fdf6e3; padding: 15px; border-radius: 12px; margin-bottom: 12px; border: 2px solid #8b5a2b; }
+        .ejercicio-preguntas .pregunta p { font-weight: 700; margin-bottom: 8px; color: #3e2723; }
+        .ejercicio-preguntas .pregunta textarea { width: 100%; min-height: 70px; padding: 10px; border: 2px solid #8b5a2b; border-radius: 10px; font-family: inherit; font-size: 0.95rem; resize: vertical; background: #fdf6e3; }
+
+        .ejercicio-clasificar .categorias { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 15px; }
+        .ejercicio-clasificar .categoria { background: #f5e6c8; border: 3px solid #8b5a2b; border-radius: 15px; padding: 12px; min-height: 180px; }
+        .ejercicio-clasificar .categoria h5 { color: #3e2723; text-align: center; margin-bottom: 10px; font-size: 0.95rem; font-weight: 700; font-family: 'Playfair Display', serif; }
+        .ejercicio-clasificar .categoria .zona { min-height: 130px; border: 2px dashed #8b5a2b; border-radius: 10px; padding: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; }
+
+        .palabras-suelta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; padding: 10px; background: #f5e6c8; border-radius: 12px; border: 2px dashed #8b5a2b; }
+        .palabras-suelta .palabra-chip { background: #fdf6e3; padding: 8px 14px; border-radius: 12px; border: 2px solid #d4af37; font-weight: 800; color: #3e2723; cursor: pointer; }
+
+        .ejercicio-escribir .palabra-bloque { background: #f5e6c8; border: 2px solid #8b5a2b; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+        .ejercicio-escribir .palabra-bloque h5 { color: #3e2723; margin-bottom: 6px; font-weight: 700; font-family: 'Playfair Display', serif; }
+        .ejercicio-escribir .palabra-bloque textarea { width: 100%; min-height: 55px; padding: 8px; border: 2px solid #8b5a2b; border-radius: 8px; font-family: inherit; font-size: 0.95rem; resize: vertical; background: #fdf6e3; }
+
+        .ejercicio-autoevaluacion .item { display: flex; align-items: center; gap: 12px; padding: 12px; background: #fdf6e3; border-radius: 12px; margin-bottom: 8px; border: 2px solid #8b5a2b; color: #3e2723; }
+        .ejercicio-autoevaluacion .item input[type="checkbox"] { width: 24px; height: 24px; accent-color: #8b5a2b; cursor: pointer; }
+
+        .ejercicio-colorear .simbolos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 15px; }
+        .ejercicio-colorear .simbolo-item { background: #fdf6e3; border: 3px dashed #8b5a2b; border-radius: 15px; padding: 15px; display: flex; flex-direction: column; align-items: center; }
+        .ejercicio-colorear .simbolo-item .emoji-grande { font-size: 4rem; margin-bottom: 8px; }
+        .ejercicio-colorear .simbolo-item .nombre { font-weight: 700; color: #3e2723; font-size: 0.9rem; margin-bottom: 5px; }
+        .ejercicio-colorear .simbolo-item input { width: 100%; padding: 6px; border: 2px solid #8b5a2b; border-radius: 8px; text-align: center; font-size: 0.85rem; background: #fdf6e3; }
+
+        .pdf-loading { position: fixed; inset: 0; background: rgba(62, 39, 35, 0.95); backdrop-filter: blur(8px); z-index: 10000; display: none; flex-direction: column; align-items: center; justify-content: center; color: #d4af37; font-family: 'Playfair Display', serif; gap: 20px; }
+        .pdf-loading.activo { display: flex; }
+        .pdf-loading .spinner { width: 70px; height: 70px; border: 8px solid rgba(212, 175, 55, 0.2); border-top-color: #d4af37; border-radius: 50%; animation: girarSpinner 1s linear infinite; }
+        .pdf-loading .texto-carga { font-size: 1.4rem; font-weight: 700; text-align: center; padding: 0 20px; }
+        @keyframes girarSpinner { to { transform: rotate(360deg); } }
+
+        @media (max-width: 768px) {
+            .ejercicio-clasificar .categorias { grid-template-columns: 1fr; }
+            .ejercicio-relacionar { grid-template-columns: 1fr; }
+            .ejercicio-nombre .item { flex-direction: column; text-align: center; }
+            .ejercicio-nombre .item input { width: 100%; }
+            .ejercicio-colorear .simbolos-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-16 flex flex-col items-center relative">
+
+    <!-- Partículas de polvo dorado -->
+    <div class="dust-particle" style="top: 10%; left: 15%; animation-delay: 0s;"></div>
+    <div class="dust-particle" style="top: 25%; left: 80%; animation-delay: 1s;"></div>
+    <div class="dust-particle" style="top: 45%; left: 10%; animation-delay: 2s;"></div>
+    <div class="dust-particle" style="top: 65%; left: 90%; animation-delay: 3s;"></div>
+    <div class="dust-particle" style="top: 80%; left: 25%; animation-delay: 4s;"></div>
+    <div class="dust-particle" style="top: 35%; left: 55%; animation-delay: 5s;"></div>
+
+    <div id="mainContent" class="w-full max-w-6xl flex flex-col items-center relative z-10">
+        
+        <header class="w-full max-w-6xl pt-8 pb-4 px-6 text-center relative">
+            <div id="studentBadge" class="mb-3 inline-flex items-center gap-2 bg-[#3e2723] border-2 border-[#d4af37] px-4 py-1.5 rounded-full text-[#d4af37] font-title text-xs sm:text-sm font-bold shadow-lg">
+                ⭐ Cargando estudiante...
+            </div>
+            
+            <div class="library-header mb-6 animate-float">
+                <div class="inline-flex items-center gap-3 bg-[#3e2723] px-6 py-2.5 rounded-full border-2 border-[#d4af37] shadow-xl mb-4">
+                    <span class="text-2xl">🏛️</span>
+                    <span class="font-title font-bold text-[#d4af37] text-sm md:text-base tracking-wide">BIBLIOTECA DE GUATEMALA</span>
+                    <span class="text-2xl">📜</span>
+                </div>
+                <h1 class="library-title text-3xl sm:text-4xl md:text-5xl mb-3 leading-tight">Nuestras Leyes e Idiomas Geniales</h1>
+                <p class="text-[#f5e6c8] max-w-3xl mx-auto font-semibold text-sm md:text-base leading-relaxed">Un lugar superdivertido para aprender cómo nos respetamos, cuidamos nuestras lenguas y vivimos felices juntos en nuestro lindo país.</p>
+            </div>
+            
+            <div class="frase-motivacional">✨ "Conocer nuestras leyes y idiomas nos hace más sabios y orgullosos de ser guatemaltecos." ✨</div>
+            <div class="icono-gigante-deco">⚖️📚🇬🇹</div>
+        </header>
+
+        <div class="bookshelf w-full max-w-6xl h-8 mb-6 rounded-lg"></div>
+
+        <main class="w-full max-w-6xl px-4">
+            <!-- FILA 1 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div class="module-card p-6 flex flex-col justify-between pl-8">
+                    <div>
+                        <div class="h-36 w-full mb-4 rounded-lg overflow-hidden relative shadow-inner border-2 border-[#8b5a2b]">
+                            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=600&q=80" alt="Libro" class="w-full h-full object-cover sepia-[0.3] contrast-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#3e2723]/60 to-transparent"></div>
+                        </div>
+                        <h2 class="font-book text-xl font-bold text-center text-[#3e2723] mb-2">1. ¿Cómo empezó todo?</h2>
+                        <p class="text-[#5d3a1a] text-center text-sm font-medium leading-relaxed mb-6">Descubre cómo las personas hacían sus acuerdos antes: ¡desde reglas escritas en piedras hasta las leyes de hoy!</p>
+                    </div>
+                    <button onclick="openModule(1)" class="btn-library w-full py-3.5 px-4 text-base">Explorar Módulo 📜</button>
+                </div>
+                
+                <div class="module-card p-6 flex flex-col justify-between pl-8">
+                    <div>
+                        <div class="h-36 w-full mb-4 rounded-lg overflow-hidden relative shadow-inner border-2 border-[#8b5a2b]">
+                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=80" alt="Idiomas" class="w-full h-full object-cover sepia-[0.3] contrast-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#3e2723]/60 to-transparent"></div>
+                        </div>
+                        <h2 class="font-book text-xl font-bold text-center text-[#3e2723] mb-2">2. Las Leyes y Nuestros Idiomas</h2>
+                        <p class="text-[#5d3a1a] text-center text-sm font-medium leading-relaxed mb-6">Aprende por qué es tan importante respetar las 22 lenguas Mayas, Garífuna, Xinka y el Español.</p>
+                    </div>
+                    <button onclick="openModule(2)" class="btn-library w-full py-3.5 px-4 text-base">Explorar Módulo 📖</button>
+                </div>
+                
+                <div class="module-card p-6 flex flex-col justify-between pl-8">
+                    <div>
+                        <div class="h-36 w-full mb-4 rounded-lg overflow-hidden relative shadow-inner border-2 border-[#8b5a2b]">
+                            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80" alt="Escuela" class="w-full h-full object-cover sepia-[0.3] contrast-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#3e2723]/60 to-transparent"></div>
+                        </div>
+                        <h2 class="font-book text-xl font-bold text-center text-[#3e2723] mb-2">3. Aprender en Nuestro Idioma</h2>
+                        <p class="text-[#5d3a1a] text-center text-sm font-medium leading-relaxed mb-6">¿Sabías que podemos aprender en la escuela con el idioma de nuestros abuelitos? ¡Descubre cómo!</p>
+                    </div>
+                    <button onclick="openModule(3)" class="btn-library w-full py-3.5 px-4 text-base">Explorar Módulo 🎓</button>
+                </div>
+            </div>
+
+            <div class="bookshelf w-full h-6 mb-8 rounded-lg"></div>
+
+            <!-- FILA 2 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div class="module-card p-6 flex flex-col justify-between pl-8">
+                    <div>
+                        <div class="h-36 w-full mb-4 rounded-lg overflow-hidden relative shadow-inner border-2 border-[#8b5a2b]">
+                            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80" alt="Amigos" class="w-full h-full object-cover sepia-[0.3] contrast-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#3e2723]/60 to-transparent"></div>
+                        </div>
+                        <h2 class="font-book text-xl font-bold text-center text-[#3e2723] mb-2">4. Todos Somos Iguales y Valiosos</h2>
+                        <p class="text-[#5d3a1a] text-center text-sm font-medium leading-relaxed mb-6">Conoce cómo los países se unen para cuidar a las comunidades, sus tierras y sus lindas costumbres.</p>
+                    </div>
+                    <button onclick="openModule(4)" class="btn-library w-full py-3.5 px-4 text-base">Explorar Módulo 🤝</button>
+                </div>
+                
+                <div class="module-card p-6 flex flex-col justify-between pl-8">
+                    <div>
+                        <div class="h-36 w-full mb-4 rounded-lg overflow-hidden relative shadow-inner border-2 border-[#8b5a2b]">
+                            <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80" alt="Diccionario" class="w-full h-full object-cover sepia-[0.3] contrast-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#3e2723]/60 to-transparent"></div>
+                        </div>
+                        <h2 class="font-book text-xl font-bold text-center text-[#3e2723] mb-2">5. Diccionario Divertido</h2>
+                        <p class="text-[#5d3a1a] text-center text-sm font-medium leading-relaxed mb-6">¡Descubre qué significan palabras grandes con explicaciones fáciles y súper sencillas!</p>
+                    </div>
+                    <button onclick="openDictionary()" class="btn-library w-full py-3.5 px-4 text-base">Abrir Diccionario 📚</button>
+                </div>
+                
+                <div class="module-card p-6 flex flex-col justify-between pl-8">
+                    <div>
+                        <div class="h-36 w-full mb-4 rounded-lg overflow-hidden relative shadow-inner border-2 border-[#8b5a2b]">
+                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80" alt="Juego" class="w-full h-full object-cover sepia-[0.3] contrast-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#3e2723]/60 to-transparent"></div>
+                        </div>
+                        <h2 class="font-book text-xl font-bold text-center text-[#3e2723] mb-2">6. Juego de Preguntas</h2>
+                        <p class="text-[#5d3a1a] text-center text-sm font-medium leading-relaxed mb-6">¡Ponte a prueba! Responde preguntas muy sencillas y gana tu medalla de súper aprendizaje.</p>
+                    </div>
+                    <button onclick="openQuiz()" class="btn-library w-full py-3.5 px-4 text-base">Comenzar Juego 🏆</button>
+                </div>
+            </div>
+
+            <div class="bookshelf w-full h-6 mb-8 rounded-lg"></div>
+
+            <!-- FILA 3: NUEVA TARJETA DE HOJAS DE TRABAJO -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div class="module-card p-6 flex flex-col justify-between pl-8">
+                    <div>
+                        <div class="h-36 w-full mb-4 rounded-lg overflow-hidden relative shadow-inner border-2 border-[#8b5a2b]">
+                            <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80" alt="Hojas de Trabajo" class="w-full h-full object-cover sepia-[0.3] contrast-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#3e2723]/60 to-transparent"></div>
+                        </div>
+                        <h2 class="font-book text-xl font-bold text-center text-[#3e2723] mb-2">7. Hojas de Trabajo</h2>
+                        <p class="text-[#5d3a1a] text-center text-sm font-medium leading-relaxed mb-6">¡10 hojas interactivas para practicar y aprender! Sopa de letras, crucigrama, preguntas y más.</p>
+                    </div>
+                    <button onclick="abrirEjercicios()" class="btn-library w-full py-3.5 px-4 text-base">📝 Abrir Hojas de Trabajo</button>
+                </div>
+            </div>
+            
+            <div class="bookshelf w-full h-8 mb-8 rounded-lg"></div>
+            
+            <div class="frase-motivacional mb-6">🌟 "Un libro es un sueño que sostienes con las manos." 🌟</div>
+            <div class="icono-gigante-deco">🦉📚✨</div>
+        </main>
+    </div>
+
+    <!-- Modal Principal para Módulos/Diccionario/Quiz -->
+    <div id="moduleModal" class="fixed inset-0 bg-black/70 backdrop-blur-md z-50 hidden p-2 flex justify-center items-center">
+        <div class="modal-content-library modal-95 p-6 sm:p-8 md:p-10 animate-pop flex flex-col justify-between overflow-hidden">
+            <div id="modalHeader" class="flex items-center justify-center gap-3 text-center pb-4 border-b-2 border-dashed border-[#8b5a2b] flex-shrink-0"></div>
+            <div id="modalBody" class="flex-grow overflow-y-auto my-4 pr-2 space-y-6 relative z-10"></div>
+            <div class="pt-3 border-t-2 border-dashed border-[#8b5a2b] flex justify-center flex-shrink-0">
+                <button onclick="closeModal()" class="btn-library px-10 py-3 text-base sm:text-lg">Cerrar Pantalla ❌</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL EJERCICIOS (HOJAS DE TRABAJO) -->
+    <div id="modal-ejercicios" class="fixed inset-0 bg-black/70 backdrop-blur-md z-[100] hidden p-2 flex justify-center items-center">
+        <div class="modal-content-library modal-95 p-6 sm:p-8 md:p-10 animate-pop flex flex-col justify-between overflow-hidden">
+            <div class="ejercicio-nav">
+                <button class="btn-nav" id="btn-hoja-anterior" onclick="hojaAnterior()">⬅️ Anterior</button>
+                <div class="titulo-hoja" id="titulo-hoja-actual">Hoja 1 de 10</div>
+                <button class="btn-nav" id="btn-hoja-siguiente" onclick="hojaSiguiente()">Siguiente ➡️</button>
+            </div>
+            <h2 id="subtitulo-hoja" class="text-center text-[#3e2723] mb-4 font-book text-xl">Hoja 1</h2>
+            <div class="ejercicio-contenido" id="ejercicio-contenido"></div>
+            <div class="flex flex-col sm:flex-row gap-3 mt-3 pt-3 border-t-2 border-dashed border-[#8b5a2b]">
+                <button onclick="imprimirHojaActual()" class="flex-1 btn-library py-3.5 px-4 text-sm sm:text-base">🖨️ Imprimir esta hoja</button>
+                <button onclick="imprimirTodasLasHojas()" id="btn-imprimir-todas" class="flex-1 btn-library py-3.5 px-4 text-sm sm:text-base hidden">🖨️ Imprimir TODAS las hojas</button>
+                <button onclick="closeModalEjercicios()" class="flex-1 btn-library py-3.5 px-4 text-sm sm:text-base">❌ Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="pdf-loading" id="pdfLoading">
+        <div class="spinner"></div>
+        <div class="texto-carga">📚 Generando tus hojas de ejercicios...</div>
+    </div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', function() {
+            const nombre = localStorage.getItem('estudianteNombre') || 'Invitado';
+            const grado = localStorage.getItem('estudianteGrado') || '-';
+            const seccion = localStorage.getItem('estudianteSeccion') || '-';
+            const badge = document.getElementById('studentBadge');
+            badge.innerHTML = `⭐ Estudiante: <b>${nombre}</b> | ${grado} - ${seccion}`;
+        });
+
+        const moduleData = {
+            1: { title: "1. ¿Cómo empezó todo?", icons: "📜 🎀 ✨", content: `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="info-card-container p-6"><div class="flex items-start gap-4 mb-3"><div class="w-14 h-14 rounded-2xl bg-[#8b5a2b] text-[#d4af37] flex items-center justify-center text-3xl font-bold flex-shrink-0 border-2 border-[#d4af37]">🗣️</div><div><h3 class="font-book text-xl font-bold text-[#3e2723]">De las Habladurías a los Escritos</h3><span class="text-xs font-bold text-[#8b5a2b] bg-[#f5e6c8] px-3 py-1 rounded-md border border-[#8b5a2b]">Historia Sencilla</span></div></div><p class="text-sm text-[#3e2723] leading-relaxed mb-4">Hace muchos años, las personas solo hacían promesas platicando. Pero a veces a alguien se le olvidaba lo que prometió, así que tuvieron que buscar una solución mejor.</p><div class="highlight-badge p-4"><h4 class="font-book text-sm font-bold text-[#3e2723] mb-1">📌 ¡Reglas talladas en Piedras!</h4><p class="text-xs text-[#5d3a1a]">Para que nadie olvidara las reglas, empezaron a escribirlas en <strong>tablas de piedra y pergaminos</strong>.</p></div></div>
+                    <div class="info-card-container p-6"><div class="flex items-start gap-4 mb-3"><div class="w-14 h-14 rounded-2xl bg-[#8b0000] text-[#d4af37] flex items-center justify-center text-3xl font-bold flex-shrink-0 border-2 border-[#d4af37]">🏛️</div><div><h3 class="font-book text-xl font-bold text-[#3e2723]">Nuestro Libro Mágico de Leyes</h3><span class="text-xs font-bold text-[#8b0000] bg-[#f5e6c8] px-3 py-1 rounded-md border border-[#8b0000]">La Constitución</span></div></div><p class="text-sm text-[#3e2723] leading-relaxed mb-4">Hoy en Guatemala tenemos un libro supremo llamado la <strong>Constitución</strong>. Ahí dice que todos tenemos derecho a ser felices, jugar, ir a la escuela y ser respetados.</p><div class="highlight-badge p-4"><h4 class="font-book text-sm font-bold text-[#3e2723] mb-1">💡 Respeto para Todos:</h4><p class="text-xs text-[#5d3a1a]">También se hicieron leyes especiales para cuidar las tradiciones de las comunidades nativas.</p></div></div>
+                </div>` },
+            2: { title: "2. Las Leyes y Nuestros Idiomas", icons: "📜 🗣️ ✨", content: `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="info-card-container p-6"><h3 class="font-book text-xl font-bold text-[#3e2723] mb-3">💡 Guatemala Habla Muchas Lenguas</h3><p class="text-sm text-[#3e2723] leading-relaxed mb-4">En Guatemala no todos hablamos igual. ¡Eso es genial! Hablamos Español, 22 idiomas Mayas, Garífuna y Xinka.</p><div class="highlight-badge p-4"><h4 class="font-book text-sm font-bold text-[#3e2723] mb-1">📜 Regla de Oro:</h4><p class="text-xs text-[#5d3a1a]">La <strong>Ley de Idiomas Nacionales</strong> dice que todos los idiomas son igual de valiosos.</p></div></div>
+                    <div class="info-card-container p-6"><h3 class="font-book text-xl font-bold text-[#3e2723] mb-3">⚖️ Lo que dicen los Artículos</h3><div class="space-y-3"><div class="p-3.5 bg-[#fdf6e3] rounded-xl border-2 border-[#8b5a2b]"><h5 class="font-book font-bold text-sm text-[#3e2723]">Artículo 1: Lengua Oficial</h5><p class="text-xs text-[#5d3a1a]">El español es oficial y respetamos todas las lenguas indígenas.</p></div><div class="p-3.5 bg-[#fdf6e3] rounded-xl border-2 border-[#8b0000]"><h5 class="font-book font-bold text-sm text-[#3e2723]">Artículo 2: Identidad Unida</h5><p class="text-xs text-[#5d3a1a]">Hablar diferentes idiomas nos hace un país fuerte.</p></div><div class="p-3.5 bg-[#fdf6e3] rounded-xl border-2 border-[#d4af37]"><h5 class="font-book font-bold text-sm text-[#3e2723]">Artículo 8: Libertad de Expresión</h5><p class="text-xs text-[#5d3a1a]">Tienes derecho a expresarte en tu idioma materno.</p></div></div></div>
+                </div>` },
+            3: { title: "3. Aprender en Nuestro Idioma", icons: "🎓 🏫 ✨", content: `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="info-card-container p-6"><h3 class="font-book text-lg font-bold text-[#3e2723] mb-4">🏫 Escuelas Bilingües</h3><p class="text-sm text-[#3e2723] leading-relaxed mb-4">Para que ningún niño sufra en la escuela por no entender, el gobierno ordenó que las escuelas enseñen en Español y en la lengua local.</p><div class="p-4 bg-[#f5e6c8] border-2 border-[#2d5016] rounded-2xl text-xs text-[#3e2723] font-semibold">🌟 <strong>DIGEBI:</strong> Grupo de maestros encargados de preparar libros coloridos en muchos idiomas.</div></div>
+                    <div class="info-card-container p-6"><h3 class="font-book text-lg font-bold text-[#3e2723] mb-4">🚨 Salvar Idiomas en Riesgo</h3><p class="text-sm text-[#3e2723] leading-relaxed mb-4">Algunos idiomas tienen poquitos abuelitos que los hablan. ¡Por eso hay programas especiales para enseñárselos a los niños!</p><div class="p-4 bg-[#f5e6c8] border-2 border-[#8b0000] rounded-2xl text-xs text-[#3e2723] font-semibold">💖 <strong>Idiomas a proteger:</strong> Itza', Uspanteko, Sipakapense, Tektiteko y Mopan.</div></div>
+                </div>` },
+            4: { title: "4. Todos Somos Iguales y Valiosos", icons: "🕊️ 🌍 ✨", content: `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="info-card-container p-6"><h3 class="font-book text-lg font-bold text-[#3e2723] mb-4">🤝 Los Acuerdos de Paz (AIDPI)</h3><p class="text-sm text-[#3e2723] leading-relaxed mb-4">En 1995, las personas de Guatemala prometieron no pelear más y firmaron un acuerdo para cuidar la cultura Maya, Garífuna y Xinka.</p></div>
+                    <div class="info-card-container p-6"><h3 class="font-book text-lg font-bold text-[#3e2723] mb-4">🌐 Amigos de la ONU</h3><p class="text-sm text-[#3e2723] leading-relaxed mb-4">Países de todo el mundo se reunieron en la ONU para hacer una lista de superpoderes (derechos) para los pueblos indígenas.</p></div>
+                </div>` }
+        };
+
+        const dictionaryTerms = [
+            { term: "Pluriculturalidad", icon: "🌈", def: "Es cuando muchas personas con costumbres y vestidos diferentes viven juntas como buenas amigas." },
+            { term: "Convenio 169 OIT", icon: "🌍", def: "Un acuerdo internacional muy importante que defiende los derechos y tradiciones de los pueblos originarios." },
+            { term: "AIDPI", icon: "🤝", def: "Un compromiso firmado en Guatemala para valorar la historia, traje e idiomas de nuestros pueblos." },
+            { term: "Consulta Previa", icon: "🗣️", def: "Preguntar con respeto a una comunidad si están de acuerdo antes de construir algo cerca de su hogar." },
+            { term: "Resarcimiento", icon: "🎁", def: "Reparar o dar un regalo justo cuando a alguien se le hizo un daño en el pasado." },
+            { term: "Multilingüismo", icon: "💬", def: "¡Significa que en un mismo país se hablan muchos idiomas diferentes!" }
+        ];
+
+        const quizQuestions = [
+            { q: "¿Cuál es el idioma oficial que se habla en toda Guatemala?", options: ["El Español", "El Inglés", "El Francés", "El Alemán"], correct: 0 },
+            { q: "¿Dónde escribían las reglas antiguamente para que no se borraran?", options: ["En hojas de árboles", "En tablas de piedra y pergaminos", "En la arena del mar", "En nubes del cielo"], correct: 1 },
+            { q: "¿Cómo se llama el libro supremo donde están todas nuestras leyes?", options: ["Diccionario", "Constitución Política", "Libro de Cuentos", "Cuaderno de Tareas"], correct: 1 },
+            { q: "¿Cuántos idiomas de origen Maya existen oficialmente?", options: ["5 idiomas", "10 idiomas", "22 idiomas", "100 idiomas"], correct: 2 },
+            { q: "La ley dice que todos los idiomas de Guatemala son:", options: ["Igual de importantes y valiosos", "Feos", "Solo para hablar en casa", "Secretos"], correct: 0 },
+            { q: "¿Qué significa aprender en una Escuela Bilingüe?", options: ["Aprender a cantar", "Aprender en dos idiomas", "Aprender solo a dibujar", "Jugar todo el día"], correct: 1 },
+            { q: "¿Cómo se llaman los pueblos nativos junto al pueblo Maya?", options: ["Garífuna y Xinka", "Estatua y Piedra", "Sol y Luna", "Río y Lago"], correct: 0 },
+            { q: "El acuerdo de paz firmado en 1995 para respetar a los pueblos indígenas se llama:", options: ["AIDPI", "FIFA", "UNO", "ABC"], correct: 0 },
+            { q: "¿En qué año firmaron los países de la ONU la lista de derechos indígenas?", options: ["En el año 2007", "Hace 1,000 años", "Ayer", "En el año 1800"], correct: 0 },
+            { q: "¿Qué se debe hacer antes de realizar un proyecto en tierras de una comunidad?", options: ["Hacer una Consulta Previa y preguntarles con respeto", "Llegar sin avisar", "No decirles nada", "Enojarse"], correct: 0 }
+        ];
+
+        function openModule(num) {
+            const data = moduleData[num];
+            if(!data) return;
+            document.getElementById('modalHeader').innerHTML = `<span class="text-3xl">${data.icons}</span><h2 class="font-book text-2xl font-bold text-[#3e2723]">${data.title}</h2>`;
+            document.getElementById('modalBody').innerHTML = data.content;
+            document.getElementById('moduleModal').classList.remove('hidden');
+            document.getElementById('moduleModal').style.display = 'flex';
+        }
+
+        function openDictionary() {
+            document.getElementById('modalHeader').innerHTML = `<span class="text-3xl">📖 🌸</span><h2 class="font-book text-2xl font-bold text-[#3e2723]">Diccionario Divertido</h2>`;
+            let html = `<div class="grid grid-cols-1 md:grid-cols-2 gap-5">`;
+            dictionaryTerms.forEach(item => { 
+                html += `<div class="p-5 rounded-2xl bg-[#fdf6e3] border-2 border-[#8b5a2b] shadow-md"><div class="font-book font-bold text-[#3e2723] text-lg flex items-center gap-2 mb-3"><span class="text-2xl">${item.icon}</span> ${item.term}</div><div class="p-4 bg-[#f5e6c8] rounded-xl border border-[#d4af37] text-sm text-[#3e2723] font-medium">${item.def}</div></div>`; 
+            });
+            html += `</div>`;
+            document.getElementById('modalBody').innerHTML = html;
+            document.getElementById('moduleModal').classList.remove('hidden');
+            document.getElementById('moduleModal').style.display = 'flex';
+        }
+
+        let currentQuestionIndex = 0;
+        let userAnswers = {};
+
+        function openQuiz() {
+            currentQuestionIndex = 0; userAnswers = {};
+            document.getElementById('modalHeader').innerHTML = `<span class="text-3xl">🏆 📜</span><h2 class="font-book text-2xl font-bold text-[#3e2723]">Juego de Preguntas</h2>`;
+            renderQuestion();
+            document.getElementById('moduleModal').classList.remove('hidden');
+            document.getElementById('moduleModal').style.display = 'flex';
+        }
+
+        function renderQuestion() {
+            const q = quizQuestions[currentQuestionIndex];
+            const total = quizQuestions.length;
+            let html = `<div class="space-y-6 max-w-4xl mx-auto py-2"><div class="flex justify-between items-center bg-[#f5e6c8] p-4 rounded-2xl border-2 border-[#8b5a2b]"><span class="font-book font-bold text-[#3e2723]">Pregunta ${currentQuestionIndex + 1} de ${total}</span><div class="w-48 bg-[#fdf6e3] h-4 rounded-full overflow-hidden border-2 border-[#8b5a2b]"><div class="bg-gradient-to-r from-[#8b0000] to-[#d4af37] h-full transition-all" style="width: ${((currentQuestionIndex + 1) / total) * 100}%"></div></div></div><div class="p-6 bg-[#fdf6e3] rounded-3xl border-2 border-[#8b5a2b] shadow-md"><div class="font-book font-bold text-[#3e2723] text-lg mb-6">${currentQuestionIndex + 1}. ${q.q}</div><div class="grid grid-cols-1 gap-3.5">`;
+            q.options.forEach((opt, optIdx) => {
+                const isChecked = userAnswers[currentQuestionIndex] === optIdx ? 'checked' : '';
+                html += `<label class="flex items-center gap-4 p-4 rounded-2xl border-2 border-[#d4af37]/40 hover:bg-[#f5e6c8] cursor-pointer text-sm text-[#3e2723] font-semibold transition-all"><input type="radio" name="current_q" value="${optIdx}" ${isChecked} onchange="saveAnswer(${optIdx})" class="accent-[#8b0000] w-6 h-6"><span>${opt}</span></label>`;
+            });
+            html += `</div></div><div class="flex justify-between items-center pt-2"><button onclick="prevQuestion()" ${currentQuestionIndex === 0 ? 'disabled class="opacity-40 px-6 py-3 bg-gray-200 text-gray-500 font-title rounded-2xl"' : 'class="btn-library px-6 py-3"'}>⬅️ Anterior</button>`;
+            if (currentQuestionIndex < total - 1) {
+                html += `<button onclick="nextQuestion()" class="btn-library px-8 py-3">Siguiente ➡️</button>`;
+            } else {
+                html += `<button onclick="checkQuiz()" class="btn-library px-8 py-3">Finalizar 📊</button>`;
+            }
+            html += `</div></div>`;
+            document.getElementById('modalBody').innerHTML = html;
+        }
+
+        function saveAnswer(optIdx) { userAnswers[currentQuestionIndex] = optIdx; }
+        function nextQuestion() { if (currentQuestionIndex < quizQuestions.length - 1) { currentQuestionIndex++; renderQuestion(); } }
+        function prevQuestion() { if (currentQuestionIndex > 0) { currentQuestionIndex--; renderQuestion(); } }
+
+        function checkQuiz() {
+            let score = 0;
+            quizQuestions.forEach((q, idx) => { if (userAnswers[idx] === q.correct) score++; });
+            const percent = Math.round((score / quizQuestions.length) * 100);
+            document.getElementById('modalBody').innerHTML = `<div class="p-8 rounded-3xl ${percent >= 70 ? 'bg-[#d4f5d4] border-2 border-[#2d5016]' : 'bg-[#f5e6c8] border-2 border-[#8b5a2b]'} text-center space-y-5 max-w-2xl mx-auto"><div class="text-6xl">${percent >= 70 ? '🏆' : '📚'}</div><h3 class="font-book text-3xl font-bold text-[#3e2723]">Tu Punteo: ${score} de ${quizQuestions.length} (${percent}%)</h3><p class="text-base font-semibold text-[#3e2723]">${percent >= 70 ? '🎉 ¡Felicidades! Eres un súper experto.' : '💪 ¡Buen intento! Inténtalo otra vez.'}</p><button onclick="openQuiz()" class="btn-library mt-4 px-8 py-3.5">Intentar de Nuevo 🔄</button></div>`;
+        }
+
+        function closeModal() { 
+            document.getElementById('moduleModal').classList.add('hidden'); 
+            document.getElementById('moduleModal').style.display = 'none';
+        }
+
+        // ========== CONFIGURACIÓN DE EJERCICIOS ==========
+        const CONFIG_EJERCICIOS = {
+            titulo: "Leyes e Idiomas de Guatemala",
+            subtitulo: "Nuestras Leyes y Lenguas Geniales",
+            materia: "Ciencias Sociales",
+            colorPrimario: [139, 90, 43],
+            colorSecundario: [212, 175, 55],
+            nombreArchivo: "Ejercicios_Leyes_Idiomas",
+            hojas: [
+                { titulo: "Hoja 1: Sopa de Letras - Leyes", tipo: "sopa", instrucciones: "Encuentra: LEY, DERECHO, IDIOMA, RESPETO, CULTURA, MAYA, XINCA, GARIFUNA, ESPANOL, JUSTICIA", contenido: { palabras: ["LEY","DERECHO","IDIOMA","RESPETO","CULTURA","MAYA","XINCA","GARIFUNA","ESPANOL","JUSTICIA"], tamano: 14 } },
+                { titulo: "Hoja 2: Completar Oraciones", tipo: "completar", instrucciones: "Completa con las palabras del recuadro.", contenido: { banco: ["Constitucion","idiomas","respeto","derechos","Guatemala"], oraciones: ["La ___________ es el libro supremo de leyes.","En Guatemala se hablan 22 ___________ mayas.","El ___________ a los demas es fundamental.","Todas las personas tenemos ___________ y deberes.","___________ es un pais pluricultural."] } },
+                { titulo: "Hoja 3: Relacionar Columnas", tipo: "relacionar", instrucciones: "Une cada articulo con su descripcion.", contenido: { columnaA: ["Articulo 1","Articulo 2","Articulo 8","Ley de Idiomas","Acuerdos de Paz"], columnaB: ["Libertad de expresion","Identidad unida","Lengua oficial","Proteccion lenguas mayas","Fin del conflicto"] } },
+                { titulo: "Hoja 4: Verdadero o Falso", tipo: "verdadero_falso", instrucciones: "Escribe V o F.", contenido: { items: ["El espanol es el unico idioma oficial. ( )","La Constitucion protege los derechos. ( )","Los idiomas mayas son importantes. ( )","Solo se puede hablar espanol en la escuela. ( )","La ley protege la libertad de expresion. ( )","El Garifuna tiene origen africano. ( )","El Xinca esta en peligro. ( )","Guatemala tiene 22 idiomas mayas. ( )","Los Acuerdos de Paz se firmaron en 1996. ( )","Todas las lenguas son valiosas. ( )"] } },
+                { titulo: "Hoja 5: Preguntas de Comprension", tipo: "preguntas", instrucciones: "Responde las preguntas.", contenido: { preguntas: ["Que es la Constitucion Politica de Guatemala?","Cuantos idiomas mayas existen?","Por que es importante respetar los idiomas indigenas?","Que dice el Articulo 1 de la Ley de Idiomas?","Que son los Acuerdos de Paz?"] } },
+                { titulo: "Hoja 6: Clasificar Palabras", tipo: "clasificar", instrucciones: "Clasifica segun la categoria.", contenido: { categorias: ["Leyes","Idiomas","Derechos"], palabras: ["Constitucion","Kiche","Libertad","Articulo","Mam","Igualdad","Codigo","Kaqchikel","Respeto","Reglamento"] } },
+                { titulo: "Hoja 7: Escribir Oraciones", tipo: "escribir", instrucciones: "Escribe una oracion con cada palabra.", contenido: { palabras: ["Constitucion","Derecho","Idioma","Respeto","Justicia","Libertad","Cultura","Ley","Guatemala","Igualdad"] } },
+                { titulo: "Hoja 8: Crucigrama de Leyes", tipo: "crucigrama", instrucciones: "Completa el crucigrama.", contenido: { palabras: [{ palabra: "LEY", pista: "Norma juridica" },{ palabra: "DERECHO", pista: "Facultad de exigir" },{ palabra: "IDIOMA", pista: "Lengua de un pueblo" },{ palabra: "RESPETO", pista: "Valor hacia otros" },{ palabra: "JUSTICIA", pista: "Dar a cada quien" }] } },
+                { titulo: "Hoja 9: Colorear y Aprender", tipo: "colorear", instrucciones: "Colorea cada dibujo y escribe su nombre.", contenido: { simbolos: [{ emoji: "⚖️", nombre: "Justicia" },{ emoji: "📜", nombre: "Ley" },{ emoji: "🗣️", nombre: "Idioma" },{ emoji: "🇬🇹", nombre: "Guatemala" },{ emoji: "🤝", nombre: "Respeto" },{ emoji: "📖", nombre: "Constitucion" }] } },
+                { titulo: "Hoja 10: Autoevaluacion", tipo: "autoevaluacion", instrucciones: "Marca lo que aprendiste.", contenido: { items: ["Entiendo la Constitucion.","Conozco la Ley de Idiomas.","Puedo nombrar 3 idiomas mayas.","Valoro el respeto a las leyes.","Comprendo derechos y deberes.","Se que son los Acuerdos de Paz.","Respeto los idiomas indigenas.","Explico la libertad de expresion.","Conozco la importancia de la igualdad.","Me siento orgulloso de Guatemala."] } }
+            ]
+        };
+
+        let hojaActual = 0;
+
+        function abrirEjercicios() {
+            hojaActual = 0;
+            renderHojaActual();
+            document.getElementById('modal-ejercicios').classList.remove('hidden');
+            document.getElementById('modal-ejercicios').style.display = 'flex';
+        }
+
+        function closeModalEjercicios() {
+            document.getElementById('modal-ejercicios').classList.add('hidden');
+            document.getElementById('modal-ejercicios').style.display = 'none';
+        }
+
+        function renderHojaActual() {
+            const hoja = CONFIG_EJERCICIOS.hojas[hojaActual];
+            document.getElementById('titulo-hoja-actual').innerText = `Hoja ${hojaActual + 1} de ${CONFIG_EJERCICIOS.hojas.length}`;
+            document.getElementById('subtitulo-hoja').innerText = hoja.titulo;
+            document.getElementById('btn-hoja-anterior').disabled = hojaActual === 0;
+            document.getElementById('btn-hoja-siguiente').disabled = hojaActual === CONFIG_EJERCICIOS.hojas.length - 1;
+            const btnTodas = document.getElementById('btn-imprimir-todas');
+            if (hojaActual === CONFIG_EJERCICIOS.hojas.length - 1) btnTodas.classList.remove('hidden');
+            else btnTodas.classList.add('hidden');
+            
+            const cont = document.getElementById('ejercicio-contenido');
+            let html = `<div style="background:#f5e6c8; padding:12px 18px; border-radius:12px; margin-bottom:15px; border-left:5px solid #8b5a2b;"><strong>📋 Instrucciones:</strong> ${hoja.instrucciones}</div>`;
+            switch (hoja.tipo) {
+                case 'sopa': html += renderSopaInteractiva(hoja.contenido); break;
+                case 'completar': html += renderCompletarInteractivo(hoja.contenido); break;
+                case 'relacionar': html += renderRelacionarInteractivo(hoja.contenido); break;
+                case 'verdadero_falso': html += renderVFInteractivo(hoja.contenido); break;
+                case 'crucigrama': html += renderCrucigramaInteractivo(hoja.contenido); break;
+                case 'colorear': html += renderColorearInteractivo(hoja.contenido); break;
+                case 'preguntas': html += renderPreguntasInteractivo(hoja.contenido); break;
+                case 'clasificar': html += renderClasificarInteractivo(hoja.contenido); break;
+                case 'escribir': html += renderEscribirInteractivo(hoja.contenido); break;
+                case 'autoevaluacion': html += renderAutoInteractivo(hoja.contenido); break;
+            }
+            cont.innerHTML = html;
+            cont.scrollTop = 0;
+        }
+
+        function hojaAnterior() { if (hojaActual > 0) { hojaActual--; renderHojaActual(); } }
+        function hojaSiguiente() { if (hojaActual < CONFIG_EJERCICIOS.hojas.length - 1) { hojaActual++; renderHojaActual(); } }
+
+        // ========== RENDERS INTERACTIVOS ==========
+        function renderSopaInteractiva(cont) {
+            const tamano = cont.tamano;
+            const grid = Array(tamano).fill(null).map(() => Array(tamano).fill(''));
+            const dirs = [{ dx: 1, dy: 0 }, { dx: 0, dy: 1 }, { dx: 1, dy: 1 }, { dx: -1, dy: 1 }];
+            cont.palabras.forEach(palabra => {
+                let ok = false, int = 0;
+                while (!ok && int < 150) {
+                    const d = dirs[Math.floor(Math.random() * dirs.length)];
+                    const f = Math.floor(Math.random() * tamano);
+                    const c = Math.floor(Math.random() * tamano);
+                    let puede = true;
+                    for (let i = 0; i < palabra.length; i++) {
+                        const ff = f + i * d.dy, cc = c + i * d.dx;
+                        if (ff < 0 || ff >= tamano || cc < 0 || cc >= tamano) { puede = false; break; }
+                        if (grid[ff][cc] !== '' && grid[ff][cc] !== palabra[i]) { puede = false; break; }
+                    }
+                    if (puede) { for (let i = 0; i < palabra.length; i++) grid[f + i * d.dy][c + i * d.dx] = palabra[i]; ok = true; }
+                    int++;
+                }
+            });
+            const letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            for (let f = 0; f < tamano; f++) for (let c = 0; c < tamano; c++) if (grid[f][c] === '') grid[f][c] = letras[Math.floor(Math.random() * letras.length)];
+            let html = '<div style="text-align:center;"><div class="ejercicio-sopa" style="grid-template-columns: repeat(' + tamano + ', 34px); display:inline-grid;">';
+            for (let f = 0; f < tamano; f++) for (let c = 0; c < tamano; c++) html += `<div class="celda" onclick="this.classList.toggle('seleccionada')">${grid[f][c]}</div>`;
+            html += '</div></div>';
+            html += '<div style="background:#f5e6c8; padding:12px; border-radius:12px; margin-top:15px;"><strong>🔍 Palabras a buscar:</strong> ' + cont.palabras.join(' • ') + '</div>';
+            return html;
+        }
+
+        function renderCompletarInteractivo(cont) {
+            let html = '<div class="ejercicio-completar"><div class="banco">';
+            cont.banco.forEach((p, i) => html += `<span onclick="usarPalabra(this)" id="palabra-${i}">${p}</span>`);
+            html += '</div>';
+            cont.oraciones.forEach((o, i) => {
+                let oracionHTML = o.replace(/___________/g, `<span class="hueco" onclick="colocarPalabra(this)" id="hueco-${i}">___________</span>`);
+                html += `<div class="oracion"><strong>${i + 1}.</strong> ${oracionHTML}</div>`;
+            });
+            html += '</div>'; return html;
+        }
+        let palabraSeleccionada = null;
+        function usarPalabra(el) { if (el.classList.contains('usada')) return; document.querySelectorAll('.banco span').forEach(p => p.style.transform = 'scale(1)'); el.style.transform = 'scale(1.1)'; palabraSeleccionada = el; }
+        function colocarPalabra(el) { if (!palabraSeleccionada) return; el.textContent = palabraSeleccionada.textContent; el.classList.add('lleno'); palabraSeleccionada.classList.add('usada'); palabraSeleccionada = null; }
+
+        function renderRelacionarInteractivo(cont) {
+            let html = '<div class="ejercicio-relacionar"><div class="columna">';
+            cont.columnaA.forEach((item, i) => html += `<div class="item" onclick="seleccionarItem(this)">${i + 1}. ${item}</div>`);
+            html += '</div><div class="columna">';
+            const colB = [...cont.columnaB].sort(() => Math.random() - 0.5);
+            colB.forEach((item, i) => html += `<div class="item" onclick="seleccionarItem(this)">${String.fromCharCode(65 + i)}. ${item}</div>`);
+            html += '</div></div>'; return html;
+        }
+        let itemSeleccionado = null;
+        function seleccionarItem(el) {
+            if (!itemSeleccionado) { itemSeleccionado = el; el.classList.add('seleccionado'); }
+            else { if (itemSeleccionado === el) { el.classList.remove('seleccionado'); itemSeleccionado = null; return; } itemSeleccionado.classList.remove('seleccionado'); itemSeleccionado.classList.add('conectado'); el.classList.add('conectado'); itemSeleccionado = null; }
+        }
+
+        function renderVFInteractivo(cont) {
+            let html = '<div class="ejercicio-vf">';
+            cont.items.forEach((item, i) => { html += `<div class="item"><span><strong>${i + 1}.</strong> ${item.replace('( )', '')}</span><div class="botones"><button class="btn-vf v" onclick="marcarVF(this)">V</button><button class="btn-vf f" onclick="marcarVF(this)">F</button></div></div>`; });
+            html += '</div>'; return html;
+        }
+        function marcarVF(btn) { btn.parentElement.querySelectorAll('.btn-vf').forEach(b => b.classList.remove('seleccionado')); btn.classList.add('seleccionado'); }
+
+        function renderCrucigramaInteractivo(cont) {
+            let html = '<div class="ejercicio-crucigrama">';
+            cont.palabras.forEach((item, i) => {
+                html += `<div class="pista-row"><div class="num">${i + 1}</div><div class="pista">${item.pista}</div><div class="casillas">`;
+                for (let c = 0; c < item.palabra.length; c++) html += `<input type="text" maxlength="1" class="casilla" oninput="saltarSiguiente(this)">`;
+                html += `</div></div>`;
+            });
+            html += '</div>'; return html;
+        }
+        function saltarSiguiente(input) { if (input.value.length === 1) { const next = input.nextElementSibling; if (next) next.focus(); } }
+
+        function renderColorearInteractivo(cont) {
+            let html = '<div class="ejercicio-colorear"><div class="simbolos-grid">';
+            cont.simbolos.forEach((s, i) => {
+                html += `<div class="simbolo-item"><div class="emoji-grande">${s.emoji}</div><div class="nombre">${s.nombre}</div><input type="text" placeholder="Escribe aquí..."></div>`;
+            });
+            html += '</div></div>'; return html;
+        }
+
+        function renderPreguntasInteractivo(cont) {
+            let html = '<div class="ejercicio-preguntas">';
+            cont.preguntas.forEach((p, i) => { html += `<div class="pregunta"><p><strong>${i + 1}.</strong> ${p}</p><textarea placeholder="Escribe tu respuesta aquí..."></textarea></div>`; });
+            html += '</div>'; return html;
+        }
+
+        function renderClasificarInteractivo(cont) {
+            let html = '<div class="palabras-suelta">';
+            cont.palabras.forEach(p => html += `<span class="palabra-chip" onclick="seleccionarParaClasificar(this)">${p}</span>`);
+            html += '</div>';
+            html += '<p style="text-align:center; color:#3e2723; font-weight:700; margin-bottom:10px;">Selecciona una palabra y luego haz clic en su categoría.</p>';
+            html += '<div class="ejercicio-clasificar"><div class="categorias">';
+            cont.categorias.forEach((cat, i) => { html += `<div class="categoria" onclick="colocarEnCategoria(${i})"><h5>${cat}</h5><div class="zona" id="zona-cat-${i}"></div></div>`; });
+            html += '</div></div>'; return html;
+        }
+        let palabraParaClasificar = null;
+        function seleccionarParaClasificar(el) { if (el.classList.contains('usada')) return; if (palabraParaClasificar) palabraParaClasificar.style.borderColor = '#d4af37'; palabraParaClasificar = el; el.style.borderColor = '#8b0000'; }
+        function colocarEnCategoria(idx) { if (!palabraParaClasificar) return; const chip = palabraParaClasificar; chip.style.background = '#dcfce7'; chip.style.borderColor = '#16a34a'; chip.classList.add('usada'); document.getElementById(`zona-cat-${idx}`).appendChild(chip); palabraParaClasificar = null; }
+
+        function renderEscribirInteractivo(cont) {
+            let html = '<div class="ejercicio-escribir">';
+            cont.palabras.forEach((p, i) => { html += `<div class="palabra-bloque"><h5>${i + 1}. ${p}</h5><textarea placeholder="Escribe tu oración aquí..."></textarea></div>`; });
+            html += '</div>'; return html;
+        }
+
+        function renderAutoInteractivo(cont) {
+            let html = '<div class="ejercicio-autoevaluacion">';
+            cont.items.forEach(item => { html += `<label class="item"><input type="checkbox"><span>${item}</span></label>`; });
+            html += '</div>'; return html;
+        }
+
+        // ========== GENERADOR DE PDF ==========
+        async function imprimirHojaActual() {
+            const loading = document.getElementById('pdfLoading');
+            loading.classList.add('activo');
+            try {
+                const hoja = CONFIG_EJERCICIOS.hojas[hojaActual];
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'letter' });
+                const config = CONFIG_EJERCICIOS;
+                const anchoPag = doc.internal.pageSize.getWidth();
+                const altoPag = doc.internal.pageSize.getHeight();
+                const margen = 15;
+                dibujarEncabezado(doc, config, hoja.titulo, anchoPag, hojaActual + 1);
+                let y = 48;
+                doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.setTextColor(60, 60, 60);
+                doc.text('Nombre: _________________________________', margen, y);
+                doc.text('Fecha: _______________', anchoPag - margen - 45, y); y += 8;
+                doc.text('Grado y Seccion: ______________________', margen, y);
+                doc.text('Punteo: _______ / 10', anchoPag - margen - 40, y); y += 10;
+                doc.setDrawColor(config.colorPrimario[0], config.colorPrimario[1], config.colorPrimario[2]);
+                doc.setLineWidth(0.8); doc.line(margen, y, anchoPag - margen, y); y += 8;
+                doc.setFontSize(11); doc.setFont('helvetica', 'bold');
+                doc.setTextColor(config.colorPrimario[0], config.colorPrimario[1], config.colorPrimario[2]);
+                doc.text('Instrucciones:', margen, y); y += 6;
+                doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40); doc.setFontSize(10);
+                const instr = doc.splitTextToSize(hoja.instrucciones, anchoPag - margen * 2);
+                doc.text(instr, margen, y); y += instr.length * 5 + 8;
+                dibujarPorTipo(doc, hoja, margen, y, anchoPag, config);
+                dibujarTablaEvaluacion(doc, config, anchoPag, altoPag);
+                dibujarPiePagina(doc, config, anchoPag, altoPag, hojaActual + 1);
+                doc.save(`Hoja_${hojaActual + 1}_${config.nombreArchivo}.pdf`);
+                loading.classList.remove('activo');
+            } catch (error) { console.error(error); alert('Error al generar PDF.'); loading.classList.remove('activo'); }
+        }
+
+        async function imprimirTodasLasHojas() {
+            const loading = document.getElementById('pdfLoading');
+            loading.classList.add('activo');
+            try {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'letter' });
+                const config = CONFIG_EJERCICIOS;
+                const anchoPag = doc.internal.pageSize.getWidth();
+                const altoPag = doc.internal.pageSize.getHeight();
+                const margen = 15;
+                dibujarPortada(doc, config, anchoPag, altoPag);
+                for (let i = 0; i < config.hojas.length; i++) {
+                    doc.addPage();
+                    const hoja = config.hojas[i];
+                    dibujarEncabezado(doc, config, hoja.titulo, anchoPag, i + 1);
+                    let y = 48;
+                    doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.setTextColor(60, 60, 60);
+                    doc.text('Nombre: _________________________________', margen, y);
+                    doc.text('Fecha: _______________', anchoPag - margen - 45, y); y += 8;
+                    doc.text('Grado y Seccion: ______________________', margen, y);
+                    doc.text('Punteo: _______ / 10', anchoPag - margen - 40, y); y += 10;
+                    doc.setDrawColor(config.colorPrimario[0], config.colorPrimario[1], config.colorPrimario[2]);
+                    doc.setLineWidth(0.8); doc.line(margen, y, anchoPag - margen, y); y += 8;
+                    doc.setFontSize(11); doc.setFont('helvetica', 'bold');
+                    doc.setTextColor(config.colorPrimario[0], config.colorPrimario[1], config.colorPrimario[2]);
+                    doc.text('Instrucciones:', margen, y); y += 6;
+                    doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40); doc.setFontSize(10);
+                    const instr = doc.splitTextToSize(hoja.instrucciones, anchoPag - margen * 2);
+                    doc.text(instr, margen, y); y += instr.length * 5 + 8;
+                    dibujarPorTipo(doc, hoja, margen, y, anchoPag, config);
+                    dibujarTablaEvaluacion(doc, config, anchoPag, altoPag);
+                    dibujarPiePagina(doc, config, anchoPag, altoPag, i + 1);
+                }
+                doc.save(config.nombreArchivo + '_COMPLETO.pdf');
+                loading.classList.remove('activo');
+            } catch (error) { console.error(error); alert('Error al generar PDF.'); loading.classList.remove('activo'); }
+        }
+
+        function dibujarPorTipo(doc, hoja, margen, y, anchoPag, config) {
+            switch (hoja.tipo) {
+                case 'sopa': dibujarSopaLetras(doc, hoja.contenido, margen, y, anchoPag, config); break;
+                case 'completar': dibujarCompletar(doc, hoja.contenido, margen, y, anchoPag, config); break;
+                case 'relacionar': dibujarRelacionar(doc, hoja.contenido, margen, y, anchoPag, config); break;
+                case 'verdadero_falso': dibujarVerdaderoFalso(doc, hoja.contenido, margen, y, anchoPag, config); break;
+                case 'crucigrama': dibujarCrucigrama(doc, hoja.contenido, margen, y, anchoPag, config); break;
+                case 'colorear': dibujarColorear(doc, hoja.contenido, margen, y, anchoPag, config); break;
+                case 'preguntas': dibujarPreguntas(doc, hoja.contenido, margen, y, anchoPag, config); break;
+                case 'clasificar': dibujarClasificar(doc, hoja.contenido, margen, y, anchoPag, config); break;
+                case 'escribir': dibujarEscribir(doc, hoja.contenido, margen, y, anchoPag, config); break;
+                case 'autoevaluacion': dibujarAutoevaluacion(doc, hoja.contenido, margen, y, anchoPag, config); break;
+            }
+        }
+
+        function dibujarTablaEvaluacion(doc, config, anchoPag, altoPag) {
+            const [r, g, b] = config.colorPrimario;
+            const margen = 15;
+            const tablaY = altoPag - 60;
+            const anchoTabla = anchoPag - margen * 2;
+            
+            doc.setFillColor(r, g, b);
+            doc.rect(margen, tablaY, anchoTabla, 8, 'F');
+            doc.setFontSize(9); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
+            doc.text('TABLA DE EVALUACION', margen + 3, tablaY + 5.5);
+            
+            const cols = [
+                { nombre: 'Criterio', ancho: 55 },
+                { nombre: 'Excelente (4)', ancho: 28 },
+                { nombre: 'Bueno (3)', ancho: 28 },
+                { nombre: 'Regular (2)', ancho: 28 },
+                { nombre: 'Mejorar (1)', ancho: 46 }
+            ];
+            
+            let xCol = margen;
+            const headerY = tablaY + 8;
+            
+            doc.setFillColor(245, 245, 245);
+            doc.rect(margen, headerY, anchoTabla, 7, 'F');
+            doc.setFontSize(6.5); doc.setFont('helvetica', 'bold'); doc.setTextColor(50, 50, 50);
+            
+            cols.forEach(col => {
+                doc.setDrawColor(180, 180, 180); doc.setLineWidth(0.3);
+                doc.rect(xCol, headerY, col.ancho, 7);
+                doc.text(col.nombre, xCol + col.ancho/2, headerY + 4.5, { align: 'center' });
+                xCol += col.ancho;
+            });
+            
+            const criterios = ['Comprension del tema', 'Ortografia', 'Presentacion', 'Participacion'];
+            let yFila = headerY + 7;
+            doc.setFont('helvetica', 'normal'); doc.setFontSize(7);
+            
+            criterios.forEach((criterio) => {
+                xCol = margen;
+                doc.setFillColor(255, 255, 255); doc.rect(margen, yFila, anchoTabla, 6, 'F');
+                cols.forEach((col, j) => {
+                    doc.setDrawColor(200, 200, 200); doc.setLineWidth(0.2);
+                    doc.rect(xCol, yFila, col.ancho, 6);
+                    if (j === 0) {
+                        doc.setTextColor(50, 50, 50);
+                        doc.text(criterio, xCol + 2, yFila + 4);
+                    } else {
+                        doc.setDrawColor(150, 150, 150);
+                        doc.rect(xCol + col.ancho/2 - 2, yFila + 1, 4, 4);
+                    }
+                    xCol += col.ancho;
+                });
+                yFila += 6;
+            });
+            
+            doc.setFillColor(r, g, b);
+            doc.rect(margen, yFila, anchoTabla, 7, 'F');
+            doc.setFontSize(8); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
+            doc.text('PUNTEACION TOTAL:', margen + 3, yFila + 5);
+            doc.text('_______ / 16 puntos', margen + anchoTabla - 40, yFila + 5);
+        }
+
+        function dibujarPortada(doc, config, anchoPag, altoPag) {
+            const [r, g, b] = config.colorPrimario;
+            const [r2, g2, b2] = config.colorSecundario;
+            doc.setFillColor(250, 248, 245); doc.rect(0, 0, anchoPag, altoPag, 'F');
+            doc.setFillColor(r2, g2, b2, 0.3); doc.circle(30, 30, 20, 'F'); doc.circle(anchoPag - 25, altoPag - 25, 25, 'F');
+            doc.setFillColor(255, 255, 255); doc.roundedRect(15, 60, anchoPag - 30, altoPag - 140, 8, 8, 'F');
+            doc.setDrawColor(r, g, b); doc.setLineWidth(2); doc.roundedRect(15, 60, anchoPag - 30, altoPag - 140, 8, 8, 'S');
+            doc.setFontSize(60); doc.text('📚', anchoPag / 2, 110, { align: 'center' });
+            doc.setFontSize(24); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+            const tit = doc.splitTextToSize(config.titulo, anchoPag - 50);
+            doc.text(tit, anchoPag / 2, 145, { align: 'center' });
+            doc.setFontSize(14); doc.setFont('helvetica', 'normal'); doc.setTextColor(80, 80, 80);
+            doc.text(config.subtitulo, anchoPag / 2, 170, { align: 'center' });
+            doc.setFillColor(250, 245, 235); doc.roundedRect(35, 190, anchoPag - 70, 50, 6, 6, 'F');
+            doc.setFontSize(12); doc.setTextColor(60, 60, 60); doc.setFont('helvetica', 'bold');
+            doc.text('CONTENIDO:', anchoPag / 2, 205, { align: 'center' });
+            doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
+            doc.text('10 Hojas de ejercicios imprimibles', anchoPag / 2, 215, { align: 'center' });
+            doc.text('Sopa de letras, crucigrama, completar, relacionar,', anchoPag / 2, 222, { align: 'center' });
+            doc.text('preguntas y autoevaluacion', anchoPag / 2, 229, { align: 'center' });
+            doc.setFontSize(14); doc.setFont('helvetica', 'bold'); doc.setTextColor(r2, g2, b2);
+            doc.text('Materia: ' + config.materia, anchoPag / 2, 260, { align: 'center' });
+            doc.setFontSize(10); doc.setFont('helvetica', 'italic'); doc.setTextColor(100, 100, 100);
+            doc.text('Material educativo para imprimir - Formato Carta Vertical', anchoPag / 2, altoPag - 15, { align: 'center' });
+        }
+
+        function dibujarEncabezado(doc, config, titulo, anchoPag, numHoja) {
+            const [r, g, b] = config.colorPrimario;
+            doc.setFillColor(r, g, b); doc.rect(0, 0, anchoPag, 20, 'F');
+            doc.setFontSize(9); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
+            doc.text(config.titulo, 15, 8);
+            doc.text('Hoja ' + numHoja + ' de 10', anchoPag - 15, 8, { align: 'right' });
+            doc.text(config.subtitulo, 15, 15);
+            doc.setFontSize(15); doc.setTextColor(r, g, b);
+            doc.text(titulo, anchoPag / 2, 33, { align: 'center' });
+        }
+
+        function dibujarPiePagina(doc, config, anchoPag, altoPag, numHoja) {
+            const [r, g, b] = config.colorPrimario;
+            doc.setDrawColor(r, g, b); doc.setLineWidth(0.5);
+            doc.line(15, altoPag - 8, anchoPag - 15, altoPag - 8);
+            doc.setFontSize(7); doc.setFont('helvetica', 'italic'); doc.setTextColor(120, 120, 120);
+            doc.text('Material educativo - Guatemala', 15, altoPag - 4);
+            doc.text('Pagina ' + numHoja + ' de 10', anchoPag - 15, altoPag - 4, { align: 'right' });
+        }
+
+        function dibujarSopaLetras(doc, contenido, margenX, margenY, anchoPag, config) {
+            const [r, g, b] = config.colorPrimario;
+            const tamano = contenido.tamano, celdasTam = 8;
+            const gridAncho = tamano * celdasTam;
+            const startX = (anchoPag - gridAncho) / 2, startY = margenY + 5;
+            const grid = Array(tamano).fill(null).map(() => Array(tamano).fill(''));
+            const dirs = [{ dx: 1, dy: 0 }, { dx: 0, dy: 1 }, { dx: 1, dy: 1 }, { dx: -1, dy: 1 }];
+            contenido.palabras.forEach(palabra => {
+                let ok = false, int = 0;
+                while (!ok && int < 150) {
+                    const d = dirs[Math.floor(Math.random() * dirs.length)];
+                    const fila = Math.floor(Math.random() * tamano);
+                    const col = Math.floor(Math.random() * tamano);
+                    let puede = true;
+                    for (let i = 0; i < palabra.length; i++) {
+                        const f = fila + i * d.dy, c = col + i * d.dx;
+                        if (f < 0 || f >= tamano || c < 0 || c >= tamano) { puede = false; break; }
+                        if (grid[f][c] !== '' && grid[f][c] !== palabra[i]) { puede = false; break; }
+                    }
+                    if (puede) { for (let i = 0; i < palabra.length; i++) grid[fila + i * d.dy][col + i * d.dx] = palabra[i]; ok = true; }
+                    int++;
+                }
+            });
+            const letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            for (let f = 0; f < tamano; f++) for (let c = 0; c < tamano; c++) if (grid[f][c] === '') grid[f][c] = letras[Math.floor(Math.random() * letras.length)];
+            doc.setFontSize(10); doc.setFont('helvetica', 'bold');
+            for (let f = 0; f < tamano; f++) for (let c = 0; c < tamano; c++) {
+                const x = startX + c * celdasTam, y = startY + f * celdasTam;
+                doc.setDrawColor(200, 200, 200); doc.setLineWidth(0.3); doc.rect(x, y, celdasTam, celdasTam);
+                doc.setTextColor(40, 40, 40); doc.text(grid[f][c], x + celdasTam / 2, y + celdasTam / 2 + 1, { align: 'center' });
+            }
+            const listaY = startY + gridAncho + 12;
+            doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+            doc.text('Palabras a buscar:', margenX, listaY);
+            doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+            let x = margenX, y = listaY + 7;
+            contenido.palabras.forEach(p => { if (x > anchoPag - margenX - 35) { x = margenX; y += 6; } doc.text('[ ] ' + p, x, y); x += 35; });
+        }
+
+        function dibujarCompletar(doc, contenido, margenX, margenY, anchoPag, config) {
+            const [r, g, b] = config.colorPrimario;
+            doc.setFillColor(255, 245, 200); doc.roundedRect(margenX, margenY, anchoPag - margenX * 2, 20, 4, 4, 'F');
+            doc.setDrawColor(200, 180, 100); doc.setLineWidth(0.8); doc.roundedRect(margenX, margenY, anchoPag - margenX * 2, 20, 4, 4, 'S');
+            doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+            doc.text('Banco de palabras:', margenX + 5, margenY + 7);
+            doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+            let xB = margenX + 5, yB = margenY + 14;
+            contenido.banco.forEach(p => {
+                doc.setFillColor(255, 255, 255); doc.roundedRect(xB, yB - 4, doc.getTextWidth(p) + 6, 6, 2, 2, 'F');
+                doc.setDrawColor(150, 150, 150); doc.roundedRect(xB, yB - 4, doc.getTextWidth(p) + 6, 6, 2, 2, 'S');
+                doc.text(p, xB + 3, yB); xB += doc.getTextWidth(p) + 12;
+            });
+            let y = margenY + 35;
+            doc.setFontSize(11); doc.setTextColor(40, 40, 40);
+            contenido.oraciones.forEach((o, i) => {
+                doc.setFont('helvetica', 'bold'); doc.text((i + 1) + '.', margenX, y);
+                doc.setFont('helvetica', 'normal');
+                const lineas = doc.splitTextToSize(o, anchoPag - margenX * 2 - 10);
+                doc.text(lineas, margenX + 8, y); y += lineas.length * 6 + 8;
+            });
+        }
+
+        function dibujarRelacionar(doc, contenido, margenX, margenY, anchoPag, config) {
+            const [r, g, b] = config.colorPrimario;
+            const yInicio = margenY + 8, esp = 18;
+            doc.setFontSize(11); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+            doc.text('COLUMNA A', margenX + 30, yInicio, { align: 'center' });
+            doc.text('COLUMNA B', anchoPag - margenX - 60, yInicio, { align: 'center' });
+            doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+            contenido.columnaA.forEach((item, i) => {
+                const y = yInicio + 12 + i * esp;
+                doc.setFillColor(240, 249, 255); doc.roundedRect(margenX, y - 5, 100, 12, 3, 3, 'F');
+                doc.setDrawColor(r, g, b); doc.setLineWidth(0.5); doc.roundedRect(margenX, y - 5, 100, 12, 3, 3, 'S');
+                doc.text((i + 1) + '. ' + item, margenX + 5, y + 2);
+            });
+            const colB = [...contenido.columnaB].sort(() => Math.random() - 0.5);
+            colB.forEach((item, i) => {
+                const y = yInicio + 12 + i * esp;
+                const xB = anchoPag - margenX - 100;
+                doc.setFillColor(255, 245, 240); doc.roundedRect(xB, y - 5, 100, 12, 3, 3, 'F');
+                doc.setDrawColor(200, 100, 100); doc.roundedRect(xB, y - 5, 100, 12, 3, 3, 'S');
+                doc.text(String.fromCharCode(65 + i) + '. ' + item, xB + 5, y + 2);
+            });
+        }
+
+        function dibujarVerdaderoFalso(doc, contenido, margenX, margenY, anchoPag, config) {
+            const [r, g, b] = config.colorPrimario;
+            doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+            doc.text('Escribe V (Verdadero) o F (Falso):', margenX, margenY);
+            let y = margenY + 12;
+            doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+            contenido.items.forEach((item, i) => {
+                const lineas = doc.splitTextToSize(item, anchoPag - margenX * 2 - 15);
+                doc.setFont('helvetica', 'bold'); doc.text((i + 1) + '.', margenX, y);
+                doc.setFont('helvetica', 'normal'); doc.text(lineas, margenX + 8, y);
+                y += lineas.length * 6 + 6;
+            });
+        }
+
+        function dibujarCrucigrama(doc, contenido, margenX, margenY, anchoPag, config) {
+            const [r, g, b] = config.colorPrimario;
+            doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+            doc.text('PISTAS:', margenX, margenY);
+            let y = margenY + 10;
+            doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+            contenido.palabras.forEach((item, i) => {
+                doc.setFont('helvetica', 'bold'); doc.text((i + 1) + '.', margenX, y);
+                doc.setFont('helvetica', 'normal');
+                doc.text(item.pista + ' (' + item.palabra.length + ' letras)', margenX + 8, y);
+                const xC = anchoPag - margenX - (item.palabra.length * 8);
+                for (let c = 0; c < item.palabra.length; c++) {
+                    doc.setDrawColor(150, 150, 150); doc.setLineWidth(0.4); doc.rect(xC + c * 8, y - 5, 7, 7);
+                }
+                y += 12;
+            });
+        }
+
+        function dibujarColorear(doc, contenido, margenX, margenY, anchoPag, config) {
+            const [r, g, b] = config.colorPrimario;
+            doc.setFontSize(10); doc.setFont('helvetica', 'italic'); doc.setTextColor(100, 100, 100);
+            doc.text('Colorea cada dibujo y escribe su nombre:', margenX, margenY);
+            const cols = 3, tam = 55, espX = (anchoPag - margenX * 2) / cols;
+            let y = margenY + 10;
+            contenido.simbolos.forEach((s, i) => {
+                const col = i % cols, fila = Math.floor(i / cols);
+                const x = margenX + col * espX + 5;
+                const yItem = y + fila * (tam + 20);
+                doc.setDrawColor(r, g, b); doc.setLineWidth(0.8); doc.roundedRect(x, yItem, tam, tam, 4, 4);
+                doc.setFontSize(40); doc.text(s.emoji, x + tam / 2, yItem + tam / 2 + 8, { align: 'center' });
+                doc.setDrawColor(100, 100, 100); doc.setLineWidth(0.4); doc.line(x, yItem + tam + 12, x + tam, yItem + tam + 12);
+            });
+        }
+
+        function dibujarPreguntas(doc, contenido, margenX, margenY, anchoPag, config) {
+            const [r, g, b] = config.colorPrimario;
+            let y = margenY + 5;
+            contenido.preguntas.forEach((pregunta, i) => {
+                doc.setFillColor(r, g, b); doc.circle(margenX + 4, y - 2, 4, 'F');
+                doc.setFontSize(9); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
+                doc.text(String(i + 1), margenX + 4, y, { align: 'center' });
+                doc.setFontSize(11); doc.setTextColor(40, 40, 40);
+                const lineas = doc.splitTextToSize(pregunta, anchoPag - margenX * 2 - 15);
+                doc.text(lineas, margenX + 12, y); y += lineas.length * 6 + 6;
+                doc.setDrawColor(200, 200, 200); doc.setLineWidth(0.4);
+                for (let l = 0; l < 3; l++) { doc.line(margenX + 12, y, anchoPag - margenX, y); y += 6; }
+                y += 6;
+            });
+        }
+
+        function dibujarClasificar(doc, contenido, margenX, margenY, anchoPag, config) {
+            const [r, g, b] = config.colorPrimario;
+            doc.setFillColor(240, 245, 255); doc.roundedRect(margenX, margenY, anchoPag - margenX * 2, 25, 4, 4, 'F');
+            doc.setDrawColor(100, 130, 200); doc.roundedRect(margenX, margenY, anchoPag - margenX * 2, 25, 4, 4, 'S');
+            doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+            doc.text('Palabras para clasificar:', margenX + 5, margenY + 7);
+            doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+            let x = margenX + 5, y = margenY + 16;
+            contenido.palabras.forEach(p => {
+                if (x > anchoPag - margenX - 30) { x = margenX + 5; y += 7; }
+                doc.text('* ' + p, x, y); x += doc.getTextWidth(p) + 15;
+            });
+            const yTabla = margenY + 35;
+            const anchoCol = (anchoPag - margenX * 2) / contenido.categorias.length;
+            contenido.categorias.forEach((cat, i) => {
+                const xCol = margenX + i * anchoCol;
+                doc.setFillColor(r, g, b); doc.rect(xCol, yTabla, anchoCol - 3, 10, 'F');
+                doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
+                doc.text(cat, xCol + anchoCol / 2 - 1.5, yTabla + 7, { align: 'center' });
+                doc.setDrawColor(150, 150, 150); doc.setLineWidth(0.4);
+                for (let f = 0; f < 6; f++) doc.rect(xCol, yTabla + 10 + f * 10, anchoCol - 3, 10);
+            });
+        }
+
+        function dibujarEscribir(doc, contenido, margenX, margenY, anchoPag, config) {
+            const [r, g, b] = config.colorPrimario;
+            let y = margenY + 5;
+            contenido.palabras.forEach(palabra => {
+                doc.setFillColor(r, g, b); doc.roundedRect(margenX, y - 4, doc.getTextWidth(palabra) + 16, 8, 3, 3, 'F');
+                doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
+                doc.text(palabra, margenX + 8, y + 1);
+                doc.setDrawColor(180, 180, 180); doc.setLineWidth(0.4);
+                y += 12; doc.line(margenX, y, anchoPag - margenX, y); y += 10;
+            });
+        }
+
+        function dibujarAutoevaluacion(doc, contenido, margenX, margenY, anchoPag, config) {
+            const [r, g, b] = config.colorPrimario;
+            doc.setFontSize(10); doc.setFont('helvetica', 'italic'); doc.setTextColor(100, 100, 100);
+            doc.text('Marca con un check si cumpliste:', margenX, margenY);
+            let y = margenY + 12;
+            doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+            contenido.items.forEach(item => {
+                doc.setDrawColor(r, g, b); doc.setLineWidth(0.8); doc.rect(margenX, y - 4, 6, 6);
+                const lineas = doc.splitTextToSize(item, anchoPag - margenX * 2 - 15);
+                doc.text(lineas, margenX + 10, y); y += lineas.length * 6 + 5;
+            });
+        }
+    </script>
+</body>
+</html>

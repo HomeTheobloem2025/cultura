@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aprende Poqomam Maya - Primaria</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    :root {
+      --palo-rosa-bg: #fff0f3;
+      --palo-rosa-main: #e8a5b8;
+      --palo-rosa-dark: #c86b85;
+      --palo-rosa-deep: #8b3a52;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: radial-gradient(circle at center, #fff5f7 0%, #fbebee 60%, #f4d0d8 100%);
+      min-height: 100vh;
+      padding: 0.5rem;
+      box-sizing: border-box;
+    }
+
+    h1, h2, h3, h4, .font-fredoka {
+      font-family: 'Fredoka', cursive;
+    }
+
+    .square-modal {
+      width: min(98vw, 1600px) !important;
+      max-width: 98vw !important;
+      max-height: 92vh !important;
+      border-radius: 28px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow: hidden !important;
+    }
+
+    .modal-scrollable-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.25rem;
+    }
+
+    .modal-scrollable-body::-webkit-scrollbar {
+      width: 8px;
+    }
+    .modal-scrollable-body::-webkit-scrollbar-track {
+      background: #fce7f3;
+      border-radius: 10px;
+    }
+    .modal-scrollable-body::-webkit-scrollbar-thumb {
+      background: #c86b85;
+      border-radius: 10px;
+    }
+
+    .card-bounce {
+      transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .card-bounce:hover {
+      transform: translateY(-5px) scale(1.01);
+      box-shadow: 0 10px 18px -4px rgba(200, 107, 133, 0.25);
+    }
+
+    .frase-motivacional {
+      background: linear-gradient(135deg, #fff0f6, #ffe4ec);
+      border: 3px dashed #c86b85;
+      border-radius: 20px;
+      padding: 15px 25px;
+      margin: 15px auto;
+      max-width: 800px;
+      text-align: center;
+      font-weight: 700;
+      color: #8b3a52;
+      box-shadow: 0 6px 15px rgba(200, 107, 133, 0.2);
+      animation: latidoFrase 3s infinite ease-in-out;
+      font-size: 1.1rem;
+      position: relative;
+      z-index: 5;
+    }
+    @keyframes latidoFrase {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+    .icono-gigante-deco {
+      font-size: 4rem;
+      text-align: center;
+      margin: 10px 0;
+      filter: drop-shadow(0 6px 8px rgba(0,0,0,0.15));
+      animation: flotarIcono 3s infinite ease-in-out;
+      position: relative;
+      z-index: 5;
+    }
+    @keyframes flotarIcono {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-10px) rotate(5deg); }
+    }
+
+    /* EJERCICIOS INTERACTIVOS */
+    .ejercicio-nav { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 12px 20px; background: linear-gradient(135deg, #ffe4ec, #fff0f3); border-radius: 16px; margin-bottom: 15px; border: 3px solid #c86b85; }
+    .ejercicio-nav .titulo-hoja { font-size: 1.2rem; color: #8b3a52; font-weight: 700; flex: 1; text-align: center; }
+    .btn-nav { background: #c86b85; color: white; border: 3px solid white; padding: 10px 18px; border-radius: 16px; cursor: pointer; transition: all 0.2s; font-weight: 700; font-size: 0.9rem; }
+    .btn-nav:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(200, 107, 133, 0.4); }
+    .btn-nav:disabled { opacity: 0.4; cursor: not-allowed; }
+    .ejercicio-contenido { flex: 1; overflow-y: auto; padding: 15px; background: rgba(255,255,255,0.7); border-radius: 15px; margin-bottom: 15px; }
+
+    .ejercicio-sopa { display: grid; gap: 3px; justify-content: center; margin: 15px auto; }
+    .ejercicio-sopa .celda { width: 34px; height: 34px; background: #fff0f3; border: 2px solid #c86b85; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; color: #8b3a52; border-radius: 5px; cursor: pointer; }
+    .ejercicio-sopa .celda.seleccionada { background: #fde047; border-color: #eab308; }
+
+    .ejercicio-completar .banco { background: #fef3c7; border: 3px dashed #f59e0b; border-radius: 15px; padding: 12px; margin-bottom: 15px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .ejercicio-completar .banco span { background: white; padding: 6px 14px; border-radius: 12px; border: 2px solid #fbbf24; font-weight: 800; color: #92400e; cursor: pointer; }
+    .ejercicio-completar .banco span.usada { opacity: 0.4; text-decoration: line-through; }
+    .ejercicio-completar .oracion { background: white; padding: 12px 15px; border-radius: 12px; margin-bottom: 10px; font-size: 1rem; line-height: 1.7; border: 2px solid #fbcfe8; }
+    .ejercicio-completar .hueco { display: inline-block; min-width: 130px; border-bottom: 2px solid #c86b85; padding: 2px 8px; color: #8b3a52; font-weight: 800; text-align: center; cursor: pointer; background: #fff0f3; }
+    .ejercicio-completar .hueco.lleno { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+
+    .ejercicio-relacionar { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .ejercicio-relacionar .columna { display: flex; flex-direction: column; gap: 10px; }
+    .ejercicio-relacionar .item { background: #fff0f3; padding: 12px 15px; border-radius: 12px; border: 2px solid #c86b85; font-weight: 700; color: #8b3a52; cursor: pointer; }
+    .ejercicio-relacionar .item.seleccionado { background: #fde047; border-color: #eab308; }
+    .ejercicio-relacionar .item.conectado { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+
+    .ejercicio-vf .item { display: flex; justify-content: space-between; align-items: center; gap: 15px; background: white; padding: 12px 15px; border-radius: 12px; margin-bottom: 10px; border: 2px solid #fbcfe8; }
+    .ejercicio-vf .item span { flex: 1; font-size: 0.95rem; color: #8b3a52; }
+    .ejercicio-vf .item .botones { display: flex; gap: 8px; }
+    .ejercicio-vf .btn-vf { width: 45px; height: 45px; border-radius: 12px; border: 3px solid; font-size: 1.3rem; cursor: pointer; background: white; font-weight: 700; }
+    .ejercicio-vf .btn-vf.v { border-color: #16a34a; color: #16a34a; }
+    .ejercicio-vf .btn-vf.f { border-color: #dc2626; color: #dc2626; }
+    .ejercicio-vf .btn-vf.seleccionado { background: #fde047; border-color: #eab308; }
+
+    .ejercicio-crucigrama .pista-row { display: flex; align-items: center; gap: 10px; background: white; padding: 10px 15px; border-radius: 12px; margin-bottom: 8px; flex-wrap: wrap; border: 2px solid #fbcfe8; }
+    .ejercicio-crucigrama .pista-row .num { background: #c86b85; color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; }
+    .ejercicio-crucigrama .pista-row .pista { flex: 1; font-size: 0.9rem; font-weight: 700; min-width: 200px; color: #8b3a52; }
+    .ejercicio-crucigrama .pista-row .casillas { display: flex; gap: 3px; flex-wrap: wrap; }
+    .ejercicio-crucigrama .pista-row .casilla { width: 30px; height: 30px; border: 2px solid #c86b85; border-radius: 5px; text-align: center; font-size: 1rem; color: #8b3a52; background: white; font-weight: 700; }
+
+    .ejercicio-preguntas .pregunta { background: white; padding: 15px; border-radius: 12px; margin-bottom: 12px; border: 2px solid #fbcfe8; }
+    .ejercicio-preguntas .pregunta p { font-weight: 700; margin-bottom: 8px; color: #8b3a52; }
+    .ejercicio-preguntas .pregunta textarea { width: 100%; min-height: 70px; padding: 10px; border: 2px solid #c86b85; border-radius: 10px; font-family: inherit; font-size: 0.95rem; resize: vertical; }
+
+    .ejercicio-clasificar .categorias { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 15px; }
+    .ejercicio-clasificar .categoria { background: #fff0f3; border: 3px solid #c86b85; border-radius: 15px; padding: 12px; min-height: 180px; }
+    .ejercicio-clasificar .categoria h5 { color: #8b3a52; text-align: center; margin-bottom: 10px; font-size: 0.95rem; font-weight: 700; }
+    .ejercicio-clasificar .categoria .zona { min-height: 130px; border: 2px dashed #c084fc; border-radius: 10px; padding: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; }
+
+    .palabras-suelta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; padding: 10px; background: #fef3c7; border-radius: 12px; border: 2px dashed #f59e0b; }
+    .palabras-suelta .palabra-chip { background: white; padding: 8px 14px; border-radius: 12px; border: 2px solid #fbbf24; font-weight: 800; color: #92400e; cursor: pointer; }
+
+    .ejercicio-escribir .palabra-bloque { background: #fff0f3; border: 2px solid #c86b85; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+    .ejercicio-escribir .palabra-bloque h5 { color: #8b3a52; margin-bottom: 6px; font-weight: 700; }
+    .ejercicio-escribir .palabra-bloque textarea { width: 100%; min-height: 55px; padding: 8px; border: 2px solid #c86b85; border-radius: 8px; font-family: inherit; font-size: 0.95rem; resize: vertical; }
+
+    .ejercicio-autoevaluacion .item { display: flex; align-items: center; gap: 12px; padding: 12px; background: white; border-radius: 12px; margin-bottom: 8px; border: 2px solid #fbcfe8; color: #8b3a52; }
+    .ejercicio-autoevaluacion .item input[type="checkbox"] { width: 24px; height: 24px; accent-color: #c86b85; cursor: pointer; }
+
+    .ejercicio-colorear .simbolos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 15px; }
+    .ejercicio-colorear .simbolo-item { background: #fff0f3; border: 3px dashed #c86b85; border-radius: 15px; padding: 15px; display: flex; flex-direction: column; align-items: center; }
+    .ejercicio-colorear .simbolo-item .emoji-grande { font-size: 4rem; margin-bottom: 8px; }
+    .ejercicio-colorear .simbolo-item .nombre { font-weight: 700; color: #8b3a52; font-size: 0.9rem; margin-bottom: 5px; }
+    .ejercicio-colorear .simbolo-item input { width: 100%; padding: 6px; border: 2px solid #c86b85; border-radius: 8px; text-align: center; font-size: 0.85rem; }
+
+    .pdf-loading { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px); z-index: 10000; display: none; flex-direction: column; align-items: center; justify-content: center; color: white; font-family: 'Fredoka', sans-serif; gap: 20px; }
+    .pdf-loading.activo { display: flex; }
+    .pdf-loading .spinner { width: 70px; height: 70px; border: 8px solid rgba(255,255,255,0.2); border-top-color: #c86b85; border-radius: 50%; animation: girarSpinner 1s linear infinite; }
+    .pdf-loading .texto-carga { font-size: 1.4rem; font-weight: 700; text-align: center; padding: 0 20px; }
+    @keyframes girarSpinner { to { transform: rotate(360deg); } }
+
+    @media (max-width: 768px) {
+      .ejercicio-clasificar .categorias { grid-template-columns: 1fr; }
+      .ejercicio-relacionar { grid-template-columns: 1fr; }
+      .ejercicio-colorear .simbolos-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center relative">
+
+  <div class="w-[98vw] max-w-none bg-white/90 backdrop-blur-md border-4 border-pink-300 rounded-3xl p-6 shadow-2xl relative">
+
+    <header class="flex flex-col md:flex-row items-center justify-between gap-4 pb-6 border-b-2 border-pink-100 mb-6">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 bg-pink-500 rounded-2xl flex items-center justify-center text-2xl text-white shadow-md">
+          🐆
+        </div>
+        <div>
+          <h1 class="text-2xl font-bold text-pink-900 font-fredoka">¡Aprende Poqomam Maya!</h1>
+          <p class="text-xs text-pink-600 font-semibold">✨ Con B'alamita el Jaguar explorador</p>
+        </div>
+      </div>
+
+      <div id="studentBadge" class="bg-gradient-to-r from-amber-100 to-pink-100 border-2 border-amber-300 px-4 py-2 rounded-2xl text-right shadow-sm">
+        <span class="block text-xs font-bold text-amber-900 uppercase tracking-wider" id="badgeName">Cargando...</span>
+        <span class="text-xs font-semibold text-pink-700" id="badgeDetails">Estudiante</span>
+      </div>
+    </header>
+
+    <div class="text-center mb-6">
+      <h2 class="text-2xl font-bold text-pink-900 font-fredoka">Estaciones de Aprendizaje Maya</h2>
+      <p class="text-sm text-pink-600 font-medium">Haz clic en cualquiera de las estaciones cuadradas para abrir el módulo ✨</p>
+      <div class="frase-motivacional">
+        ✨ "Cada palabra que aprendes es un tesoro que guardas en tu corazón." ✨
+      </div>
+      <div class="icono-gigante-deco">🏺🐆</div>
+    </div>
+
+    <!-- Grid de Estaciones -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+      <button onclick="openModuleModal(1)" class="card-bounce bg-white p-5 rounded-2xl border-2 border-pink-200 text-left shadow-sm hover:border-pink-400 flex items-center gap-4">
+        <div class="text-3xl bg-pink-100 p-3 rounded-2xl">🗺️</div>
+        <div>
+          <h3 class="font-bold text-pink-900 font-fredoka text-base">1. ¿Dónde se habla?</h3>
+          <p class="text-xs text-pink-600">Origen y municipios de Jalapa y Escuintla.</p>
+        </div>
+      </button>
+
+      <button onclick="openModuleModal(2)" class="card-bounce bg-white p-5 rounded-2xl border-2 border-pink-200 text-left shadow-sm hover:border-pink-400 flex items-center gap-4">
+        <div class="text-3xl bg-purple-100 p-3 rounded-2xl">🔤</div>
+        <div>
+          <h3 class="font-bold text-pink-900 font-fredoka text-base">2. El Alfabeto Maya</h3>
+          <p class="text-xs text-pink-600">Conoce las 34 letras mágicas.</p>
+        </div>
+      </button>
+
+      <button onclick="openModuleModal(3)" class="card-bounce bg-white p-5 rounded-2xl border-2 border-pink-200 text-left shadow-sm hover:border-pink-400 flex items-center gap-4">
+        <div class="text-3xl bg-rose-100 p-3 rounded-2xl">🗣️</div>
+        <div>
+          <h3 class="font-bold text-pink-900 font-fredoka text-base">3. Las Vocales (10)</h3>
+          <p class="text-xs text-pink-600">Vocales cortas y prolongadas (dobles).</p>
+        </div>
+      </button>
+
+      <button onclick="openModuleModal(4)" class="card-bounce bg-white p-5 rounded-2xl border-2 border-pink-200 text-left shadow-sm hover:border-pink-400 flex items-center gap-4">
+        <div class="text-3xl bg-amber-100 p-3 rounded-2xl">📝</div>
+        <div>
+          <h3 class="font-bold text-pink-900 font-fredoka text-base">4. Las Consonantes</h3>
+          <p class="text-xs text-pink-600">Simples y especiales del idioma.</p>
+        </div>
+      </button>
+
+      <button onclick="openModuleModal(5)" class="card-bounce bg-white p-5 rounded-2xl border-2 border-pink-200 text-left shadow-sm hover:border-pink-400 flex items-center gap-4">
+        <div class="text-3xl bg-emerald-100 p-3 rounded-2xl">✨</div>
+        <div>
+          <h3 class="font-bold text-pink-900 font-fredoka text-base">5. El Apóstrofe (')</h3>
+          <p class="text-xs text-pink-600">El saltillo glotal que cambia todo.</p>
+        </div>
+      </button>
+
+      <button onclick="openModuleModal(6)" class="card-bounce bg-white p-5 rounded-2xl border-2 border-pink-200 text-left shadow-sm hover:border-pink-400 flex items-center gap-4">
+        <div class="text-3xl bg-blue-100 p-3 rounded-2xl">🐱</div>
+        <div>
+          <h3 class="font-bold text-pink-900 font-fredoka text-base">6. Pronunciación "X"</h3>
+          <p class="text-xs text-pink-600">Aprende a decir la X como "SH".</p>
+        </div>
+      </button>
+
+      <button onclick="openModuleModal(7)" class="card-bounce bg-white p-5 rounded-2xl border-2 border-pink-200 text-left shadow-sm hover:border-pink-400 flex items-center gap-4">
+        <div class="text-3xl bg-indigo-100 p-3 rounded-2xl">📚</div>
+        <div>
+          <h3 class="font-bold text-pink-900 font-fredoka text-base">7. Gramática Divertida</h3>
+          <p class="text-xs text-pink-600">Adjetivos antes del sustantivo.</p>
+        </div>
+      </button>
+
+      <button onclick="openModuleModal(8)" class="card-bounce bg-white p-5 rounded-2xl border-2 border-pink-200 text-left shadow-sm hover:border-pink-400 flex items-center gap-4">
+        <div class="text-3xl bg-yellow-100 p-3 rounded-2xl">💡</div>
+        <div>
+          <h3 class="font-bold text-pink-900 font-fredoka text-base">8. Secretos Mayas</h3>
+          <p class="text-xs text-pink-600">Letras que no existen en Poqomam.</p>
+        </div>
+      </button>
+
+      <button onclick="openDictionaryModal()" class="card-bounce bg-pink-500 text-white p-5 rounded-2xl border-2 border-pink-600 text-left shadow-md flex items-center gap-4">
+        <div class="text-3xl bg-white/20 p-3 rounded-2xl">📖</div>
+        <div>
+          <h3 class="font-bold text-white font-fredoka text-base">9. Diccionario Infantil</h3>
+          <p class="text-xs text-pink-100">Busca palabras en Poqomam.</p>
+        </div>
+      </button>
+
+      <!-- NUEVA TARJETA: HOJAS DE TRABAJO -->
+      <button onclick="abrirEjercicios()" class="card-bounce bg-gradient-to-br from-emerald-400 to-teal-500 text-white p-5 rounded-2xl border-2 border-emerald-600 text-left shadow-md flex items-center gap-4">
+        <div class="text-3xl bg-white/20 p-3 rounded-2xl">📝</div>
+        <div>
+          <h3 class="font-bold text-white font-fredoka text-base">10. Hojas de Trabajo</h3>
+          <p class="text-xs text-emerald-50">10 hojas interactivas para practicar.</p>
+        </div>
+      </button>
+    </div>
+
+    <div class="bg-gradient-to-r from-pink-100 via-rose-100 to-pink-200 border-2 border-pink-300 rounded-2xl p-6 text-center shadow-inner">
+      <h3 class="text-xl font-bold text-pink-900 font-fredoka mb-1">🥇 ¡Pon a prueba tus conocimientos!</h3>
+      <p class="text-xs text-pink-700 font-medium mb-4">Responde las 15 preguntas para ganar tu Diploma Escolar de Poqomam Maya.</p>
+      <button onclick="startQuiz()" class="bg-gradient-to-r from-pink-600 to-rose-700 hover:from-pink-700 hover:to-rose-800 text-white font-fredoka px-8 py-3 rounded-full text-base shadow-lg card-bounce inline-flex items-center gap-2">
+        <span>🎯</span> ¡Iniciar Cuestionario Final!
+      </button>
+    </div>
+    <div class="frase-motivacional" style="margin-top: 20px;">
+      🌟 "El idioma es la llave que abre las puertas de nuestra cultura." 🌟
+    </div>
+    <div class="icono-gigante-deco">📖🌟</div>
+  </div>
+
+  <!-- ==================== MODAL MÓDULOS (1 AL 8) ==================== -->
+  <div id="moduleModalOverlay" class="fixed inset-0 bg-pink-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="square-modal bg-white border-4 border-pink-300 shadow-2xl relative">
+      <div id="modalHeaderBg" class="px-5 py-4 bg-pink-500 text-white flex justify-between items-center shrink-0">
+        <h3 id="modalTitle" class="font-fredoka text-lg font-bold flex items-center gap-2">
+          <span>📚</span> Lección
+        </h3>
+        <button onclick="closeModuleModal()" class="w-8 h-8 bg-white/20 hover:bg-white/40 rounded-full flex items-center justify-center text-white font-bold text-base">
+          ✕
+        </button>
+      </div>
+      <div class="modal-scrollable-body space-y-3" id="modalBodyContent"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DICCIONARIO ==================== -->
+  <div id="dictionaryModalOverlay" class="fixed inset-0 bg-pink-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="square-modal bg-white border-4 border-rose-400 shadow-2xl relative">
+      <div class="px-5 py-4 bg-rose-600 text-white flex justify-between items-center shrink-0">
+        <h3 class="font-fredoka text-lg font-bold flex items-center gap-2">
+          <span>📖</span> 9. Diccionario Infantil
+        </h3>
+        <button onclick="closeDictionaryModal()" class="w-8 h-8 bg-white/20 hover:bg-white/40 rounded-full flex items-center justify-center text-white font-bold text-base">
+          ✕
+        </button>
+      </div>
+      <div class="p-4 bg-white border-b border-rose-100 shrink-0">
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-rose-400 text-sm">🔍</span>
+          <input type="text" id="dictSearch" oninput="filterDictionary()" placeholder="Busca una palabra (ej. Jaguar, Árbol)..." class="w-full pl-9 pr-4 py-2 bg-pink-50/60 border-2 border-pink-200 rounded-2xl text-xs font-medium text-pink-900 focus:outline-none focus:border-rose-400">
+        </div>
+      </div>
+      <div class="modal-scrollable-body space-y-2.5" id="dictionaryList"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SUB-MODAL DETALLE ==================== -->
+  <div id="childModalOverlay" class="fixed inset-0 bg-pink-950/70 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-4">
+    <div class="square-modal bg-white border-4 border-amber-300 shadow-2xl relative">
+      <div class="px-5 py-4 bg-amber-400 text-amber-950 flex justify-between items-center shrink-0">
+        <h4 id="childModalTitle" class="font-fredoka text-base font-bold flex items-center gap-2">
+          <span>💡</span> Detalle de Aprendizaje
+        </h4>
+        <button onclick="closeChildModal()" class="w-8 h-8 bg-amber-950/10 hover:bg-amber-950/20 rounded-full flex items-center justify-center text-amber-950 font-bold text-base">
+          ✕
+        </button>
+      </div>
+      <div class="modal-scrollable-body space-y-3" id="childModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL QUIZ ==================== -->
+  <div id="quizModalOverlay" class="fixed inset-0 bg-pink-950/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="square-modal bg-white border-4 border-pink-300 shadow-2xl relative">
+      <div class="px-5 py-3 bg-pink-500 text-white flex justify-between items-center shrink-0">
+        <span class="font-fredoka text-sm" id="quizProgress">Pregunta 1 de 15</span>
+        <button onclick="closeQuizModal()" class="text-white font-bold text-sm bg-white/20 px-2.5 py-1 rounded-full">Salir ✕</button>
+      </div>
+      <div class="modal-scrollable-body flex flex-col justify-between">
+        <div>
+          <h3 id="quizQuestion" class="font-fredoka text-pink-900 text-base font-bold mb-4">Cargando pregunta...</h3>
+          <div id="quizOptions" class="space-y-2 mb-4"></div>
+          <div id="quizFeedback" class="hidden p-3 rounded-2xl text-xs font-semibold"></div>
+        </div>
+        <button id="quizNextBtn" onclick="nextQuestion()" class="hidden w-full bg-pink-600 hover:bg-pink-700 text-white font-fredoka py-2.5 rounded-xl shadow mt-2">
+          Siguiente Pregunta ➡️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DIPLOMA ==================== -->
+  <div id="diplomaModalOverlay" class="fixed inset-0 bg-pink-950/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="square-modal bg-amber-50 border-8 border-amber-300 shadow-2xl relative p-4 text-center flex flex-col justify-between">
+      <div>
+        <div class="text-4xl mb-1">🏆</div>
+        <h2 class="font-fredoka text-amber-900 text-xl font-bold uppercase tracking-wide">Diploma Escolar</h2>
+        <p class="text-amber-700 text-xs font-semibold mb-3">Otorgado con orgullo a:</p>
+        <div class="bg-white border-2 border-amber-200 py-2 px-4 rounded-2xl shadow-inner mb-3">
+          <h3 id="diplomaStudentName" class="font-fredoka text-pink-800 text-lg font-bold">Nombre del Niño</h3>
+          <p id="diplomaStudentDetails" class="text-xs text-amber-800 font-semibold">Grado y Sección</p>
+        </div>
+        <p class="text-xs text-amber-900 leading-relaxed font-medium mb-2">
+          Por haber completado con éxito la lección interactiva de <strong class="text-pink-700">Poqomam Maya</strong> con un punteo de:
+        </p>
+        <div class="inline-block bg-pink-500 text-white font-fredoka text-xl px-5 py-1.5 rounded-full shadow mb-2" id="diplomaScore">
+          15 / 15
+        </div>
+      </div>
+      <button onclick="closeDiplomaModal()" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-fredoka py-2.5 rounded-2xl shadow text-sm">
+        ¡Celebrar y Guardar! 🎉
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL HOJAS DE TRABAJO ==================== -->
+  <div id="modal-ejercicios" class="fixed inset-0 bg-pink-950/70 backdrop-blur-sm z-[70] hidden flex items-center justify-center p-4">
+    <div class="square-modal bg-white border-4 border-emerald-400 shadow-2xl relative p-4 flex flex-col">
+      <button onclick="closeModalEjercicios()" class="absolute top-3 right-3 bg-rose-500 hover:bg-rose-600 text-white w-10 h-10 rounded-full font-black text-lg flex items-center justify-center shadow-lg border-2 border-white z-20">✕</button>
+      
+      <div class="ejercicio-nav shrink-0">
+        <button class="btn-nav" id="btn-hoja-anterior" onclick="hojaAnterior()">⬅️ Anterior</button>
+        <div class="titulo-hoja" id="titulo-hoja-actual">Hoja 1 de 10</div>
+        <button class="btn-nav" id="btn-hoja-siguiente" onclick="hojaSiguiente()">Siguiente ➡️</button>
+      </div>
+      <h2 id="subtitulo-hoja" class="text-center text-pink-900 mb-3 font-fredoka text-lg font-bold shrink-0">Hoja 1</h2>
+      <div class="ejercicio-contenido" id="ejercicio-contenido"></div>
+      <div class="flex flex-col sm:flex-row gap-3 mt-3 pt-3 border-t-2 border-dashed border-pink-300 shrink-0">
+        <button onclick="imprimirHojaActual()" class="flex-1 bg-rose-500 hover:bg-rose-600 text-white py-3.5 rounded-2xl font-bold text-sm shadow-lg">🖨️ Imprimir esta hoja</button>
+        <button onclick="imprimirTodasLasHojas()" id="btn-imprimir-todas" class="flex-1 bg-gradient-to-r from-violet-600 to-purple-700 text-white py-3.5 rounded-2xl font-bold text-sm shadow-lg hidden">🖨️ Imprimir TODAS las hojas</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pdf-loading" id="pdfLoading">
+    <div class="spinner"></div>
+    <div class="texto-carga">📚 Generando tus hojas...</div>
+  </div>
+
+  <script>
+    // ===== CARGAR DATOS DEL ESTUDIANTE =====
+    window.addEventListener('DOMContentLoaded', function() {
+      const nombre = localStorage.getItem('estudianteNombre') || 'Invitado';
+      const grado = localStorage.getItem('estudianteGrado') || '-';
+      const seccion = localStorage.getItem('estudianteSeccion') || '-';
+      document.getElementById('badgeName').innerText = nombre;
+      document.getElementById('badgeDetails').innerText = `${grado} - Sección "${seccion}"`;
+    });
+
+    let currentStudent = {
+      name: localStorage.getItem('estudianteNombre') || 'Invitado',
+      grade: localStorage.getItem('estudianteGrado') || '-',
+      section: localStorage.getItem('estudianteSeccion') || '-'
+    };
+
+    const poqomamDictionary = [
+      { poqomam: "B'alam", spanish: "Jaguar", icon: "🐆", tag: "Animales" },
+      { poqomam: "Ak'un", spanish: "Niño / Muchacho", icon: "👦", tag: "Personas" },
+      { poqomam: "Ixoq'", spanish: "Mujer / Niña", icon: "👧", tag: "Personas" },
+      { poqomam: "Miis / Miix", spanish: "Gato", icon: "🐱", tag: "Animales" },
+      { poqomam: "Tz'e'", spanish: "Perro", icon: "🐶", tag: "Animales" },
+      { poqomam: "Chee'", spanish: "Árbol / Madera", icon: "🌳", tag: "Naturaleza" },
+      { poqomam: "Ha'", spanish: "Agua", icon: "💧", tag: "Naturaleza" },
+      { poqomam: "Ak'aach", spanish: "Gallina / Pollo", icon: "🐔", tag: "Animales" },
+      { poqomam: "Q'iij", spanish: "Sol / Día", icon: "☀️", tag: "Naturaleza" },
+      { poqomam: "Paat", spanish: "Casa / Hogar", icon: "🏡", tag: "Objetos" },
+      { poqomam: "Ixiim", spanish: "Maíz", icon: "🌽", tag: "Naturaleza" },
+      { poqomam: "Chaj", spanish: "Pino", icon: "🌲", tag: "Naturaleza" },
+      { poqomam: "Am", spanish: "Araña", icon: "🕷️", tag: "Animales" },
+      { poqomam: "Pex", spanish: "Tomate", icon: "🍅", tag: "Naturaleza" }
+    ];
+
+    const modulesData = {
+      1: {
+        title: "1. ¿Dónde se habla Poqomam?",
+        color: "bg-pink-500",
+        cards: [
+          { title: "Ubicación Geográfica", desc: "El idioma Poqomam es una lengua maya ancestral que se habla principalmente en los departamentos de Jalapa, Escuintla y Guatemala.", icon: "📍", detailTitle: "Regiones e Historia", detailText: "En Jalapa habita en municipios como San Pedro Pinula, San Luis Jilotepeque y San Carlos Alzatate. En Escuintla se habla en Palín, y en Guatemala en Mixco y Chinautla. Pertenecen a la rama lingüística Quicheana-Poqom." },
+          { title: "Cultura y Comunidad", desc: "Comunidades vibrantes dedicadas a la agricultura, artesanía en barro y tejidos tradicionales.", icon: "🏔️", detailTitle: "Tradición e Identidad", detailText: "En San Luis Jilotepeque, la alfarería en barro fino es mundialmente famosa. Aprender su idioma protege la sabiduría ancestral transmitida por los abuelos (mam) sobre el respeto a la naturaleza y el cultivo del maíz (ixiim)." },
+          { title: "Población y Preservación", desc: "Miles de guatemaltecos mantienen viva esta herencia cultural día a día.", icon: "🤝", detailTitle: "Importancia Educativa", detailText: "Es un derecho y un orgullo nacional preservar nuestras lenguas mayas. Al estudiarlo en la escuela, ayudas a que la riqueza lingüística de Guatemala continúe floreciendo para las futuras generaciones." }
+        ]
+      },
+      2: {
+        title: "2. El Alfabeto Maya Poqomam",
+        color: "bg-purple-500",
+        cards: [
+          { title: "34 Letras Mágicas", desc: "El alfabeto consta de 34 letras aprobadas oficialmente para la escritura del idioma.", icon: "🔤", detailTitle: "Estructura Lingüística", detailText: "Está compuesto por 10 vocales (5 simples y 5 prolongadas) y 24 consonantes. A diferencia del español, no utiliza letras como c, d, f, g, v, w (sola) ni z." },
+          { title: "Consonantes Compuestas", desc: "Letras formadas por la combinación de dos caracteres como 'ch' y 'tz'.", icon: "🧩", detailTitle: "Uso y Sonido", detailText: "Forman un solo sonido unificado. Ejemplos:\n• chaj -> pino\n• tz'e' -> perro\nEstas letras compuestas son fundamentales para construir las palabras del dialecto." },
+          { title: "Normalización del Idioma", desc: "Reglas modernas respaldadas por la Academia de Lenguas Mayas de Guatemala (ALMG).", icon: "🏛️", detailTitle: "Escritura Oficial", detailText: "El alfabeto unificado permite que todos los libros, cuentos y diccionarios se escriban con las mismas normas, facilitando la enseñanza en las escuelas." }
+        ]
+      },
+      3: {
+        title: "3. Las Vocales (10 Vocales)",
+        color: "bg-rose-500",
+        cards: [
+          { title: "Vocales Cortas (a, e, i, o, u)", desc: "Tienen una duración rápida y clara, idéntica al español.", icon: "🅰️", detailTitle: "Ejemplos Prácticos", detailText: "• a -> am (araña)\n• e -> pex (tomate)\n• i -> ixiim (maíz)\n• o -> oj (aguacate)\n• u -> ul (visitante)" },
+          { title: "Vocales Prolongadas (aa, ee, ii, oo, uu)", desc: "Se pronuncian alargando el sonido vocal por el doble de tiempo.", icon: "🔊", detailTitle: "Ejemplos Prolongados", detailText: "• aa -> paat (casa)\n• ee -> chee' (árbol)\n• ii -> q'iij (sol / día)\n• oo -> poom (incienso)\n• uu -> muun (fruta tierna)\nCambiar una vocal corta por una larga modifica completamente el significado." },
+          { title: "Diferencia de Significado", desc: "Alargar el sonido cambia lo que quieres decir en la oración.", icon: "⚠️", detailTitle: "¡Atención al hablar!", detailText: "En Poqomam, la longitud vocal es fonémica. Escuchar y pronunciar correctamente las vocales dobles garantiza que te entiendan con claridad." }
+        ]
+      },
+      4: {
+        title: "4. Las Consonantes",
+        color: "bg-amber-500",
+        cards: [
+          { title: "Consonantes Simples", desc: "Pronunciación suave similar a las consonantes que usamos a diario.", icon: "✏️", detailTitle: "Listado Completo", detailText: "Son: j, k, l, m, n, p, q, r, s, t, w, x, y.\n• j -> jab' (lluvia)\n• m -> miis (gato)\n• n -> noj (sabiduría)" },
+          { title: "Consonantes Glotalizadas", desc: "Se acompañan del apóstrofe para darles una explosión de aire.", icon: "💥", detailTitle: "Sonidos Fuertes", detailText: "Son: b', ch', k', p', q', t', tz'.\n• b' -> B'alam (jaguar)\n• k' -> ak'ach (gallina)\n• tz' -> tz'e' (perro)" },
+          { title: "Consonantes Especiales", desc: "Peculiaridades de las consonantes en Poqomam.", icon: "🔍", detailTitle: "Dato Importante", detailText: "La letra 'q' suena más profunda en la garganta que en español (sonido uvular). Práctica pronunciando desde el fondo de la garganta." }
+        ]
+      },
+      5: {
+        title: "5. El Apóstrofe ( ' ) o Glotal",
+        color: "bg-emerald-500",
+        cards: [
+          { title: "¿Qué es el Apóstrofe?", desc: "Un signo clave ( ' ) llamado 'saltillo' o 'glotal'.", icon: "⚡", detailTitle: "El Sonido de la Garganta", detailText: "Indica un pequeño cierre momentáneo de las cuerdas vocales. Le otorga a las palabras un ritmo seco y distintivo muy característico de las lenguas mayas." },
+          { title: "Cambio de Significado", desc: "Un apóstrofe puede cambiar la palabra por completo.", icon: "🔄", detailTitle: "Ejemplos de Impacto", detailText: "• ha -> sufijo demostrativo\n• ha' -> agua\n• che -> dice\n• chee' -> árbol / madera\n¡Escribir el apóstrofe correctamente es imprescindible!" },
+          { title: "Uso con Vocales", desc: "También se coloca al final o entre vocales para hacer cortes de voz.", icon: "🗣️", detailTitle: "Corte Glotal Vocal", detailText: "En palabras como 'ha'' (agua) o 'sa'we' (saludo), el aire se frena súbitamente creando la cadencia típica del dialecto Poqomam." }
+        ]
+      },
+      6: {
+        title: "6. Pronunciación de la 'X'",
+        color: "bg-blue-500",
+        cards: [
+          { title: "El Sonido 'SH'", desc: "En Poqomam la letra X NUNCA suena como 'ks' o 's'. Suena exactamente como 'SH'.", icon: "🤫", detailTitle: "Regla de Pronunciación", detailText: "Cada vez que veas una X, haz el sonido suave como pedir silencio: 'shhh'.\n• miix -> se pronuncia 'Miish'\n• ixiim -> se pronuncia 'Ishiim'" },
+          { title: "Vocabulario Práctico con X", desc: "Palabras comunes de la vida diaria que llevan X.", icon: "🌽", detailTitle: "Listado de Ejemplos", detailText: "• pex -> tomate (pe-sh)\n• xik -> ala (shik)\n• xajoj -> baile / danza (sha-joj)\n• xaq -> hoja (shaq)" },
+          { title: "Nombres Propios y Lugares", desc: "Muchos nombres de lugares en Guatemala llevan este sonido.", icon: "🗺️", detailTitle: "Topónimos Mayas", detailText: "Por ejemplo, Mixco proviene de raíces mayas y su X original se pronunciaba con el sonido suave 'SH'." }
+        ]
+      },
+      7: {
+        title: "7. Gramática Divertida",
+        color: "bg-indigo-500",
+        cards: [
+          { title: "Adjetivo Primero", desc: "A diferencia del español, la cualidad va ANTES del objeto.", icon: "🎨", detailTitle: "Estructura Gramatical", detailText: "En español decimos 'Perro grande'. En Poqomam se dice 'Grande perro'.\n• Nim tz'e' (Perro grande)\n• Saq paat (Casa blanca)\n• Rax chee' (Árbol verde)" },
+          { title: "Cortesía y Saludos", desc: "Frases importantes para comunicarte con tus amigos y profesores.", icon: "💬", detailTitle: "Diálogos Cortos", detailText: "• sa'we -> Buenos días / Saludos\n• maltiox -> Gracias\n• tat -> Señor / Padre\n• nan -> Señora / Madre" },
+          { title: "El Orden de las Oraciones", desc: "Normalmente la acción (verbo) va al inicio de la oración.", icon: "📝", detailTitle: "Verbo + Sujeto", detailText: "En la sintaxis maya tradicional, se suele nombrar la acción primero para darle importancia al evento sobre quién lo realiza." }
+        ]
+      },
+      8: {
+        title: "8. Secretos Mayas",
+        color: "bg-yellow-500",
+        cards: [
+          { title: "Letras Ausentes", desc: "Descubre las letras del español que NO se usan en el idioma.", icon: "🚫", detailTitle: "Sin estas letras", detailText: "No existen las letras C (sola), D, F, G, V, Z. Cuando se adaptan nombres del español al Poqomam, estas letras se cambian por las más parecidas en sonido." },
+          { title: "Beneficios de Aprender Poqomam", desc: "Aprender una lengua maya ejercita tu cerebro y dicción.", icon: "🧠", detailTitle: "Superpoderes Lingüísticos", detailText: "Hablar dos o más idiomas mejora tu memoria, concentración y agilidad mental. Además, te conecta directamente con la historia viva de Guatemala." },
+          { title: "Números y Cosmovisión", desc: "El sistema de conteo ancestral maya es vigesimal (base 20).", icon: "🔢", detailTitle: "Matemática Maya", detailText: "Los mayas inventaron el número cero y contaban utilizando puntos (1) y barras (5). Una herencia matemática admirada en todo el mundo." }
+        ]
+      }
+    };
+
+    const quizData = [
+      { q: "1. ¿Cuántas letras tiene el alfabeto Poqomam?", options: ["20 letras", "34 letras", "12 letras"], correct: 1, exp: "Tiene 34 letras en total." },
+      { q: "2. ¿Cómo suena la consonante 'X' en Poqomam?", options: ["Como S", "Como SH", "Como K"], correct: 1, exp: "La X suena como SH." },
+      { q: "3. ¿Qué significa la palabra 'B'alam'?", options: ["Jaguar", "Perro", "Pájaro"], correct: 0, exp: "'B'alam' significa jaguar." },
+      { q: "4. ¿Qué es el apóstrofe ( ' )?", options: ["Un adorno", "Un saltillo glotal", "Una vocal"], correct: 1, exp: "Es una fuerza glotal en la garganta." },
+      { q: "5. ¿Qué significa 'paat'?", options: ["Sol", "Casa", "Agua"], correct: 1, exp: "'paat' significa casa." },
+      { q: "6. ¿Cómo se dice 'Buenos días' en Poqomam?", options: ["sa'we", "ak'ach", "q'iij"], correct: 0, exp: "'sa'we' significa buenos días." },
+      { q: "7. ¿Qué significa 'q'iij'?", options: ["Noche", "Sol o Día", "Luna"], correct: 1, exp: "'q'iij' es el sol o el día." },
+      { q: "8. ¿Qué significa 'ak'ach'?", options: ["Gallina", "Pez", "Conejo"], correct: 0, exp: "'ak'ach' es gallina o pollo." },
+      { q: "9. ¿Cuántas vocales dobles hay en Poqomam?", options: ["3 vocales", "5 vocales", "10 vocales"], correct: 1, exp: "Hay 5 vocales dobles (aa, ee, ii, oo, uu)." },
+      { q: "10. ¿En qué departamentos se habla Poqomam?", options: ["Jalapa y Escuintla", "Petén", "Izabal"], correct: 0, exp: "Se habla principalmente en Jalapa, Escuintla y Guatemala." },
+      { q: "11. ¿Dónde va el adjetivo en Poqomam?", options: ["Después del sustantivo", "Antes del sustantivo", "Al final"], correct: 1, exp: "El adjetivo va ANTES del sustantivo." },
+      { q: "12. ¿Qué significa 'Chee''?", options: ["Árbol / Madera", "Agua", "Piedra"], correct: 0, exp: "'Chee'' significa árbol o madera." },
+      { q: "13. ¿Qué letra individual NO se utiliza en el alfabeto Poqomam?", options: ["La C (sola)", "La P", "La M"], correct: 0, exp: "La letra C no existe sola, solo compuestas como CH." },
+      { q: "14. ¿Qué significa 'ixiim'?", options: ["Tomate", "Maíz", "Chile"], correct: 1, exp: "'ixiim' es maíz." },
+      { q: "15. ¿Qué significa 'Tz'e''?", options: ["Perro", "Gato", "Caballo"], correct: 0, exp: "'Tz'e'' significa perro." }
+    ];
+
+    let currentQ = 0;
+    let quizScore = 0;
+
+    function openModuleModal(id) {
+      const data = modulesData[id];
+      if (!data) return;
+      document.getElementById('modalTitle').innerText = data.title;
+      document.getElementById('modalHeaderBg').className = `px-5 py-4 text-white flex justify-between items-center shrink-0 ${data.color}`;
+      const body = document.getElementById('modalBodyContent');
+      body.innerHTML = '';
+      data.cards.forEach(card => {
+        const cardDiv = document.createElement('div');
+        cardDiv.className = "p-4 bg-pink-50 hover:bg-pink-100 rounded-2xl border-2 border-pink-200 cursor-pointer card-bounce flex items-center gap-3";
+        cardDiv.onclick = () => openChildModal(card.detailTitle, card.detailText);
+        const iconDiv = document.createElement('div');
+        iconDiv.className = "text-3xl shrink-0";
+        iconDiv.innerText = card.icon;
+        const contentDiv = document.createElement('div');
+        contentDiv.className = "flex-1";
+        const title = document.createElement('h4');
+        title.className = "font-bold text-pink-900 font-fredoka text-sm";
+        title.innerText = card.title;
+        const desc = document.createElement('p');
+        desc.className = "text-xs text-pink-700 whitespace-pre-line mt-1 font-medium leading-relaxed";
+        desc.innerText = card.desc;
+        const sub = document.createElement('span');
+        sub.className = "text-[10px] font-bold text-pink-500 underline mt-1 inline-block";
+        sub.innerText = "Haz clic para saber más ✨";
+        contentDiv.appendChild(title);
+        contentDiv.appendChild(desc);
+        contentDiv.appendChild(sub);
+        cardDiv.appendChild(iconDiv);
+        cardDiv.appendChild(contentDiv);
+        body.appendChild(cardDiv);
+      });
+      document.getElementById('moduleModalOverlay').classList.remove('hidden');
+    }
+
+    function closeModuleModal() { document.getElementById('moduleModalOverlay').classList.add('hidden'); }
+
+    function openDictionaryModal() {
+      document.getElementById('dictionaryModalOverlay').classList.remove('hidden');
+      document.getElementById('dictSearch').value = '';
+      renderDictionary(poqomamDictionary);
+    }
+
+    function closeDictionaryModal() { document.getElementById('dictionaryModalOverlay').classList.add('hidden'); }
+
+    function renderDictionary(items) {
+      const list = document.getElementById('dictionaryList');
+      list.innerHTML = '';
+      if (items.length === 0) {
+        list.innerHTML = `<p class="text-center text-xs text-pink-500 py-4">No se encontraron palabras.</p>`;
+        return;
+      }
+      items.forEach(item => {
+        const row = document.createElement('div');
+        row.className = "p-3 bg-pink-50/70 hover:bg-pink-100/80 rounded-2xl border border-pink-200/80 flex items-center justify-between transition";
+        const leftBox = document.createElement('div');
+        leftBox.className = "flex items-center gap-3";
+        const icon = document.createElement('span');
+        icon.className = "text-2xl";
+        icon.innerText = item.icon;
+        const textDiv = document.createElement('div');
+        const poq = document.createElement('h4');
+        poq.className = "font-bold text-pink-950 font-fredoka text-sm";
+        poq.innerText = item.poqomam;
+        const spa = document.createElement('p');
+        spa.className = "text-xs text-pink-700 font-medium";
+        spa.innerText = item.spanish;
+        textDiv.appendChild(poq);
+        textDiv.appendChild(spa);
+        leftBox.appendChild(icon);
+        leftBox.appendChild(textDiv);
+        const badge = document.createElement('span');
+        badge.className = "text-[11px] font-semibold text-rose-700 bg-white px-3 py-1 rounded-full border border-pink-200 shadow-sm";
+        badge.innerText = item.tag;
+        row.appendChild(leftBox);
+        row.appendChild(badge);
+        list.appendChild(row);
+      });
+    }
+
+    function filterDictionary() {
+      const q = document.getElementById('dictSearch').value.toLowerCase().trim();
+      const filtered = poqomamDictionary.filter(item => item.poqomam.toLowerCase().includes(q) || item.spanish.toLowerCase().includes(q));
+      renderDictionary(filtered);
+    }
+
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'es-GT';
+        utterance.rate = 0.9;
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    function openChildModal(title, text) {
+      document.getElementById('childModalTitle').innerText = title;
+      const content = document.getElementById('childModalContent');
+      content.innerHTML = '';
+      const logoBox = document.createElement('div');
+      logoBox.className = "bg-gradient-to-r from-amber-100 to-amber-200 border-2 border-amber-300 rounded-2xl p-3 flex items-center gap-3 shadow-xs";
+      logoBox.innerHTML = `<div class="w-12 h-12 bg-amber-500 rounded-full flex items-center justify-center text-2xl shadow shrink-0">🐆</div><div><div class="flex items-center gap-1.5"><span class="bg-amber-500 text-white font-fredoka text-[10px] uppercase px-2 py-0.5 rounded-full font-bold">Poqomam Lab</span><span class="text-xs font-bold text-amber-900 font-fredoka">B'alamita Dice:</span></div><p class="text-[11px] text-amber-800 font-semibold leading-tight mt-0.5">¡Explora los datos clave de esta lección!</p></div>`;
+      const detailBox = document.createElement('div');
+      detailBox.className = "p-4 bg-amber-50/70 rounded-2xl border border-amber-200 text-amber-950 text-xs md:text-sm font-medium leading-relaxed whitespace-pre-line shadow-inner";
+      detailBox.innerText = text;
+      const interactBox = document.createElement('div');
+      interactBox.className = "bg-pink-50 border-2 border-pink-200 rounded-2xl p-3 flex items-center justify-between gap-2";
+      const interactText = document.createElement('div');
+      interactText.innerHTML = `<span class="block font-fredoka text-xs text-pink-900 font-bold">🔊 Escuchar Lección</span><span class="text-[10px] text-pink-600 font-medium">Escucha la explicación interactiva</span>`;
+      const audioBtn = document.createElement('button');
+      audioBtn.className = "bg-pink-500 hover:bg-pink-600 active:scale-95 text-white text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 shadow transition";
+      audioBtn.innerHTML = "<span>▶️</span> Reproducir";
+      audioBtn.onclick = () => speakText(text);
+      interactBox.appendChild(interactText);
+      interactBox.appendChild(audioBtn);
+      const funFactBox = document.createElement('div');
+      funFactBox.className = "bg-emerald-50 border border-emerald-200 rounded-2xl p-3 flex items-start gap-2.5";
+      funFactBox.innerHTML = `<div class="text-xl shrink-0">⭐</div><div><h5 class="font-fredoka text-xs font-bold text-emerald-900">Dato Curioso Maya</h5><p class="text-[11px] text-emerald-700 font-medium leading-normal mt-0.5">El Poqomam es reconocido como Patrimonio Cultural Intangible de Guatemala. Cada palabra aprendida protege esta riqueza milenaria.</p></div>`;
+      const tipBox = document.createElement('div');
+      tipBox.className = "p-2.5 bg-pink-100/80 rounded-2xl text-[11px] text-pink-900 font-bold flex items-center justify-between border border-pink-200";
+      tipBox.innerHTML = `<span>💡 ¿Listo para el reto final?</span><span class="bg-pink-200 text-pink-800 text-[10px] px-2 py-0.5 rounded-full font-extrabold">100% Maya</span>`;
+      content.appendChild(logoBox);
+      content.appendChild(detailBox);
+      content.appendChild(interactBox);
+      content.appendChild(funFactBox);
+      content.appendChild(tipBox);
+      document.getElementById('childModalOverlay').classList.remove('hidden');
+    }
+
+    function closeChildModal() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('childModalOverlay').classList.add('hidden');
+    }
+
+    function startQuiz() {
+      currentQ = 0;
+      quizScore = 0;
+      document.getElementById('quizModalOverlay').classList.remove('hidden');
+      loadQuizQuestion();
+    }
+
+    function closeQuizModal() { document.getElementById('quizModalOverlay').classList.add('hidden'); }
+
+    function loadQuizQuestion() {
+      const q = quizData[currentQ];
+      document.getElementById('quizProgress').innerText = `Pregunta ${currentQ + 1} de 15`;
+      document.getElementById('quizQuestion').innerText = q.q;
+      const optionsBox = document.getElementById('quizOptions');
+      optionsBox.innerHTML = '';
+      const feedback = document.getElementById('quizFeedback');
+      feedback.className = 'hidden p-3 rounded-2xl text-xs font-semibold';
+      document.getElementById('quizNextBtn').classList.add('hidden');
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full text-left p-3 rounded-xl border-2 border-pink-200 bg-pink-50/50 hover:bg-pink-100 font-semibold text-xs text-pink-900 transition';
+        btn.innerText = opt;
+        btn.onclick = () => selectQuizAnswer(idx);
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function selectQuizAnswer(idx) {
+      const q = quizData[currentQ];
+      const feedback = document.getElementById('quizFeedback');
+      feedback.classList.remove('hidden');
+      if (idx === q.correct) {
+        quizScore++;
+        feedback.className = 'p-3 rounded-2xl text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300';
+        feedback.innerText = `✨ ¡Excelente! ${q.exp}`;
+      } else {
+        feedback.className = 'p-3 rounded-2xl text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-300';
+        feedback.innerText = `💡 Respuesta correcta: ${q.options[q.correct]}. ${q.exp}`;
+      }
+      document.getElementById('quizNextBtn').classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      currentQ++;
+      if (currentQ < quizData.length) loadQuizQuestion();
+      else { closeQuizModal(); showDiploma(); }
+    }
+
+    function showDiploma() {
+      document.getElementById('diplomaStudentName').innerText = currentStudent.name || "Estudiante";
+      document.getElementById('diplomaStudentDetails').innerText = `${currentStudent.grade || "Primaria"} - Sección "${currentStudent.section || "A"}"`;
+      document.getElementById('diplomaScore').innerText = `${quizScore} / 15 Puntos`;
+      document.getElementById('diplomaModalOverlay').classList.remove('hidden');
+      if (typeof confetti === 'function') confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+    }
+
+    function closeDiplomaModal() { document.getElementById('diplomaModalOverlay').classList.add('hidden'); }
+
+    // ==================== SISTEMA DE HOJAS DE TRABAJO ====================
+    const CONFIG_EJERCICIOS = {
+      titulo: "Poqomam Maya",
+      subtitulo: "Aprende la Lengua Maya Poqomam",
+      materia: "Lengua Maya",
+      colorPrimario: [200, 107, 133],
+      colorSecundario: [139, 58, 82],
+      nombreArchivo: "Ejercicios_Poqomam_Maya",
+      hojas: [
+        { titulo: "Hoja 1: Sopa de Letras - Poqomam", tipo: "sopa", instrucciones: "Encuentra las palabras Poqomam: BALAM, PAAT, CHEE, IXIIM, TZE, AKACH, QIIJ, HAA, MIIX, AM", contenido: { palabras: ["BALAM","PAAT","CHEE","IXIIM","TZE","AKACH","QIIJ","HAA","MIIX","AM"], tamano: 14 } },
+        { titulo: "Hoja 2: Completar Oraciones", tipo: "completar", instrucciones: "Completa con las palabras Poqomam del recuadro.", contenido: { banco: ["B'alam","paat","chee'","ixiim","tz'e'"], oraciones: ["El ___________ es el jaguar.","La ___________ es la casa.","El ___________ es el árbol.","El ___________ es el maíz.","El ___________ es el perro."] } },
+        { titulo: "Hoja 3: Relacionar Palabras", tipo: "relacionar", instrucciones: "Une cada palabra Poqomam con su significado en español.", contenido: { columnaA: ["B'alam","Paat","Chee'","Ixiim","Tz'e'"], columnaB: ["Casa","Perro","Jaguar","Maíz","Árbol"] } },
+        { titulo: "Hoja 4: Verdadero o Falso", tipo: "verdadero_falso", instrucciones: "Escribe V o F según corresponda.", contenido: { items: ["B'alam significa jaguar. ( )","La X en Poqomam suena como SH. ( )","El alfabeto Poqomam tiene 20 letras. ( )","Paat significa casa. ( )","El apóstrofe es un adorno. ( )","Ixiim significa maíz. ( )","Ak'ach es gallina. ( )","Hay 10 vocales en Poqomam. ( )","El adjetivo va después del sustantivo. ( )","Q'iij significa sol. ( )"] } },
+        { titulo: "Hoja 5: Preguntas de Comprensión", tipo: "preguntas", instrucciones: "Responde las siguientes preguntas.", contenido: { preguntas: ["¿Qué significa B'alam?","¿Cuántas letras tiene el alfabeto Poqomam?","¿Cómo suena la X en Poqomam?","¿Qué es el apóstrofe?","¿Dónde se habla Poqomam?"] } },
+        { titulo: "Hoja 6: Clasificar Palabras", tipo: "clasificar", instrucciones: "Clasifica cada palabra según su categoría.", contenido: { categorias: ["Animales","Naturaleza","Objetos"], palabras: ["B'alam","Ixiim","Paat","Tz'e'","Chee'","Miis","Q'iij","Ak'ach","Am","Ha'"] } },
+        { titulo: "Hoja 7: Escribir Oraciones", tipo: "escribir", instrucciones: "Escribe una oración con cada palabra Poqomam.", contenido: { palabras: ["B'alam","Paat","Chee'","Ixiim","Tz'e'","Miix","Q'iij","Ak'ach","Am","Ha'"] } },
+        { titulo: "Hoja 8: Crucigrama Poqomam", tipo: "crucigrama", instrucciones: "Completa el crucigrama con las pistas.", contenido: { palabras: [{ palabra: "BALAM", pista: "Jaguar en Poqomam" },{ palabra: "PAAT", pista: "Casa en Poqomam" },{ palabra: "CHEE", pista: "Árbol en Poqomam" },{ palabra: "IXIIM", pista: "Maíz en Poqomam" },{ palabra: "TZE", pista: "Perro en Poqomam" }] } },
+        { titulo: "Hoja 9: Colorear y Escribir", tipo: "colorear", instrucciones: "Colorea cada dibujo y escribe su nombre en Poqomam.", contenido: { simbolos: [{ emoji: "🐆", nombre: "B'alam" },{ emoji: "🏡", nombre: "Paat" },{ emoji: "🌳", nombre: "Chee'" },{ emoji: "🌽", nombre: "Ixiim" },{ emoji: "🐶", nombre: "Tz'e'" },{ emoji: "☀️", nombre: "Q'iij" }] } },
+        { titulo: "Hoja 10: Autoevaluación", tipo: "autoevaluacion", instrucciones: "Marca los aprendizajes que lograste.", contenido: { items: ["Conozco dónde se habla Poqomam.","Sé que el alfabeto tiene 34 letras.","Identifico las 10 vocales Poqomam.","Conozco las consonantes glotalizadas.","Entiendo el uso del apóstrofe.","Pronuncio la X como SH.","Sé que el adjetivo va antes del sustantivo.","Conozco 5 palabras en Poqomam.","Identifico palabras por su categoría.","Me siento orgulloso de la cultura maya."] } }
+      ]
+    };
+
+    let hojaActual = 0;
+
+    function abrirEjercicios() {
+      hojaActual = 0;
+      renderHojaActual();
+      document.getElementById('modal-ejercicios').classList.remove('hidden');
+      document.getElementById('modal-ejercicios').style.display = 'flex';
+    }
+
+    function closeModalEjercicios() {
+      document.getElementById('modal-ejercicios').classList.add('hidden');
+      document.getElementById('modal-ejercicios').style.display = 'none';
+    }
+
+    function renderHojaActual() {
+      const hoja = CONFIG_EJERCICIOS.hojas[hojaActual];
+      document.getElementById('titulo-hoja-actual').innerText = `Hoja ${hojaActual + 1} de ${CONFIG_EJERCICIOS.hojas.length}`;
+      document.getElementById('subtitulo-hoja').innerText = hoja.titulo;
+      document.getElementById('btn-hoja-anterior').disabled = hojaActual === 0;
+      document.getElementById('btn-hoja-siguiente').disabled = hojaActual === CONFIG_EJERCICIOS.hojas.length - 1;
+      const btnTodas = document.getElementById('btn-imprimir-todas');
+      if (hojaActual === CONFIG_EJERCICIOS.hojas.length - 1) btnTodas.classList.remove('hidden');
+      else btnTodas.classList.add('hidden');
+      
+      const cont = document.getElementById('ejercicio-contenido');
+      let html = `<div style="background:#fef3c7; padding:12px 18px; border-radius:12px; margin-bottom:15px; border-left:5px solid #f59e0b;"><strong>📋 Instrucciones:</strong> ${hoja.instrucciones}</div>`;
+      switch (hoja.tipo) {
+        case 'sopa': html += renderSopaInteractiva(hoja.contenido); break;
+        case 'completar': html += renderCompletarInteractivo(hoja.contenido); break;
+        case 'relacionar': html += renderRelacionarInteractivo(hoja.contenido); break;
+        case 'verdadero_falso': html += renderVFInteractivo(hoja.contenido); break;
+        case 'crucigrama': html += renderCrucigramaInteractivo(hoja.contenido); break;
+        case 'colorear': html += renderColorearInteractivo(hoja.contenido); break;
+        case 'preguntas': html += renderPreguntasInteractivo(hoja.contenido); break;
+        case 'clasificar': html += renderClasificarInteractivo(hoja.contenido); break;
+        case 'escribir': html += renderEscribirInteractivo(hoja.contenido); break;
+        case 'autoevaluacion': html += renderAutoInteractivo(hoja.contenido); break;
+      }
+      cont.innerHTML = html;
+      cont.scrollTop = 0;
+    }
+
+    function hojaAnterior() { if (hojaActual > 0) { hojaActual--; renderHojaActual(); } }
+    function hojaSiguiente() { if (hojaActual < CONFIG_EJERCICIOS.hojas.length - 1) { hojaActual++; renderHojaActual(); } }
+
+    function renderSopaInteractiva(cont) {
+      const tamano = cont.tamano;
+      const grid = Array(tamano).fill(null).map(() => Array(tamano).fill(''));
+      const dirs = [{ dx: 1, dy: 0 }, { dx: 0, dy: 1 }, { dx: 1, dy: 1 }, { dx: -1, dy: 1 }];
+      cont.palabras.forEach(palabra => {
+        let ok = false, int = 0;
+        while (!ok && int < 150) {
+          const d = dirs[Math.floor(Math.random() * dirs.length)];
+          const f = Math.floor(Math.random() * tamano);
+          const c = Math.floor(Math.random() * tamano);
+          let puede = true;
+          for (let i = 0; i < palabra.length; i++) {
+            const ff = f + i * d.dy, cc = c + i * d.dx;
+            if (ff < 0 || ff >= tamano || cc < 0 || cc >= tamano) { puede = false; break; }
+            if (grid[ff][cc] !== '' && grid[ff][cc] !== palabra[i]) { puede = false; break; }
+          }
+          if (puede) { for (let i = 0; i < palabra.length; i++) grid[f + i * d.dy][c + i * d.dx] = palabra[i]; ok = true; }
+          int++;
+        }
+      });
+      const letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      for (let f = 0; f < tamano; f++) for (let c = 0; c < tamano; c++) if (grid[f][c] === '') grid[f][c] = letras[Math.floor(Math.random() * letras.length)];
+      let html = '<div style="text-align:center;"><div class="ejercicio-sopa" style="grid-template-columns: repeat(' + tamano + ', 34px); display:inline-grid;">';
+      for (let f = 0; f < tamano; f++) for (let c = 0; c < tamano; c++) html += `<div class="celda" onclick="this.classList.toggle('seleccionada')">${grid[f][c]}</div>`;
+      html += '</div></div>';
+      html += '<div style="background:#fef3c7; padding:12px; border-radius:12px; margin-top:15px;"><strong>🔍 Palabras a buscar:</strong> ' + cont.palabras.join(' • ') + '</div>';
+      return html;
+    }
+
+    function renderCompletarInteractivo(cont) {
+      let html = '<div class="ejercicio-completar"><div class="banco">';
+      cont.banco.forEach((p, i) => html += `<span onclick="usarPalabra(this)" id="palabra-${i}">${p}</span>`);
+      html += '</div>';
+      cont.oraciones.forEach((o, i) => {
+        let oracionHTML = o.replace(/___________/g, `<span class="hueco" onclick="colocarPalabra(this)" id="hueco-${i}">___________</span>`);
+        html += `<div class="oracion"><strong>${i + 1}.</strong> ${oracionHTML}</div>`;
+      });
+      html += '</div>'; return html;
+    }
+    let palabraSeleccionada = null;
+    function usarPalabra(el) { if (el.classList.contains('usada')) return; document.querySelectorAll('.banco span').forEach(p => p.style.transform = 'scale(1)'); el.style.transform = 'scale(1.1)'; palabraSeleccionada = el; }
+    function colocarPalabra(el) { if (!palabraSeleccionada) return; el.textContent = palabraSeleccionada.textContent; el.classList.add('lleno'); palabraSeleccionada.classList.add('usada'); palabraSeleccionada = null; }
+
+    function renderRelacionarInteractivo(cont) {
+      let html = '<div class="ejercicio-relacionar"><div class="columna">';
+      cont.columnaA.forEach((item, i) => html += `<div class="item" onclick="seleccionarItem(this)">${i + 1}. ${item}</div>`);
+      html += '</div><div class="columna">';
+      const colB = [...cont.columnaB].sort(() => Math.random() - 0.5);
+      colB.forEach((item, i) => html += `<div class="item" onclick="seleccionarItem(this)">${String.fromCharCode(65 + i)}. ${item}</div>`);
+      html += '</div></div>'; return html;
+    }
+    let itemSeleccionado = null;
+    function seleccionarItem(el) {
+      if (!itemSeleccionado) { itemSeleccionado = el; el.classList.add('seleccionado'); }
+      else { if (itemSeleccionado === el) { el.classList.remove('seleccionado'); itemSeleccionado = null; return; } itemSeleccionado.classList.remove('seleccionado'); itemSeleccionado.classList.add('conectado'); el.classList.add('conectado'); itemSeleccionado = null; }
+    }
+
+    function renderVFInteractivo(cont) {
+      let html = '<div class="ejercicio-vf">';
+      cont.items.forEach((item, i) => { html += `<div class="item"><span><strong>${i + 1}.</strong> ${item.replace('( )', '')}</span><div class="botones"><button class="btn-vf v" onclick="marcarVF(this)">V</button><button class="btn-vf f" onclick="marcarVF(this)">F</button></div></div>`; });
+      html += '</div>'; return html;
+    }
+    function marcarVF(btn) { btn.parentElement.querySelectorAll('.btn-vf').forEach(b => b.classList.remove('seleccionado')); btn.classList.add('seleccionado'); }
+
+    function renderCrucigramaInteractivo(cont) {
+      let html = '<div class="ejercicio-crucigrama">';
+      cont.palabras.forEach((item, i) => {
+        html += `<div class="pista-row"><div class="num">${i + 1}</div><div class="pista">${item.pista}</div><div class="casillas">`;
+        for (let c = 0; c < item.palabra.length; c++) html += `<input type="text" maxlength="1" class="casilla" oninput="saltarSiguiente(this)">`;
+        html += `</div></div>`;
+      });
+      html += '</div>'; return html;
+    }
+    function saltarSiguiente(input) { if (input.value.length === 1) { const next = input.nextElementSibling; if (next) next.focus(); } }
+
+    function renderColorearInteractivo(cont) {
+      let html = '<div class="ejercicio-colorear"><div class="simbolos-grid">';
+      cont.simbolos.forEach((s, i) => {
+        html += `<div class="simbolo-item"><div class="emoji-grande">${s.emoji}</div><div class="nombre">${s.nombre}</div><input type="text" placeholder="Escribe aquí..."></div>`;
+      });
+      html += '</div></div>'; return html;
+    }
+
+    function renderPreguntasInteractivo(cont) {
+      let html = '<div class="ejercicio-preguntas">';
+      cont.preguntas.forEach((p, i) => { html += `<div class="pregunta"><p><strong>${i + 1}.</strong> ${p}</p><textarea placeholder="Escribe tu respuesta aquí..."></textarea></div>`; });
+      html += '</div>'; return html;
+    }
+
+    function renderClasificarInteractivo(cont) {
+      let html = '<div class="palabras-suelta">';
+      cont.palabras.forEach(p => html += `<span class="palabra-chip" onclick="seleccionarParaClasificar(this)">${p}</span>`);
+      html += '</div>';
+      html += '<p style="text-align:center; color:#8b3a52; font-weight:700; margin-bottom:10px;">Selecciona una palabra y luego haz clic en su categoría.</p>';
+      html += '<div class="ejercicio-clasificar"><div class="categorias">';
+      cont.categorias.forEach((cat, i) => { html += `<div class="categoria" onclick="colocarEnCategoria(${i})"><h5>${cat}</h5><div class="zona" id="zona-cat-${i}"></div></div>`; });
+      html += '</div></div>'; return html;
+    }
+    let palabraParaClasificar = null;
+    function seleccionarParaClasificar(el) { if (el.classList.contains('usada')) return; if (palabraParaClasificar) palabraParaClasificar.style.borderColor = '#fbbf24'; palabraParaClasificar = el; el.style.borderColor = '#dc2626'; }
+    function colocarEnCategoria(idx) { if (!palabraParaClasificar) return; const chip = palabraParaClasificar; chip.style.background = '#dcfce7'; chip.style.borderColor = '#16a34a'; chip.classList.add('usada'); document.getElementById(`zona-cat-${idx}`).appendChild(chip); palabraParaClasificar = null; }
+
+    function renderEscribirInteractivo(cont) {
+      let html = '<div class="ejercicio-escribir">';
+      cont.palabras.forEach((p, i) => { html += `<div class="palabra-bloque"><h5>${i + 1}. ${p}</h5><textarea placeholder="Escribe tu oración aquí..."></textarea></div>`; });
+      html += '</div>'; return html;
+    }
+
+    function renderAutoInteractivo(cont) {
+      let html = '<div class="ejercicio-autoevaluacion">';
+      cont.items.forEach(item => { html += `<label class="item"><input type="checkbox"><span>${item}</span></label>`; });
+      html += '</div>'; return html;
+    }
+
+    // ========== GENERADOR DE PDF ==========
+    async function imprimirHojaActual() {
+      const loading = document.getElementById('pdfLoading');
+      loading.classList.add('activo');
+      try {
+        const hoja = CONFIG_EJERCICIOS.hojas[hojaActual];
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'letter' });
+        const config = CONFIG_EJERCICIOS;
+        const anchoPag = doc.internal.pageSize.getWidth();
+        const altoPag = doc.internal.pageSize.getHeight();
+        const margen = 15;
+        dibujarEncabezado(doc, config, hoja.titulo, anchoPag, hojaActual + 1);
+        let y = 48;
+        doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.setTextColor(60, 60, 60);
+        doc.text('Nombre: _________________________________', margen, y);
+        doc.text('Fecha: _______________', anchoPag - margen - 45, y); y += 8;
+        doc.text('Grado y Seccion: ______________________', margen, y);
+        doc.text('Punteo: _______ / 10', anchoPag - margen - 40, y); y += 10;
+        doc.setDrawColor(config.colorPrimario[0], config.colorPrimario[1], config.colorPrimario[2]);
+        doc.setLineWidth(0.8); doc.line(margen, y, anchoPag - margen, y); y += 8;
+        doc.setFontSize(11); doc.setFont('helvetica', 'bold');
+        doc.setTextColor(config.colorPrimario[0], config.colorPrimario[1], config.colorPrimario[2]);
+        doc.text('Instrucciones:', margen, y); y += 6;
+        doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40); doc.setFontSize(10);
+        const instr = doc.splitTextToSize(hoja.instrucciones, anchoPag - margen * 2);
+        doc.text(instr, margen, y); y += instr.length * 5 + 8;
+        dibujarPorTipo(doc, hoja, margen, y, anchoPag, config);
+        dibujarPiePagina(doc, config, anchoPag, altoPag, hojaActual + 1);
+        doc.save(`Hoja_${hojaActual + 1}_${config.nombreArchivo}.pdf`);
+        loading.classList.remove('activo');
+      } catch (error) { console.error(error); alert('Error al generar PDF.'); loading.classList.remove('activo'); }
+    }
+
+    async function imprimirTodasLasHojas() {
+      const loading = document.getElementById('pdfLoading');
+      loading.classList.add('activo');
+      try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'letter' });
+        const config = CONFIG_EJERCICIOS;
+        const anchoPag = doc.internal.pageSize.getWidth();
+        const altoPag = doc.internal.pageSize.getHeight();
+        const margen = 15;
+        dibujarPortada(doc, config, anchoPag, altoPag);
+        for (let i = 0; i < config.hojas.length; i++) {
+          doc.addPage();
+          const hoja = config.hojas[i];
+          dibujarEncabezado(doc, config, hoja.titulo, anchoPag, i + 1);
+          let y = 48;
+          doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.setTextColor(60, 60, 60);
+          doc.text('Nombre: _________________________________', margen, y);
+          doc.text('Fecha: _______________', anchoPag - margen - 45, y); y += 8;
+          doc.text('Grado y Seccion: ______________________', margen, y);
+          doc.text('Punteo: _______ / 10', anchoPag - margen - 40, y); y += 10;
+          doc.setDrawColor(config.colorPrimario[0], config.colorPrimario[1], config.colorPrimario[2]);
+          doc.setLineWidth(0.8); doc.line(margen, y, anchoPag - margen, y); y += 8;
+          doc.setFontSize(11); doc.setFont('helvetica', 'bold');
+          doc.setTextColor(config.colorPrimario[0], config.colorPrimario[1], config.colorPrimario[2]);
+          doc.text('Instrucciones:', margen, y); y += 6;
+          doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40); doc.setFontSize(10);
+          const instr = doc.splitTextToSize(hoja.instrucciones, anchoPag - margen * 2);
+          doc.text(instr, margen, y); y += instr.length * 5 + 8;
+          dibujarPorTipo(doc, hoja, margen, y, anchoPag, config);
+          dibujarPiePagina(doc, config, anchoPag, altoPag, i + 1);
+        }
+        doc.save(config.nombreArchivo + '_COMPLETO.pdf');
+        loading.classList.remove('activo');
+      } catch (error) { console.error(error); alert('Error al generar PDF.'); loading.classList.remove('activo'); }
+    }
+
+    function dibujarPorTipo(doc, hoja, margen, y, anchoPag, config) {
+      switch (hoja.tipo) {
+        case 'sopa': dibujarSopaLetras(doc, hoja.contenido, margen, y, anchoPag, config); break;
+        case 'completar': dibujarCompletar(doc, hoja.contenido, margen, y, anchoPag, config); break;
+        case 'relacionar': dibujarRelacionar(doc, hoja.contenido, margen, y, anchoPag, config); break;
+        case 'verdadero_falso': dibujarVerdaderoFalso(doc, hoja.contenido, margen, y, anchoPag, config); break;
+        case 'crucigrama': dibujarCrucigrama(doc, hoja.contenido, margen, y, anchoPag, config); break;
+        case 'colorear': dibujarColorear(doc, hoja.contenido, margen, y, anchoPag, config); break;
+        case 'preguntas': dibujarPreguntas(doc, hoja.contenido, margen, y, anchoPag, config); break;
+        case 'clasificar': dibujarClasificar(doc, hoja.contenido, margen, y, anchoPag, config); break;
+        case 'escribir': dibujarEscribir(doc, hoja.contenido, margen, y, anchoPag, config); break;
+        case 'autoevaluacion': dibujarAutoevaluacion(doc, hoja.contenido, margen, y, anchoPag, config); break;
+      }
+    }
+
+    function dibujarPortada(doc, config, anchoPag, altoPag) {
+      const [r, g, b] = config.colorPrimario;
+      const [r2, g2, b2] = config.colorSecundario;
+      doc.setFillColor(250, 248, 245); doc.rect(0, 0, anchoPag, altoPag, 'F');
+      doc.setFillColor(r2, g2, b2, 0.3); doc.circle(30, 30, 20, 'F'); doc.circle(anchoPag - 25, altoPag - 25, 25, 'F');
+      doc.setFillColor(255, 255, 255); doc.roundedRect(15, 60, anchoPag - 30, altoPag - 140, 8, 8, 'F');
+      doc.setDrawColor(r, g, b); doc.setLineWidth(2); doc.roundedRect(15, 60, anchoPag - 30, altoPag - 140, 8, 8, 'S');
+      doc.setFontSize(60); doc.text('🐆', anchoPag / 2, 110, { align: 'center' });
+      doc.setFontSize(24); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+      const tit = doc.splitTextToSize(config.titulo, anchoPag - 50);
+      doc.text(tit, anchoPag / 2, 145, { align: 'center' });
+      doc.setFontSize(14); doc.setFont('helvetica', 'normal'); doc.setTextColor(80, 80, 80);
+      doc.text(config.subtitulo, anchoPag / 2, 170, { align: 'center' });
+      doc.setFillColor(250, 245, 235); doc.roundedRect(35, 190, anchoPag - 70, 50, 6, 6, 'F');
+      doc.setFontSize(12); doc.setTextColor(60, 60, 60); doc.setFont('helvetica', 'bold');
+      doc.text('CONTENIDO:', anchoPag / 2, 205, { align: 'center' });
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
+      doc.text('10 Hojas de ejercicios imprimibles', anchoPag / 2, 215, { align: 'center' });
+      doc.text('Sopa, completar, relacionar, crucigrama,', anchoPag / 2, 222, { align: 'center' });
+      doc.text('colorear, preguntas y autoevaluacion', anchoPag / 2, 229, { align: 'center' });
+      doc.setFontSize(14); doc.setFont('helvetica', 'bold'); doc.setTextColor(r2, g2, b2);
+      doc.text('Materia: ' + config.materia, anchoPag / 2, 260, { align: 'center' });
+      doc.setFontSize(10); doc.setFont('helvetica', 'italic'); doc.setTextColor(100, 100, 100);
+      doc.text('Material educativo - Formato Carta Vertical', anchoPag / 2, altoPag - 15, { align: 'center' });
+    }
+
+    function dibujarEncabezado(doc, config, titulo, anchoPag, numHoja) {
+      const [r, g, b] = config.colorPrimario;
+      doc.setFillColor(r, g, b); doc.rect(0, 0, anchoPag, 20, 'F');
+      doc.setFontSize(9); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
+      doc.text(config.titulo, 15, 8);
+      doc.text('Hoja ' + numHoja + ' de 10', anchoPag - 15, 8, { align: 'right' });
+      doc.text(config.subtitulo, 15, 15);
+      doc.setFontSize(15); doc.setTextColor(r, g, b);
+      doc.text(titulo, anchoPag / 2, 33, { align: 'center' });
+    }
+
+    function dibujarPiePagina(doc, config, anchoPag, altoPag, numHoja) {
+      const [r, g, b] = config.colorPrimario;
+      doc.setDrawColor(r, g, b); doc.setLineWidth(0.5);
+      doc.line(15, altoPag - 15, anchoPag - 15, altoPag - 15);
+      doc.setFontSize(8); doc.setFont('helvetica', 'italic'); doc.setTextColor(120, 120, 120);
+      doc.text('Material educativo - Guatemala', 15, altoPag - 10);
+      doc.text('Pagina ' + numHoja + ' de 10', anchoPag - 15, altoPag - 10, { align: 'right' });
+    }
+
+    function dibujarSopaLetras(doc, contenido, margenX, margenY, anchoPag, config) {
+      const [r, g, b] = config.colorPrimario;
+      const tamano = contenido.tamano, celdasTam = 8;
+      const gridAncho = tamano * celdasTam;
+      const startX = (anchoPag - gridAncho) / 2, startY = margenY + 5;
+      const grid = Array(tamano).fill(null).map(() => Array(tamano).fill(''));
+      const dirs = [{ dx: 1, dy: 0 }, { dx: 0, dy: 1 }, { dx: 1, dy: 1 }, { dx: -1, dy: 1 }];
+      contenido.palabras.forEach(palabra => {
+        let ok = false, intentos = 0;
+        while (!ok && intentos < 150) {
+          const d = dirs[Math.floor(Math.random() * dirs.length)];
+          const fila = Math.floor(Math.random() * tamano);
+          const col = Math.floor(Math.random() * tamano);
+          let puede = true;
+          for (let i = 0; i < palabra.length; i++) {
+            const f = fila + i * d.dy, c = col + i * d.dx;
+            if (f < 0 || f >= tamano || c < 0 || c >= tamano) { puede = false; break; }
+            if (grid[f][c] !== '' && grid[f][c] !== palabra[i]) { puede = false; break; }
+          }
+          if (puede) { for (let i = 0; i < palabra.length; i++) grid[fila + i * d.dy][col + i * d.dx] = palabra[i]; ok = true; }
+          intentos++;
+        }
+      });
+      const letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      for (let f = 0; f < tamano; f++) for (let c = 0; c < tamano; c++) if (grid[f][c] === '') grid[f][c] = letras[Math.floor(Math.random() * letras.length)];
+      doc.setFontSize(10); doc.setFont('helvetica', 'bold');
+      for (let f = 0; f < tamano; f++) for (let c = 0; c < tamano; c++) {
+        const x = startX + c * celdasTam, y = startY + f * celdasTam;
+        doc.setDrawColor(200, 200, 200); doc.setLineWidth(0.3); doc.rect(x, y, celdasTam, celdasTam);
+        doc.setTextColor(40, 40, 40); doc.text(grid[f][c], x + celdasTam / 2, y + celdasTam / 2 + 1, { align: 'center' });
+      }
+      const listaY = startY + gridAncho + 12;
+      doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+      doc.text('Palabras a buscar:', margenX, listaY);
+      doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+      let x = margenX, y = listaY + 7;
+      contenido.palabras.forEach(p => { if (x > anchoPag - margenX - 35) { x = margenX; y += 6; } doc.text('[ ] ' + p, x, y); x += 35; });
+    }
+
+    function dibujarCompletar(doc, contenido, margenX, margenY, anchoPag, config) {
+      const [r, g, b] = config.colorPrimario;
+      doc.setFillColor(255, 245, 200); doc.roundedRect(margenX, margenY, anchoPag - margenX * 2, 20, 4, 4, 'F');
+      doc.setDrawColor(200, 180, 100); doc.setLineWidth(0.8); doc.roundedRect(margenX, margenY, anchoPag - margenX * 2, 20, 4, 4, 'S');
+      doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+      doc.text('Banco de palabras:', margenX + 5, margenY + 7);
+      doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+      let xB = margenX + 5, yB = margenY + 14;
+      contenido.banco.forEach(p => {
+        doc.setFillColor(255, 255, 255); doc.roundedRect(xB, yB - 4, doc.getTextWidth(p) + 6, 6, 2, 2, 'F');
+        doc.setDrawColor(150, 150, 150); doc.roundedRect(xB, yB - 4, doc.getTextWidth(p) + 6, 6, 2, 2, 'S');
+        doc.text(p, xB + 3, yB); xB += doc.getTextWidth(p) + 12;
+      });
+      let y = margenY + 35;
+      doc.setFontSize(11); doc.setTextColor(40, 40, 40);
+      contenido.oraciones.forEach((o, i) => {
+        doc.setFont('helvetica', 'bold'); doc.text((i + 1) + '.', margenX, y);
+        doc.setFont('helvetica', 'normal');
+        const lineas = doc.splitTextToSize(o, anchoPag - margenX * 2 - 10);
+        doc.text(lineas, margenX + 8, y); y += lineas.length * 6 + 8;
+      });
+    }
+
+    function dibujarRelacionar(doc, contenido, margenX, margenY, anchoPag, config) {
+      const [r, g, b] = config.colorPrimario;
+      const yInicio = margenY + 8, esp = 18;
+      doc.setFontSize(11); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+      doc.text('COLUMNA A', margenX + 30, yInicio, { align: 'center' });
+      doc.text('COLUMNA B', anchoPag - margenX - 60, yInicio, { align: 'center' });
+      doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+      contenido.columnaA.forEach((item, i) => {
+        const y = yInicio + 12 + i * esp;
+        doc.setFillColor(240, 249, 255); doc.roundedRect(margenX, y - 5, 100, 12, 3, 3, 'F');
+        doc.setDrawColor(r, g, b); doc.setLineWidth(0.5); doc.roundedRect(margenX, y - 5, 100, 12, 3, 3, 'S');
+        doc.text((i + 1) + '. ' + item, margenX + 5, y + 2);
+      });
+      const colB = [...contenido.columnaB].sort(() => Math.random() - 0.5);
+      colB.forEach((item, i) => {
+        const y = yInicio + 12 + i * esp;
+        const xB = anchoPag - margenX - 100;
+        doc.setFillColor(255, 245, 240); doc.roundedRect(xB, y - 5, 100, 12, 3, 3, 'F');
+        doc.setDrawColor(200, 100, 100); doc.roundedRect(xB, y - 5, 100, 12, 3, 3, 'S');
+        doc.text(String.fromCharCode(65 + i) + '. ' + item, xB + 5, y + 2);
+      });
+    }
+
+    function dibujarVerdaderoFalso(doc, contenido, margenX, margenY, anchoPag, config) {
+      const [r, g, b] = config.colorPrimario;
+      doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+      doc.text('Escribe V (Verdadero) o F (Falso):', margenX, margenY);
+      let y = margenY + 12;
+      doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+      contenido.items.forEach((item, i) => {
+        const lineas = doc.splitTextToSize(item, anchoPag - margenX * 2 - 15);
+        doc.setFont('helvetica', 'bold'); doc.text((i + 1) + '.', margenX, y);
+        doc.setFont('helvetica', 'normal'); doc.text(lineas, margenX + 8, y);
+        y += lineas.length * 6 + 6;
+      });
+    }
+
+    function dibujarCrucigrama(doc, contenido, margenX, margenY, anchoPag, config) {
+      const [r, g, b] = config.colorPrimario;
+      doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+      doc.text('PISTAS:', margenX, margenY);
+      let y = margenY + 10;
+      doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+      contenido.palabras.forEach((item, i) => {
+        doc.setFont('helvetica', 'bold'); doc.text((i + 1) + '.', margenX, y);
+        doc.setFont('helvetica', 'normal');
+        doc.text(item.pista + ' (' + item.palabra.length + ' letras)', margenX + 8, y);
+        const xC = anchoPag - margenX - (item.palabra.length * 8);
+        for (let c = 0; c < item.palabra.length; c++) {
+          doc.setDrawColor(150, 150, 150); doc.setLineWidth(0.4); doc.rect(xC + c * 8, y - 5, 7, 7);
+        }
+        y += 12;
+      });
+      doc.setFontSize(9); doc.setFont('helvetica', 'italic'); doc.setTextColor(120, 120, 120);
+      doc.text('Dibuja el crucigrama aqui:', margenX, y + 5);
+      const gridY = y + 12, gridSize = 12, startX = margenX;
+      for (let f = 0; f < gridSize; f++) for (let c = 0; c < gridSize; c++) {
+        doc.setDrawColor(200, 200, 200); doc.setLineWidth(0.3); doc.rect(startX + c * 12, gridY + f * 12, 12, 12);
+      }
+    }
+
+    function dibujarColorear(doc, contenido, margenX, margenY, anchoPag, config) {
+      const [r, g, b] = config.colorPrimario;
+      doc.setFontSize(10); doc.setFont('helvetica', 'italic'); doc.setTextColor(100, 100, 100);
+      doc.text('Colorea cada dibujo y escribe su nombre:', margenX, margenY);
+      const cols = 3, tam = 55, espX = (anchoPag - margenX * 2) / cols;
+      let y = margenY + 10;
+      contenido.simbolos.forEach((s, i) => {
+        const col = i % cols, fila = Math.floor(i / cols);
+        const x = margenX + col * espX + 5;
+        const yItem = y + fila * (tam + 20);
+        doc.setDrawColor(r, g, b); doc.setLineWidth(0.8); doc.roundedRect(x, yItem, tam, tam, 4, 4);
+        doc.setFontSize(40); doc.text(s.emoji, x + tam / 2, yItem + tam / 2 + 8, { align: 'center' });
+        doc.setDrawColor(100, 100, 100); doc.setLineWidth(0.4); doc.line(x, yItem + tam + 12, x + tam, yItem + tam + 12);
+      });
+    }
+
+    function dibujarPreguntas(doc, contenido, margenX, margenY, anchoPag, config) {
+      const [r, g, b] = config.colorPrimario;
+      let y = margenY + 5;
+      contenido.preguntas.forEach((pregunta, i) => {
+        doc.setFillColor(r, g, b); doc.circle(margenX + 4, y - 2, 4, 'F');
+        doc.setFontSize(9); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
+        doc.text(String(i + 1), margenX + 4, y, { align: 'center' });
+        doc.setFontSize(11); doc.setTextColor(40, 40, 40);
+        const lineas = doc.splitTextToSize(pregunta, anchoPag - margenX * 2 - 15);
+        doc.text(lineas, margenX + 12, y); y += lineas.length * 6 + 6;
+        doc.setDrawColor(200, 200, 200); doc.setLineWidth(0.4);
+        for (let l = 0; l < 3; l++) { doc.line(margenX + 12, y, anchoPag - margenX, y); y += 6; }
+        y += 6;
+      });
+    }
+
+    function dibujarClasificar(doc, contenido, margenX, margenY, anchoPag, config) {
+      const [r, g, b] = config.colorPrimario;
+      doc.setFillColor(240, 245, 255); doc.roundedRect(margenX, margenY, anchoPag - margenX * 2, 25, 4, 4, 'F');
+      doc.setDrawColor(100, 130, 200); doc.roundedRect(margenX, margenY, anchoPag - margenX * 2, 25, 4, 4, 'S');
+      doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+      doc.text('Palabras para clasificar:', margenX + 5, margenY + 7);
+      doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+      let x = margenX + 5, y = margenY + 16;
+      contenido.palabras.forEach(p => {
+        if (x > anchoPag - margenX - 30) { x = margenX + 5; y += 7; }
+        doc.text('* ' + p, x, y); x += doc.getTextWidth(p) + 15;
+      });
+      const yTabla = margenY + 35;
+      const anchoCol = (anchoPag - margenX * 2) / contenido.categorias.length;
+      contenido.categorias.forEach((cat, i) => {
+        const xCol = margenX + i * anchoCol;
+        doc.setFillColor(r, g, b); doc.rect(xCol, yTabla, anchoCol - 3, 10, 'F');
+        doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
+        doc.text(cat, xCol + anchoCol / 2 - 1.5, yTabla + 7, { align: 'center' });
+        doc.setDrawColor(150, 150, 150); doc.setLineWidth(0.4);
+        for (let f = 0; f < 6; f++) doc.rect(xCol, yTabla + 10 + f * 10, anchoCol - 3, 10);
+      });
+    }
+
+    function dibujarEscribir(doc, contenido, margenX, margenY, anchoPag, config) {
+      const [r, g, b] = config.colorPrimario;
+      let y = margenY + 5;
+      contenido.palabras.forEach(palabra => {
+        doc.setFillColor(r, g, b); doc.roundedRect(margenX, y - 4, doc.getTextWidth(palabra) + 16, 8, 3, 3, 'F');
+        doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
+        doc.text(palabra, margenX + 8, y + 1);
+        doc.setDrawColor(180, 180, 180); doc.setLineWidth(0.4);
+        y += 12; doc.line(margenX, y, anchoPag - margenX, y); y += 10;
+      });
+    }
+
+    function dibujarAutoevaluacion(doc, contenido, margenX, margenY, anchoPag, config) {
+      const [r, g, b] = config.colorPrimario;
+      doc.setFontSize(10); doc.setFont('helvetica', 'italic'); doc.setTextColor(100, 100, 100);
+      doc.text('Marca con un check si cumpliste:', margenX, margenY);
+      let y = margenY + 12;
+      doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+      contenido.items.forEach(item => {
+        doc.setDrawColor(r, g, b); doc.setLineWidth(0.8); doc.rect(margenX, y - 4, 6, 6);
+        const lineas = doc.splitTextToSize(item, anchoPag - margenX * 2 - 15);
+        doc.text(lineas, margenX + 10, y); y += lineas.length * 6 + 5;
+      });
+      y += 15;
+      doc.setDrawColor(100, 100, 100); doc.setLineWidth(0.5);
+      doc.line(margenX + 20, y, margenX + 90, y);
+      doc.line(anchoPag - margenX - 90, y, anchoPag - margenX - 20, y);
+      doc.setFontSize(9);
+      doc.text('Firma del estudiante', margenX + 55, y + 5, { align: 'center' });
+      doc.text('Firma del maestro/a', anchoPag - margenX - 55, y + 5, { align: 'center' });
+    }
+  </script>
+</body>
+</html>

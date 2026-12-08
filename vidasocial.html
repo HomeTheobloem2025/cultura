@@ -1,0 +1,3797 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 Vida Social para Niños 🌟</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
+        }
+
+        :root {
+            --cielo: #87CEEB;
+            --naranja: #FF9F43;
+            --rosa: #FF6B81;
+            --verde: #2ED573;
+            --morado: #A55EEA;
+            --amarillo: #FFCE54;
+            --fondo: #F0F9FF;
+            --turquesa: #00D2D3;
+            --rojo: #FF4757;
+        }
+
+        body {
+            background: linear-gradient(180deg, #E0F7FF, #FFF4E8);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .brillitos-fondo {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .brillito {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: flotarBrillito 8s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        .brillito:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+        .brillito:nth-child(2) { top: 20%; left: 85%; animation-delay: 1s; }
+        .brillito:nth-child(3) { top: 60%; left: 10%; animation-delay: 2s; }
+        .brillito:nth-child(4) { top: 75%; left: 90%; animation-delay: 3s; }
+        .brillito:nth-child(5) { top: 40%; left: 50%; animation-delay: 4s; }
+        .brillito:nth-child(6) { top: 85%; left: 30%; animation-delay: 5s; }
+        .brillito:nth-child(7) { top: 5%; left: 60%; animation-delay: 2.5s; }
+        .brillito:nth-child(8) { top: 50%; left: 80%; animation-delay: 1.5s; }
+
+        @keyframes flotarBrillito {
+            0%, 100% { transform: translateY(0) rotate(0); opacity: 0.4; }
+            50% { transform: translateY(-30px) rotate(180deg); opacity: 1; }
+        }
+
+        .musica-caja {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: white;
+            padding: 0.7rem 1rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: flotar 3s ease-in-out infinite;
+        }
+
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .btn-musica {
+            background: var(--rosa);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .btn-musica:hover { transform: scale(1.15) rotate(10deg); }
+
+        .cabecera {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: aparecer 1s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .sol {
+            font-size: 3.5rem;
+            animation: solGira 10s linear infinite;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        @keyframes solGira {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cabecera h1 {
+            color: var(--morado);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 0 white;
+            animation: latido 2s ease-in-out infinite;
+        }
+
+        @keyframes latido {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .cabecera p {
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        .frase-motivacional {
+            background: linear-gradient(135deg, #fff0f6, #ffe4ec);
+            border: 3px dashed var(--rosa);
+            border-radius: 20px;
+            padding: 15px 25px;
+            margin: 15px auto;
+            max-width: 800px;
+            text-align: center;
+            font-weight: 700;
+            color: #c0392b;
+            box-shadow: 0 6px 15px rgba(255, 107, 129, 0.2);
+            animation: latidoFrase 3s infinite ease-in-out;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 5;
+        }
+        @keyframes latidoFrase {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        .icono-gigante-deco {
+            font-size: 4rem;
+            text-align: center;
+            margin: 10px 0;
+            filter: drop-shadow(0 6px 8px rgba(0,0,0,0.15));
+            animation: flotarIcono 3s infinite ease-in-out;
+            position: relative;
+            z-index: 5;
+        }
+        @keyframes flotarIcono {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .contenedor-tarjetas {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tarjeta {
+            background: white;
+            border-radius: 20px;
+            padding: 1.8rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 0 rgba(0,0,0,0.08);
+            border-bottom: 5px solid;
+            animation: aparecer 0.8s ease backwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tarjeta:nth-child(1) { animation-delay: 0.1s; }
+        .tarjeta:nth-child(2) { animation-delay: 0.2s; }
+        .tarjeta:nth-child(3) { animation-delay: 0.3s; }
+        .tarjeta:nth-child(4) { animation-delay: 0.4s; }
+        .tarjeta:nth-child(5) { animation-delay: 0.5s; }
+        .tarjeta:nth-child(6) { animation-delay: 0.6s; }
+        .tarjeta:nth-child(7) { animation-delay: 0.7s; }
+        .tarjeta:nth-child(8) { animation-delay: 0.8s; }
+        .tarjeta:nth-child(9) { animation-delay: 0.9s; }
+
+        .tarjeta::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tarjeta:hover::before { opacity: 0.3; }
+
+        .tarjeta:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .tarjeta:nth-child(1) { border-color: var(--cielo); }
+        .tarjeta:nth-child(2) { border-color: var(--naranja); }
+        .tarjeta:nth-child(3) { border-color: var(--rosa); }
+        .tarjeta:nth-child(4) { border-color: var(--verde); }
+        .tarjeta:nth-child(5) { border-color: var(--amarillo); }
+        .tarjeta:nth-child(6) { border-color: var(--morado); }
+        .tarjeta:nth-child(7) { border-color: var(--turquesa); }
+        .tarjeta:nth-child(8) { border-color: var(--rojo); }
+        .tarjeta:nth-child(9) { border-color: #00B894; }
+
+        .tarjeta .destello {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1rem;
+            animation: destelloBrillo 2s ease-in-out infinite;
+        }
+
+        @keyframes destelloBrillo {
+            0%, 100% { transform: scale(1) rotate(0); opacity: 0.5; }
+            50% { transform: scale(1.5) rotate(180deg); opacity: 1; }
+        }
+
+        .icono {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .tarjeta:hover .icono {
+            animation: saltito 0.5s ease;
+        }
+
+        @keyframes saltito {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            25% { transform: translateY(-10px) rotate(-10deg); }
+            75% { transform: translateY(-5px) rotate(10deg); }
+        }
+
+        .tarjeta h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .tarjeta p {
+            color: #777;
+            font-size: 0.95rem;
+        }
+
+        .fondo-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .fondo-modal.activo { 
+            display: flex; 
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .caja-modal {
+            background: white;
+            border-radius: 25px;
+            width: 95vw;
+            height: 95vh;
+            max-width: 1400px;
+            max-height: 95vh;
+            overflow-y: auto;
+            animation: entra 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+        }
+
+        @keyframes entra {
+            from { opacity: 0; transform: scale(0.7) translateY(50px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .arriba-modal {
+            padding: 1.5rem 2rem;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 25px 25px 0 0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            flex-shrink: 0;
+        }
+
+        .arriba-modal h2 {
+            font-size: 1.6rem;
+            animation: deslizarIzq 0.6s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .logo-modal {
+            font-size: 2rem;
+            animation: girarLogo 3s linear infinite;
+        }
+
+        @keyframes girarLogo {
+            0% { transform: rotate(0); }
+            25% { transform: rotate(-15deg); }
+            75% { transform: rotate(15deg); }
+            100% { transform: rotate(0); }
+        }
+
+        @keyframes deslizarIzq {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .cerrar {
+            background: rgba(255,255,255,0.3);
+            border: none;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cerrar:hover {
+            background: rgba(255,255,255,0.5);
+            transform: scale(1.15) rotate(-10deg);
+            box-shadow: 0 0 20px rgba(255,255,255,0.8);
+        }
+
+        .cuerpo-modal {
+            padding: 2.5rem;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .cuerpo-modal p { margin-bottom: 1rem; }
+
+        ul { margin: 1rem 0 1rem 2rem; }
+        li { 
+            margin: 0.7rem 0;
+            animation: deslizarIzq 0.5s ease backwards;
+        }
+        li:nth-child(1) { animation-delay: 0.1s; }
+        li:nth-child(2) { animation-delay: 0.2s; }
+        li:nth-child(3) { animation-delay: 0.3s; }
+        li:nth-child(4) { animation-delay: 0.4s; }
+        li:nth-child(5) { animation-delay: 0.5s; }
+        li:nth-child(6) { animation-delay: 0.6s; }
+
+        .dato-chulo {
+            background: #FFF8E1;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 5px solid var(--amarillo);
+            animation: pulso 3s ease-in-out infinite;
+        }
+
+        @keyframes pulso {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,206,84,0.7); }
+            50% { transform: scale(1.01); box-shadow: 0 0 20px 5px rgba(255,206,84,0.3); }
+        }
+
+        .cajita-amigos {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .amiguito {
+            text-align: center;
+            padding: 1.5rem;
+            background: #F3E8FF;
+            border-radius: 20px;
+            min-width: 130px;
+            transition: all 0.3s;
+            cursor: pointer;
+            animation: aparecer 0.6s ease backwards;
+            border: 3px solid transparent;
+        }
+
+        .amiguito:nth-child(1) { animation-delay: 0.2s; }
+        .amiguito:nth-child(2) { animation-delay: 0.4s; }
+        .amiguito:nth-child(3) { animation-delay: 0.6s; }
+
+        .amiguito:hover {
+            transform: translateY(-10px) scale(1.1) rotate(3deg);
+            background: #E8D5FF;
+            box-shadow: 0 10px 25px rgba(165,94,234,0.3);
+            border-color: var(--morado);
+        }
+
+        .seccion-extra {
+            background: linear-gradient(135deg, #F0F9FF, #FFF4E8);
+            border-radius: 20px;
+            padding: 1.8rem;
+            margin: 1.5rem 0;
+            animation: aparecer 0.8s ease backwards;
+        }
+
+        .seccion-extra h3 {
+            color: var(--morado);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .grid-emojis {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .emoji-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.2rem;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--amarillo);
+            position: relative;
+        }
+
+        .emoji-card::after {
+            content: '👆';
+            position: absolute;
+            top: 5px;
+            right: 8px;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .emoji-card:hover::after {
+            opacity: 1;
+            animation: destelloBrillo 1s ease-in-out infinite;
+        }
+
+        .emoji-card:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+            background: linear-gradient(135deg, #FFF9C4, #FFE5F1);
+        }
+
+        .emoji-card .emoji-grande {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: transform 0.3s;
+        }
+
+        .emoji-card:hover .emoji-grande {
+            animation: saltito 0.6s ease;
+        }
+
+        .emoji-card strong {
+            display: block;
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        .emoji-card small {
+            color: #777;
+            font-size: 0.85rem;
+        }
+
+        .frase-bonita {
+            background: linear-gradient(135deg, #FFE5F1, #E5F0FF);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--morado);
+            margin: 1.5rem 0;
+            border: 3px dashed var(--rosa);
+            animation: brillar 3s ease-in-out infinite;
+        }
+
+        @keyframes brillar {
+            0%, 100% { box-shadow: 0 0 10px rgba(255,107,129,0.2); }
+            50% { box-shadow: 0 0 30px rgba(255,107,129,0.5); }
+        }
+
+        .contador-bonito {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .stat {
+            text-align: center;
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .stat:hover { 
+            transform: scale(1.1) rotate(-2deg);
+            border-color: var(--morado);
+            box-shadow: 0 15px 30px rgba(165,94,234,0.3);
+        }
+
+        .stat .numero {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--morado);
+            display: block;
+        }
+
+        .stat .etiqueta {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .pregunta {
+            background: #F0F9FF;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border: 3px solid var(--morado);
+            animation: aparecer 0.5s ease;
+        }
+
+        .opcion {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 1rem 1.2rem;
+            margin: 0.7rem 0;
+            border: 2px solid #DDD;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .opcion:hover {
+            border-color: var(--morado);
+            background: #F9F5FF;
+            transform: translateX(8px);
+        }
+
+        .opcion.correcta { 
+            border-color: var(--verde); 
+            background: #E8FBF2; 
+            animation: acertar 0.6s ease;
+        }
+        .opcion.incorrecta { 
+            border-color: #FF6B6B; 
+            background: #FFEEEE; 
+            animation: temblor 0.5s ease;
+        }
+
+        @keyframes acertar {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes temblor {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .siguiente-btn {
+            background: var(--verde);
+            border: none;
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: transform 0.2s;
+            font-weight: bold;
+        }
+        .siguiente-btn:hover { 
+            transform: scale(1.08); 
+            box-shadow: 0 8px 20px rgba(46,213,115,0.4);
+        }
+
+        .mensaje-final {
+            text-align: center;
+            padding: 2rem;
+            display: none;
+            animation: aparecer 0.8s ease;
+        }
+        .mensaje-final h2 {
+            font-size: 2.2rem;
+            color: var(--morado);
+            margin-bottom: 1rem;
+            animation: latido 1.5s ease-in-out infinite;
+        }
+        .estrellas { 
+            font-size: 2.5rem; 
+            margin: 1rem 0; 
+        }
+        .estrellas span {
+            display: inline-block;
+            animation: estrellita 1.5s ease-in-out infinite;
+        }
+        .estrellas span:nth-child(1) { animation-delay: 0s; }
+        .estrellas span:nth-child(2) { animation-delay: 0.2s; }
+        .estrellas span:nth-child(3) { animation-delay: 0.4s; }
+        .estrellas span:nth-child(4) { animation-delay: 0.6s; }
+        .estrellas span:nth-child(5) { animation-delay: 0.8s; }
+
+        @keyframes estrellita {
+            0%, 100% { transform: scale(1) rotate(0); }
+            50% { transform: scale(1.3) rotate(15deg); }
+        }
+
+        .paso { display: none; }
+        .paso.activo { 
+            display: block; 
+            animation: aparecer 0.5s ease;
+        }
+
+        .pie {
+            text-align: center;
+            margin-top: 3rem;
+            color: #888;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .pie p {
+            animation: flotar 3s ease-in-out infinite;
+        }
+
+        .grid-diccionario {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+            margin: 2rem 0;
+        }
+
+        .palabra-card {
+            background: linear-gradient(135deg, #FFFFFF, #F0F9FF);
+            border-radius: 18px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            border: 3px solid #E0E0E0;
+            position: relative;
+            overflow: hidden;
+            animation: aparecer 0.5s ease backwards;
+        }
+
+        .palabra-card:nth-child(1) { animation-delay: 0.05s; border-color: var(--cielo); }
+        .palabra-card:nth-child(2) { animation-delay: 0.1s; border-color: var(--naranja); }
+        .palabra-card:nth-child(3) { animation-delay: 0.15s; border-color: var(--rosa); }
+        .palabra-card:nth-child(4) { animation-delay: 0.2s; border-color: var(--verde); }
+        .palabra-card:nth-child(5) { animation-delay: 0.25s; border-color: var(--amarillo); }
+        .palabra-card:nth-child(6) { animation-delay: 0.3s; border-color: var(--morado); }
+        .palabra-card:nth-child(7) { animation-delay: 0.35s; border-color: var(--turquesa); }
+        .palabra-card:nth-child(8) { animation-delay: 0.4s; border-color: var(--rojo); }
+        .palabra-card:nth-child(9) { animation-delay: 0.45s; border-color: #FD79A8; }
+        .palabra-card:nth-child(10) { animation-delay: 0.5s; border-color: #6C5CE7; }
+        .palabra-card:nth-child(11) { animation-delay: 0.55s; border-color: #00B894; }
+        .palabra-card:nth-child(12) { animation-delay: 0.6s; border-color: #E17055; }
+
+        .palabra-card:hover {
+            transform: translateY(-10px) scale(1.05) rotate(-2deg);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            background: linear-gradient(135deg, #FFF9C4, #FFE5F1);
+        }
+
+        .palabra-card .logo-palabra {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 0.6rem;
+            transition: transform 0.3s;
+        }
+
+        .palabra-card:hover .logo-palabra {
+            animation: saltito 0.6s ease;
+        }
+
+        .palabra-card h4 {
+            color: var(--morado);
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .palabra-card small {
+            color: #888;
+            font-size: 0.8rem;
+        }
+
+        .palabra-card::after {
+            content: '✨';
+            position: absolute;
+            top: 5px;
+            right: 8px;
+            font-size: 0.9rem;
+            opacity: 0.5;
+            animation: destelloBrillo 2.5s ease-in-out infinite;
+        }
+
+        .caja-palabra {
+            background: white;
+            border-radius: 25px;
+            width: 90vw;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: entraPalabra 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+        }
+
+        @keyframes entraPalabra {
+            from { opacity: 0; transform: scale(0.5) rotate(-10deg); }
+            to { opacity: 1; transform: scale(1) rotate(0); }
+        }
+
+        .arriba-palabra {
+            padding: 2rem;
+            text-align: center;
+            color: white;
+            border-radius: 25px 25px 0 0;
+            position: relative;
+        }
+
+        .arriba-palabra .logo-grande {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 0.5rem;
+            animation: girarLogo 3s linear infinite;
+            filter: drop-shadow(0 0 15px rgba(255,255,255,0.8));
+        }
+
+        .arriba-palabra h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .arriba-palabra .tipo {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .cuerpo-palabra {
+            padding: 2rem;
+        }
+
+        .definicion {
+            background: linear-gradient(135deg, #F0F9FF, #FFF4E8);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-left: 6px solid var(--morado);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .ejemplo {
+            background: #FFF8E1;
+            border-radius: 15px;
+            padding: 1.3rem;
+            margin: 1rem 0;
+            border-left: 6px solid var(--amarillo);
+        }
+
+        .ejemplo strong {
+            color: var(--naranja);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .sinonimos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin: 1rem 0;
+        }
+
+        .sinonimo-tag {
+            background: linear-gradient(135deg, #A55EEA, #C084FC);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            animation: aparecer 0.5s ease backwards;
+            transition: transform 0.2s;
+        }
+
+        .sinonimo-tag:hover {
+            transform: scale(1.1) rotate(-3deg);
+        }
+
+        .cerrar-palabra {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.3);
+            border: none;
+            color: white;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cerrar-palabra:hover {
+            background: rgba(255,255,255,0.5);
+            transform: scale(1.15) rotate(-10deg);
+            box-shadow: 0 0 20px rgba(255,255,255,0.8);
+        }
+
+        .color-cielo { background: linear-gradient(135deg, #4FC3F7, #87CEEB); }
+        .color-naranja { background: linear-gradient(135deg, #FF9F43, #FFB74D); }
+        .color-rosa { background: linear-gradient(135deg, #FF6B81, #FF8FA3); }
+        .color-verde { background: linear-gradient(135deg, #2ED573, #66DE93); }
+        .color-amarillo { background: linear-gradient(135deg, #FFCE54, #FFD54F); }
+        .color-morado { background: linear-gradient(135deg, #A55EEA, #C084FC); }
+        .color-turquesa { background: linear-gradient(135deg, #00D2D3, #48DBFB); }
+        .color-rojo { background: linear-gradient(135deg, #FF4757, #FF6B81); }
+        .color-pink { background: linear-gradient(135deg, #FD79A8, #FF9AC7); }
+        .color-violeta { background: linear-gradient(135deg, #6C5CE7, #A29BFE); }
+        .color-esmeralda { background: linear-gradient(135deg, #00B894, #55EFC4); }
+        .color-terracota { background: linear-gradient(135deg, #E17055, #FAB1A0); }
+
+        .caja-info {
+            background: white;
+            border-radius: 25px;
+            width: 90vw;
+            max-width: 550px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: entraPalabra 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+        }
+
+        .arriba-info {
+            padding: 2rem;
+            text-align: center;
+            color: white;
+            border-radius: 25px 25px 0 0;
+            position: relative;
+        }
+
+        .arriba-info .logo-info {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 0.5rem;
+            animation: girarLogo 3s linear infinite;
+            filter: drop-shadow(0 0 15px rgba(255,255,255,0.8));
+        }
+
+        .arriba-info h2 {
+            font-size: 1.7rem;
+            margin-bottom: 0.3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .arriba-info .subtitulo {
+            font-size: 0.95rem;
+            opacity: 0.95;
+            font-style: italic;
+        }
+
+        .cuerpo-info {
+            padding: 2rem;
+        }
+
+        .cuerpo-info p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .caja-dato {
+            background: linear-gradient(135deg, #F0F9FF, #FFF4E8);
+            border-radius: 15px;
+            padding: 1.3rem;
+            margin: 1rem 0;
+            border-left: 6px solid var(--morado);
+        }
+
+        .caja-dato strong {
+            color: var(--morado);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .frase-info {
+            background: linear-gradient(135deg, #FFE5F1, #E5F0FF);
+            border-radius: 15px;
+            padding: 1.3rem;
+            text-align: center;
+            font-style: italic;
+            color: var(--morado);
+            border: 2px dashed var(--rosa);
+            margin-top: 1rem;
+        }
+
+        .dialogo {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin: 1.2rem 0;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            border-left: 6px solid;
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            animation: aparecer 0.6s ease backwards;
+            transition: transform 0.3s;
+        }
+
+        .dialogo:hover {
+            transform: translateX(8px) scale(1.01);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .dialogo .avatar {
+            font-size: 3rem;
+            flex-shrink: 0;
+            animation: flotar 3s ease-in-out infinite;
+        }
+
+        .dialogo .burbuja {
+            flex: 1;
+        }
+
+        .dialogo .nombre {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .dialogo .espanol {
+            color: #333;
+            font-size: 1.05rem;
+            margin-bottom: 0.6rem;
+            line-height: 1.5;
+        }
+
+        .dialogo .poqoman {
+            color: var(--morado);
+            font-style: italic;
+            font-size: 0.98rem;
+            background: #F8F0FF;
+            padding: 0.6rem 0.9rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--morado);
+            line-height: 1.5;
+        }
+
+        .dialogo.armando { border-color: #4FC3F7; }
+        .dialogo.armando .nombre { color: #0288D1; }
+        .dialogo.julia { border-color: var(--rosa); }
+        .dialogo.julia .nombre { color: #C2185B; }
+        .dialogo.carlos { border-color: var(--naranja); }
+        .dialogo.carlos .nombre { color: #E65100; }
+        .dialogo.narrador { 
+            border-color: var(--amarillo); 
+            background: linear-gradient(135deg, #FFF8E1, #FFFDE7);
+        }
+        .dialogo.narrador .nombre { color: #F57C00; }
+
+        .etiqueta-idioma {
+            display: inline-block;
+            background: var(--morado);
+            color: white;
+            font-size: 0.7rem;
+            padding: 0.15rem 0.6rem;
+            border-radius: 50px;
+            margin-bottom: 0.4rem;
+            font-style: normal;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .etiqueta-idioma.es { background: var(--verde); }
+        .etiqueta-idioma.pq { background: var(--morado); }
+
+        .escena-titulo {
+            text-align: center;
+            font-size: 1.4rem;
+            color: var(--morado);
+            margin: 2rem 0 1rem;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, #FFE5F1, #E5F0FF);
+            border-radius: 15px;
+            border: 3px dashed var(--rosa);
+            animation: latido 3s ease-in-out infinite;
+        }
+
+        .avatar-svg {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #FFF9C4, #FFE5F1);
+            border-radius: 50%;
+            padding: 8px;
+            width: 110px;
+            height: 110px;
+            animation: flotar 3s ease-in-out infinite;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            border: 4px solid white;
+        }
+
+        .avatar-svg svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .dialogo.narrador .avatar-svg {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+        }
+
+        /* === ESTILOS DE EJERCICIOS PDF === */
+        .ejercicio-nav { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 12px 20px; background: linear-gradient(135deg, #fff9c4, #ffe082); border-radius: 20px; margin-bottom: 15px; border: 3px solid #f59e0b; flex-shrink: 0; }
+        .ejercicio-nav .titulo-hoja { font-size: 1.2rem; color: #e65100; font-weight: 700; flex: 1; text-align: center; }
+        .btn-nav { background: #f59e0b; color: white; border: 3px solid white; padding: 10px 18px; border-radius: 20px; cursor: pointer; transition: all 0.2s; font-weight: 700; font-size: 0.9rem; }
+        .btn-nav:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(245, 158, 11, 0.4); }
+        .btn-nav:disabled { opacity: 0.4; cursor: not-allowed; }
+        .ejercicio-contenido { flex: 1; overflow-y: auto; padding: 15px; background: rgba(255,255,255,0.7); border-radius: 15px; margin-bottom: 15px; }
+
+        .ejercicio-sopa { display: grid; gap: 3px; justify-content: center; margin: 15px auto; }
+        .ejercicio-sopa .celda { width: 34px; height: 34px; background: #f0f9ff; border: 2px solid #38bdf8; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; color: #075985; border-radius: 5px; cursor: pointer; }
+        .ejercicio-sopa .celda.seleccionada { background: #fde047; border-color: #eab308; }
+
+        .ejercicio-completar .banco { background: #fef3c7; border: 3px dashed #f59e0b; border-radius: 15px; padding: 12px; margin-bottom: 15px; display: flex; flex-wrap: wrap; gap: 8px; }
+        .ejercicio-completar .banco span { background: white; padding: 6px 14px; border-radius: 12px; border: 2px solid #fbbf24; font-weight: 800; color: #92400e; cursor: pointer; }
+        .ejercicio-completar .banco span.usada { opacity: 0.4; text-decoration: line-through; }
+        .ejercicio-completar .oracion { background: white; padding: 12px 15px; border-radius: 12px; margin-bottom: 10px; font-size: 1rem; line-height: 1.7; border: 2px solid #fbcfe8; }
+        .ejercicio-completar .hueco { display: inline-block; min-width: 130px; border-bottom: 2px solid #ff6b81; padding: 2px 8px; color: #c0392b; font-weight: 800; text-align: center; cursor: pointer; background: #fff0f6; }
+        .ejercicio-completar .hueco.lleno { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+
+        .ejercicio-relacionar { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .ejercicio-relacionar .columna { display: flex; flex-direction: column; gap: 10px; }
+        .ejercicio-relacionar .item { background: #fff0f6; padding: 12px 15px; border-radius: 12px; border: 2px solid #ff6b81; font-weight: 700; color: #6b4b8a; cursor: pointer; }
+        .ejercicio-relacionar .item.seleccionado { background: #fde047; border-color: #eab308; }
+        .ejercicio-relacionar .item.conectado { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+
+        .ejercicio-vf .item { display: flex; justify-content: space-between; align-items: center; gap: 15px; background: white; padding: 12px 15px; border-radius: 12px; margin-bottom: 10px; border: 2px solid #fbcfe8; }
+        .ejercicio-vf .item span { flex: 1; font-size: 0.95rem; color: #3e2723; }
+        .ejercicio-vf .item .botones { display: flex; gap: 8px; }
+        .ejercicio-vf .btn-vf { width: 45px; height: 45px; border-radius: 12px; border: 3px solid; font-size: 1.3rem; cursor: pointer; background: white; font-weight: 700; }
+        .ejercicio-vf .btn-vf.v { border-color: #16a34a; color: #16a34a; }
+        .ejercicio-vf .btn-vf.f { border-color: #dc2626; color: #dc2626; }
+        .ejercicio-vf .btn-vf.seleccionado { background: #fde047; border-color: #eab308; }
+
+        .ejercicio-crucigrama .pista-row { display: flex; align-items: center; gap: 10px; background: white; padding: 10px 15px; border-radius: 12px; margin-bottom: 8px; flex-wrap: wrap; border: 2px solid #fbcfe8; }
+        .ejercicio-crucigrama .pista-row .num { background: #ff6b81; color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; }
+        .ejercicio-crucigrama .pista-row .pista { flex: 1; font-size: 0.9rem; font-weight: 700; min-width: 200px; color: #3e2723; }
+        .ejercicio-crucigrama .pista-row .casillas { display: flex; gap: 3px; flex-wrap: wrap; }
+        .ejercicio-crucigrama .pista-row .casilla { width: 30px; height: 30px; border: 2px solid #ff6b81; border-radius: 5px; text-align: center; font-size: 1rem; color: #c0392b; background: white; font-weight: 700; }
+
+        .ejercicio-preguntas .pregunta { background: white; padding: 15px; border-radius: 12px; margin-bottom: 12px; border: 2px solid #fbcfe8; }
+        .ejercicio-preguntas .pregunta p { font-weight: 700; margin-bottom: 8px; color: #3e2723; }
+        .ejercicio-preguntas .pregunta textarea { width: 100%; min-height: 70px; padding: 10px; border: 2px solid #ff6b81; border-radius: 10px; font-family: inherit; font-size: 0.95rem; resize: vertical; }
+
+        .ejercicio-clasificar .categorias { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 15px; }
+        .ejercicio-clasificar .categoria { background: #fff0f6; border: 3px solid #ff6b81; border-radius: 15px; padding: 12px; min-height: 180px; }
+        .ejercicio-clasificar .categoria h5 { color: #c0392b; text-align: center; margin-bottom: 10px; font-size: 0.95rem; font-weight: 700; }
+        .ejercicio-clasificar .categoria .zona { min-height: 130px; border: 2px dashed #c084fc; border-radius: 10px; padding: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; }
+
+        .palabras-suelta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; padding: 10px; background: #fef3c7; border-radius: 12px; border: 2px dashed #f59e0b; }
+        .palabras-suelta .palabra-chip { background: white; padding: 8px 14px; border-radius: 12px; border: 2px solid #fbbf24; font-weight: 800; color: #92400e; cursor: pointer; }
+
+        .ejercicio-escribir .palabra-bloque { background: #fff0f6; border: 2px solid #ff6b81; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+        .ejercicio-escribir .palabra-bloque h5 { color: #c0392b; margin-bottom: 6px; font-weight: 700; }
+        .ejercicio-escribir .palabra-bloque textarea { width: 100%; min-height: 55px; padding: 8px; border: 2px solid #ff6b81; border-radius: 8px; font-family: inherit; font-size: 0.95rem; resize: vertical; }
+
+        .ejercicio-autoevaluacion .item { display: flex; align-items: center; gap: 12px; padding: 12px; background: white; border-radius: 12px; margin-bottom: 8px; border: 2px solid #fbcfe8; color: #3e2723; }
+        .ejercicio-autoevaluacion .item input[type="checkbox"] { width: 24px; height: 24px; accent-color: #ff6b81; cursor: pointer; }
+
+        .pdf-loading { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px); z-index: 10000; display: none; flex-direction: column; align-items: center; justify-content: center; color: white; gap: 20px; }
+        .pdf-loading.activo { display: flex; }
+        .pdf-loading .spinner { width: 70px; height: 70px; border: 8px solid rgba(255,255,255,0.2); border-top-color: #ff6b81; border-radius: 50%; animation: girarSpinner 1s linear infinite; }
+        .pdf-loading .texto-carga { font-size: 1.4rem; font-weight: 700; text-align: center; padding: 0 20px; }
+        @keyframes girarSpinner { to { transform: rotate(360deg); } }
+
+        @media (max-width: 900px) {
+            .contenedor-tarjetas { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .caja-modal { width: 98vw; height: 98vh; border-radius: 15px; }
+            .arriba-modal h2 { font-size: 1.2rem; }
+            .cuerpo-modal { padding: 1.5rem; }
+            .cabecera h1 { font-size: 1.4rem; }
+            .contenedor-tarjetas { grid-template-columns: 1fr; }
+            .dialogo { flex-direction: column; align-items: center; text-align: center; }
+            .avatar-svg { width: 90px; height: 90px; }
+            .ejercicio-clasificar .categorias { grid-template-columns: 1fr; }
+            .ejercicio-relacionar { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="brillitos-fondo">
+    <span class="brillito">✨</span>
+    <span class="brillito">⭐</span>
+    <span class="brillito">💫</span>
+    <span class="brillito">🌟</span>
+    <span class="brillito">✨</span>
+    <span class="brillito">⭐</span>
+    <span class="brillito">💫</span>
+    <span class="brillito">🌟</span>
+</div>
+
+<div class="musica-caja">
+    <button class="btn-musica" id="btnMusica" onclick="musica()">🔇</button>
+    <span style="font-size: 0.9rem; color: var(--rosa);">🎶 Música bonita</span>
+    <audio id="cancion" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<header class="cabecera">
+    <div class="sol">☀️</div>
+    <h1>🌟 ¡Vivamos Felices! 🌟</h1>
+    <p>Con amigos, familia y valores 💜</p>
+    <div class="frase-motivacional">
+        ✨ "La convivencia es el arte de vivir juntos, respetando nuestras diferencias." ✨
+    </div>
+    <div class="icono-gigante-deco">🤝🌈</div>
+</header>
+
+<div class="contenedor-tarjetas">
+
+    <div class="tarjeta" onclick="abrir('m1')">
+        <span class="destello">✨</span>
+        <div class="icono">📚</div>
+        <h3>¿Qué aprendimos?</h3>
+        <p>Cosas bonitas de convivir</p>
+    </div>
+
+    <div class="tarjeta" onclick="abrir('m2')">
+        <span class="destello">✨</span>
+        <div class="icono">🏠</div>
+        <h3>En mi casita</h3>
+        <p>Cómo ayudamos todos</p>
+    </div>
+
+    <div class="tarjeta" onclick="abrir('m3')">
+        <span class="destello">✨</span>
+        <div class="icono">😂</div>
+        <h3>¡Dato Curioso!</h3>
+        <p>Algo divertido de la comunidad</p>
+    </div>
+
+    <div class="tarjeta" onclick="abrir('m4')">
+        <span class="destello">✨</span>
+        <div class="icono">🎭</div>
+        <h3>La Obrita</h3>
+        <p>Conversación de amiguitos</p>
+    </div>
+
+    <div class="tarjeta" onclick="abrir('m5')">
+        <span class="destello">✨</span>
+        <div class="icono">💡</div>
+        <h3>Consejitos</h3>
+        <p>Para crecer felices</p>
+    </div>
+
+    <div class="tarjeta" onclick="abrir('m6')" style="background: linear-gradient(135deg, #FFF9C4, #FFF176);">
+        <span class="destello">✨</span>
+        <div class="icono">🎮</div>
+        <h3>🎯 ¡Juguemos!</h3>
+        <p>10 preguntitas divertidas</p>
+    </div>
+
+    <div class="tarjeta" onclick="abrir('m7')" style="background: linear-gradient(135deg, #E0F7FF, #B2EBF2);">
+        <span class="destello">✨</span>
+        <div class="icono">📖</div>
+        <h3>Más Información</h3>
+        <p>Todo sobre la convivencia</p>
+    </div>
+
+    <div class="tarjeta" onclick="abrir('m8')" style="background: linear-gradient(135deg, #FFE5F1, #FFC1E3);">
+        <span class="destello">✨</span>
+        <div class="icono">🔤</div>
+        <h3>Diccionario</h3>
+        <p>12 palabras bonitas</p>
+    </div>
+
+    <!-- NUEVA TARJETA: HOJAS DE TRABAJO -->
+    <div class="tarjeta" onclick="abrirEjercicios()" style="background: linear-gradient(135deg, #D1FAE5, #6EE7B7);">
+        <span class="destello">✨</span>
+        <div class="icono">📝</div>
+        <h3>Hojas de Trabajo</h3>
+        <p>10 hojas para practicar</p>
+    </div>
+
+</div>
+
+<!-- MODAL 1 -->
+<div class="fondo-modal" id="m1">
+    <div class="caja-modal">
+        <div class="arriba-modal" style="background: linear-gradient(90deg, #4FC3F7, #87CEEB);">
+            <h2><span class="logo-modal">📚</span> ¿Qué aprendimos?</h2>
+            <button class="cerrar" onclick="cerrar('m1')">🏠</button>
+        </div>
+        <div class="cuerpo-modal">
+            <p style="font-size: 1.3rem;">¡Hola amiguito! 😊</p>
+            <p>Cuando platicamos y nos escuchamos, nos entendemos mejor. Eso se llama <strong>comunicación</strong> y es muy importante.</p>
+            
+            <div class="seccion-extra">
+                <h3>✨ Al crecer descubrimos...</h3>
+                <ul>
+                    <li>✨ Cosas nuevas que nos gustan</li>
+                    <li>✨ Amigos especiales en el camino</li>
+                    <li>✨ Aprendemos a cuidar a los demás</li>
+                    <li>✨ Valoramos nuestra familia y comunidad</li>
+                </ul>
+            </div>
+
+            <div class="grid-emojis">
+                <div class="emoji-card" onclick="abrirInfo('i-hablar')">
+                    <span class="emoji-grande">🗣️</span>
+                    <strong>Hablar</strong>
+                    <small>Decir lo que sientes</small>
+                </div>
+                <div class="emoji-card" onclick="abrirInfo('i-escuchar')">
+                    <span class="emoji-grande">👂</span>
+                    <strong>Escuchar</strong>
+                    <small>Prestar atención</small>
+                </div>
+                <div class="emoji-card" onclick="abrirInfo('i-respetar')">
+                    <span class="emoji-grande">🤝</span>
+                    <strong>Respetar</strong>
+                    <small>A los demás</small>
+                </div>
+                <div class="emoji-card" onclick="abrirInfo('i-querer')">
+                    <span class="emoji-grande">💜</span>
+                    <strong>Querer</strong>
+                    <small>Con el corazón</small>
+                </div>
+            </div>
+
+            <div class="frase-bonita">
+                💫 "Comunicarnos con cariño nos hace crecer juntos" 💫
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 2 -->
+<div class="fondo-modal" id="m2">
+    <div class="caja-modal">
+        <div class="arriba-modal" style="background: linear-gradient(90deg, #FF9F43, #FFB74D);">
+            <h2><span class="logo-modal">🏠</span> En mi casita</h2>
+            <button class="cerrar" onclick="cerrar('m2')">🏠</button>
+        </div>
+        <div class="cuerpo-modal">
+            <p style="font-size: 1.3rem;">En casa todos ayudamos, ¡tú también puedes! 💪</p>
+            
+            <div class="grid-emojis">
+                <div class="emoji-card" onclick="abrirInfo('i-ordenar')"><span class="emoji-grande">🧹</span><strong>Ordenar</strong><small>Mi cuarto</small></div>
+                <div class="emoji-card" onclick="abrirInfo('i-mesa')"><span class="emoji-grande">🍽️</span><strong>Ayudar</strong><small>A poner la mesa</small></div>
+                <div class="emoji-card" onclick="abrirInfo('i-hermanitos')"><span class="emoji-grande">👫</span><strong>Cuidar</strong><small>A mis hermanitos</small></div>
+                <div class="emoji-card" onclick="abrirInfo('i-cosas')"><span class="emoji-grande">💧</span><strong>Cuidar</strong><small>Las cosas de casa</small></div>
+                <div class="emoji-card" onclick="abrirInfo('i-obedecer')"><span class="emoji-grande">❤️</span><strong>Obedecer</strong><small>A mamá y papá</small></div>
+                <div class="emoji-card" onclick="abrirInfo('i-regar')"><span class="emoji-grande">🌱</span><strong>Regar</strong><small>Las plantitas</small></div>
+            </div>
+
+            <div class="seccion-extra">
+                <h3>🏡 Un día en mi casita</h3>
+                <ul>
+                    <li>🌅 <strong>Mañana:</strong> Me levanto, me arreglo y desayuno</li>
+                    <li>📚 <strong>Mediodía:</strong> Voy a la escuela y aprendo mucho</li>
+                    <li>🍽️ <strong>Tarde:</strong> Ayudo en casa y hago la tarea</li>
+                    <li>👫 <strong>Tarde:</strong> Juego con amiguitos del barrio</li>
+                    <li>🌙 <strong>Noche:</strong> Ceno en familia y duermo feliz</li>
+                </ul>
+            </div>
+
+            <div class="frase-bonita">
+                🏡 "Cuando todos colaboran, ¡la casa se siente feliz!" ✨
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 3 -->
+<div class="fondo-modal" id="m3">
+    <div class="caja-modal">
+        <div class="arriba-modal" style="background: linear-gradient(90deg, #FFCE54, #FFD54F);">
+            <h2><span class="logo-modal">😂</span> ¡Dato Curioso!</h2>
+            <button class="cerrar" onclick="cerrar('m3')">🏠</button>
+        </div>
+        <div class="cuerpo-modal">
+            <div class="dato-chulo">
+                <p style="font-size: 1.2rem;">¿Sabías que en la comunidad de Chinautla los jóvenes llevan siempre un <strong>peine</strong> en la mano? 🪮</p>
+                <br>
+                <p>¡Sí! Lo usan para conquistar y dominar su cabello constantemente. ¡Cuidar nuestra apariencia también nos hace sentir bien! 😄✨</p>
+            </div>
+
+            <div class="grid-emojis">
+                <div class="emoji-card" onclick="abrirInfo('i-peine')"><span class="emoji-grande">🪮</span><strong>Peine</strong><small>Siempre a la mano</small></div>
+                <div class="emoji-card" onclick="abrirInfo('i-peinarse')"><span class="emoji-grande">💇</span><strong>Peinarse</strong><small>Para verse bien</small></div>
+                <div class="emoji-card" onclick="abrirInfo('i-lavarse')"><span class="emoji-grande">🧼</span><strong>Lavarse</strong><small>Las manos</small></div>
+                <div class="emoji-card" onclick="abrirInfo('i-ropa')"><span class="emoji-grande">👕</span><strong>Ropa limpia</strong><small>Para brillar</small></div>
+            </div>
+
+            <div class="frase-bonita">
+                ✨ "La belleza está en el corazón, pero cuidarte también te hace brillar" ✨
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 4: LA OBRITA -->
+<div class="fondo-modal" id="m4">
+    <div class="caja-modal">
+        <div class="arriba-modal" style="background: linear-gradient(90deg, #FF6B81, #FF8FA3);">
+            <h2><span class="logo-modal">🎭</span> La Obrita</h2>
+            <button class="cerrar" onclick="cerrar('m4')">🏠</button>
+        </div>
+        <div class="cuerpo-modal">
+
+            <p style="font-size: 1.3rem; text-align: center;">🎬 <strong>Iniciemos con el drama...</strong></p>
+            <p style="text-align: center; color: #666; margin-bottom: 1.5rem;">Para esta obra dramática oral, utilizaremos a 3 personajes:</p>
+            
+            <div class="cajita-amigos">
+                <div class="amiguito" onclick="abrirInfo('i-armando')">
+                    <div style="font-size: 3rem;">👦</div>
+                    <strong>Armando</strong>
+                    <p style="font-size: 0.85rem; color: #666; margin-top: 0.5rem;">Vecino 1</p>
+                </div>
+                <div class="amiguito" onclick="abrirInfo('i-julia')">
+                    <div style="font-size: 3rem;">👧</div>
+                    <strong>Julia</strong>
+                    <p style="font-size: 0.85rem; color: #666; margin-top: 0.5rem;">Vecina 2</p>
+                </div>
+                <div class="amiguito" onclick="abrirInfo('i-carlos')">
+                    <div style="font-size: 3rem;">🧒</div>
+                    <strong>Carlos</strong>
+                    <p style="font-size: 0.85rem; color: #666; margin-top: 0.5rem;">Visitante de otra cuadra</p>
+                </div>
+            </div>
+
+            <div class="escena-titulo">🎬 Escena 1: El saludo</div>
+
+            <div class="dialogo armando">
+                <div class="avatar-svg">
+                    <svg viewBox="0 0 100 130" width="90" height="117">
+                        <ellipse cx="50" cy="125" rx="22" ry="5" fill="#000" opacity="0.15"/>
+                        <rect x="42" y="95" width="6" height="25" fill="#3D5A80" rx="2"/>
+                        <rect x="52" y="95" width="6" height="25" fill="#3D5A80" rx="2"/>
+                        <ellipse cx="45" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="55" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <rect x="30" y="55" width="40" height="45" fill="#FFC93C" rx="8"/>
+                        <rect x="42" y="55" width="16" height="45" fill="#E0AC1F" opacity="0.3"/>
+                        <circle cx="50" cy="38" r="20" fill="#F5C99B"/>
+                        <path d="M30 35 Q50 15 70 35 Q65 25 50 22 Q35 25 30 35" fill="#3E2723"/>
+                        <ellipse cx="43" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="57" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <path d="M44 47 Q50 52 56 47" stroke="#8B4513" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        <circle cx="36" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                        <circle cx="64" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div class="burbuja">
+                    <span class="nombre">Armando dice:</span>
+                    <span class="etiqueta-idioma es">ESPAÑOL</span>
+                    <div class="espanol">¡Hola Julia, hola Carlos!</div>
+                    <span class="etiqueta-idioma pq">POQOMAN</span>
+                    <div class="poqoman">Sa'we Julia, sa'we Carlos</div>
+                </div>
+            </div>
+
+            <div class="dialogo julia">
+                <div class="avatar-svg">
+                    <svg viewBox="0 0 100 130" width="90" height="117">
+                        <ellipse cx="50" cy="125" rx="22" ry="5" fill="#000" opacity="0.15"/>
+                        <rect x="42" y="95" width="6" height="25" fill="#2C3E50" rx="2"/>
+                        <rect x="52" y="95" width="6" height="25" fill="#2C3E50" rx="2"/>
+                        <ellipse cx="45" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="55" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <rect x="28" y="55" width="44" height="45" fill="#FF6B81" rx="8"/>
+                        <rect x="42" y="55" width="16" height="45" fill="#E04D63" opacity="0.3"/>
+                        <path d="M30 55 L50 68 L70 55" stroke="#E04D63" stroke-width="2" fill="none"/>
+                        <circle cx="50" cy="38" r="20" fill="#F5C99B"/>
+                        <path d="M28 40 Q28 18 50 18 Q72 18 72 40 Q72 32 65 30 Q55 28 45 32 Q35 35 28 40" fill="#5D4037"/>
+                        <path d="M25 38 Q22 55 28 65" stroke="#5D4037" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <path d="M75 38 Q78 55 72 65" stroke="#5D4037" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <ellipse cx="43" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="57" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <path d="M44 47 Q50 52 56 47" stroke="#C2185B" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <circle cx="36" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                        <circle cx="64" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div class="burbuja">
+                    <span class="nombre">Julia responde:</span>
+                    <span class="etiqueta-idioma es">ESPAÑOL</span>
+                    <div class="espanol">¡Hola Armando!</div>
+                    <span class="etiqueta-idioma pq">POQOMAN</span>
+                    <div class="poqoman">Sa'we Armando</div>
+                </div>
+            </div>
+
+            <div class="dialogo carlos">
+                <div class="avatar-svg">
+                    <svg viewBox="0 0 100 130" width="90" height="117">
+                        <ellipse cx="50" cy="125" rx="22" ry="5" fill="#000" opacity="0.15"/>
+                        <rect x="42" y="95" width="6" height="25" fill="#2980B9" rx="2"/>
+                        <rect x="52" y="95" width="6" height="25" fill="#2980B9" rx="2"/>
+                        <ellipse cx="45" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="55" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <rect x="30" y="55" width="40" height="45" fill="#E74C3C" rx="8"/>
+                        <rect x="42" y="55" width="16" height="45" fill="#C0392B" opacity="0.3"/>
+                        <circle cx="50" cy="38" r="20" fill="#E8B88A"/>
+                        <path d="M28 35 Q50 12 72 35 Q65 22 50 20 Q35 22 28 35" fill="#2C1810"/>
+                        <ellipse cx="43" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="57" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <path d="M44 47 Q50 52 56 47" stroke="#8B4513" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        <circle cx="36" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                        <circle cx="64" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div class="burbuja">
+                    <span class="nombre">Carlos responde:</span>
+                    <span class="etiqueta-idioma es">ESPAÑOL</span>
+                    <div class="espanol">¡Hola Armando!</div>
+                    <span class="etiqueta-idioma pq">POQOMAN</span>
+                    <div class="poqoman">Sa'we Armando</div>
+                </div>
+            </div>
+
+            <div class="escena-titulo">🎬 Escena 2: La plática</div>
+
+            <div class="dialogo armando">
+                <div class="avatar-svg">
+                    <svg viewBox="0 0 100 130" width="90" height="117">
+                        <ellipse cx="50" cy="125" rx="22" ry="5" fill="#000" opacity="0.15"/>
+                        <rect x="42" y="95" width="6" height="25" fill="#3D5A80" rx="2"/>
+                        <rect x="52" y="95" width="6" height="25" fill="#3D5A80" rx="2"/>
+                        <ellipse cx="45" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="55" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <rect x="30" y="55" width="40" height="45" fill="#FFC93C" rx="8"/>
+                        <rect x="42" y="55" width="16" height="45" fill="#E0AC1F" opacity="0.3"/>
+                        <circle cx="50" cy="38" r="20" fill="#F5C99B"/>
+                        <path d="M30 35 Q50 15 70 35 Q65 25 50 22 Q35 25 30 35" fill="#3E2723"/>
+                        <ellipse cx="43" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="57" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <path d="M44 47 Q50 52 56 47" stroke="#8B4513" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        <circle cx="36" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                        <circle cx="64" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div class="burbuja">
+                    <span class="nombre">Armando dice:</span>
+                    <span class="etiqueta-idioma es">ESPAÑOL</span>
+                    <div class="espanol">¡Qué hay de nuevo!</div>
+                    <span class="etiqueta-idioma pq">POQOMAN</span>
+                    <div class="poqoman">qayo' n ki q'arr ture'</div>
+                </div>
+            </div>
+
+            <div class="dialogo julia">
+                <div class="avatar-svg">
+                    <svg viewBox="0 0 100 130" width="90" height="117">
+                        <ellipse cx="50" cy="125" rx="22" ry="5" fill="#000" opacity="0.15"/>
+                        <rect x="42" y="95" width="6" height="25" fill="#2C3E50" rx="2"/>
+                        <rect x="52" y="95" width="6" height="25" fill="#2C3E50" rx="2"/>
+                        <ellipse cx="45" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="55" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <rect x="28" y="55" width="44" height="45" fill="#FF6B81" rx="8"/>
+                        <rect x="42" y="55" width="16" height="45" fill="#E04D63" opacity="0.3"/>
+                        <path d="M30 55 L50 68 L70 55" stroke="#E04D63" stroke-width="2" fill="none"/>
+                        <circle cx="50" cy="38" r="20" fill="#F5C99B"/>
+                        <path d="M28 40 Q28 18 50 18 Q72 18 72 40 Q72 32 65 30 Q55 28 45 32 Q35 35 28 40" fill="#5D4037"/>
+                        <path d="M25 38 Q22 55 28 65" stroke="#5D4037" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <path d="M75 38 Q78 55 72 65" stroke="#5D4037" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <ellipse cx="43" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="57" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <path d="M44 47 Q50 52 56 47" stroke="#C2185B" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <circle cx="36" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                        <circle cx="64" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div class="burbuja">
+                    <span class="nombre">Julia responde:</span>
+                    <span class="etiqueta-idioma es">ESPAÑOL</span>
+                    <div class="espanol">¡Fíjate que hoy me quitaron el celular en el colegio!</div>
+                    <span class="etiqueta-idioma pq">POQOMAN</span>
+                    <div class="poqoman">ture' ki'sa hen nu celular pam k'u'chtual paat</div>
+                </div>
+            </div>
+
+            <div class="dialogo carlos">
+                <div class="avatar-svg">
+                    <svg viewBox="0 0 100 130" width="90" height="117">
+                        <ellipse cx="50" cy="125" rx="22" ry="5" fill="#000" opacity="0.15"/>
+                        <rect x="42" y="95" width="6" height="25" fill="#2980B9" rx="2"/>
+                        <rect x="52" y="95" width="6" height="25" fill="#2980B9" rx="2"/>
+                        <ellipse cx="45" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="55" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <rect x="30" y="55" width="40" height="45" fill="#E74C3C" rx="8"/>
+                        <rect x="42" y="55" width="16" height="45" fill="#C0392B" opacity="0.3"/>
+                        <circle cx="50" cy="38" r="20" fill="#E8B88A"/>
+                        <path d="M28 35 Q50 12 72 35 Q65 22 50 20 Q35 22 28 35" fill="#2C1810"/>
+                        <ellipse cx="43" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="57" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <path d="M44 47 Q50 52 56 47" stroke="#8B4513" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        <circle cx="36" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                        <circle cx="64" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div class="burbuja">
+                    <span class="nombre">Carlos responde:</span>
+                    <span class="etiqueta-idioma es">ESPAÑOL</span>
+                    <div class="espanol">¡Y qué hiciste!</div>
+                    <span class="etiqueta-idioma pq">POQOMAN</span>
+                    <div class="poqoman">y qayo' xa'an</div>
+                </div>
+            </div>
+
+            <div class="dialogo julia">
+                <div class="avatar-svg">
+                    <svg viewBox="0 0 100 130" width="90" height="117">
+                        <ellipse cx="50" cy="125" rx="22" ry="5" fill="#000" opacity="0.15"/>
+                        <rect x="42" y="95" width="6" height="25" fill="#2C3E50" rx="2"/>
+                        <rect x="52" y="95" width="6" height="25" fill="#2C3E50" rx="2"/>
+                        <ellipse cx="45" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="55" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <rect x="28" y="55" width="44" height="45" fill="#FF6B81" rx="8"/>
+                        <rect x="42" y="55" width="16" height="45" fill="#E04D63" opacity="0.3"/>
+                        <path d="M30 55 L50 68 L70 55" stroke="#E04D63" stroke-width="2" fill="none"/>
+                        <circle cx="50" cy="38" r="20" fill="#F5C99B"/>
+                        <path d="M28 40 Q28 18 50 18 Q72 18 72 40 Q72 32 65 30 Q55 28 45 32 Q35 35 28 40" fill="#5D4037"/>
+                        <path d="M25 38 Q22 55 28 65" stroke="#5D4037" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <path d="M75 38 Q78 55 72 65" stroke="#5D4037" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <ellipse cx="43" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="57" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <path d="M44 47 Q50 52 56 47" stroke="#C2185B" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <circle cx="36" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                        <circle cx="64" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div class="burbuja">
+                    <span class="nombre">Julia responde:</span>
+                    <span class="etiqueta-idioma es">ESPAÑOL</span>
+                    <div class="espanol">¡Nada, mi mamá llegará mañana!</div>
+                    <span class="etiqueta-idioma pq">POQOMAN</span>
+                    <div class="poqoman">ko tah, nu tuut nru pane akal</div>
+                </div>
+            </div>
+
+            <div class="dialogo armando">
+                <div class="avatar-svg">
+                    <svg viewBox="0 0 100 130" width="90" height="117">
+                        <ellipse cx="50" cy="125" rx="22" ry="5" fill="#000" opacity="0.15"/>
+                        <rect x="42" y="95" width="6" height="25" fill="#3D5A80" rx="2"/>
+                        <rect x="52" y="95" width="6" height="25" fill="#3D5A80" rx="2"/>
+                        <ellipse cx="45" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="55" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <rect x="30" y="55" width="40" height="45" fill="#FFC93C" rx="8"/>
+                        <rect x="42" y="55" width="16" height="45" fill="#E0AC1F" opacity="0.3"/>
+                        <circle cx="50" cy="38" r="20" fill="#F5C99B"/>
+                        <path d="M30 35 Q50 15 70 35 Q65 25 50 22 Q35 25 30 35" fill="#3E2723"/>
+                        <ellipse cx="43" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="57" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <path d="M44 47 Q50 52 56 47" stroke="#8B4513" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        <circle cx="36" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                        <circle cx="64" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div class="burbuja">
+                    <span class="nombre">Armando dice:</span>
+                    <span class="etiqueta-idioma es">ESPAÑOL</span>
+                    <div class="espanol">¡Pero tiene contraseña, no pasa nada!</div>
+                    <span class="etiqueta-idioma pq">POQOMAN</span>
+                    <div class="poqoman">iwile contrasëña, ko tah nche nru'an</div>
+                </div>
+            </div>
+
+            <div class="dialogo julia">
+                <div class="avatar-svg">
+                    <svg viewBox="0 0 100 130" width="90" height="117">
+                        <ellipse cx="50" cy="125" rx="22" ry="5" fill="#000" opacity="0.15"/>
+                        <rect x="42" y="95" width="6" height="25" fill="#2C3E50" rx="2"/>
+                        <rect x="52" y="95" width="6" height="25" fill="#2C3E50" rx="2"/>
+                        <ellipse cx="45" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="55" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <rect x="28" y="55" width="44" height="45" fill="#FF6B81" rx="8"/>
+                        <rect x="42" y="55" width="16" height="45" fill="#E04D63" opacity="0.3"/>
+                        <path d="M30 55 L50 68 L70 55" stroke="#E04D63" stroke-width="2" fill="none"/>
+                        <circle cx="50" cy="38" r="20" fill="#F5C99B"/>
+                        <path d="M28 40 Q28 18 50 18 Q72 18 72 40 Q72 32 65 30 Q55 28 45 32 Q35 35 28 40" fill="#5D4037"/>
+                        <path d="M25 38 Q22 55 28 65" stroke="#5D4037" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <path d="M75 38 Q78 55 72 65" stroke="#5D4037" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <ellipse cx="43" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="57" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <path d="M44 47 Q50 52 56 47" stroke="#C2185B" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <circle cx="36" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                        <circle cx="64" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div class="burbuja">
+                    <span class="nombre">Julia dice:</span>
+                    <span class="etiqueta-idioma es">ESPAÑOL</span>
+                    <div class="espanol">¡Sentemos aquí para que comamos helado!</div>
+                    <span class="etiqueta-idioma pq">POQOMAN</span>
+                    <div class="poqoman">ka k'up lajo', reh naq k'ox helado</div>
+                </div>
+            </div>
+
+            <div class="dialogo julia">
+                <div class="avatar-svg">
+                    <svg viewBox="0 0 100 130" width="90" height="117">
+                        <ellipse cx="50" cy="125" rx="22" ry="5" fill="#000" opacity="0.15"/>
+                        <rect x="42" y="95" width="6" height="25" fill="#2C3E50" rx="2"/>
+                        <rect x="52" y="95" width="6" height="25" fill="#2C3E50" rx="2"/>
+                        <ellipse cx="45" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="55" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <rect x="28" y="55" width="44" height="45" fill="#FF6B81" rx="8"/>
+                        <rect x="42" y="55" width="16" height="45" fill="#E04D63" opacity="0.3"/>
+                        <path d="M30 55 L50 68 L70 55" stroke="#E04D63" stroke-width="2" fill="none"/>
+                        <circle cx="50" cy="38" r="20" fill="#F5C99B"/>
+                        <path d="M28 40 Q28 18 50 18 Q72 18 72 40 Q72 32 65 30 Q55 28 45 32 Q35 35 28 40" fill="#5D4037"/>
+                        <path d="M25 38 Q22 55 28 65" stroke="#5D4037" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <path d="M75 38 Q78 55 72 65" stroke="#5D4037" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <ellipse cx="43" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="57" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <path d="M44 47 Q50 52 56 47" stroke="#C2185B" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <circle cx="36" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                        <circle cx="64" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div class="burbuja">
+                    <span class="nombre">Julia dice:</span>
+                    <span class="etiqueta-idioma es">ESPAÑOL</span>
+                    <div class="espanol">¡Esperen aquí, iré a comprar helado!</div>
+                    <span class="etiqueta-idioma pq">POQOMAN</span>
+                    <div class="poqoman">ki nay'e ta lajo', til nwaje o tin laq'am helado</div>
+                </div>
+            </div>
+
+            <div class="dialogo armando">
+                <div class="avatar-svg">
+                    <svg viewBox="0 0 100 130" width="90" height="117">
+                        <ellipse cx="50" cy="125" rx="22" ry="5" fill="#000" opacity="0.15"/>
+                        <rect x="42" y="95" width="6" height="25" fill="#3D5A80" rx="2"/>
+                        <rect x="52" y="95" width="6" height="25" fill="#3D5A80" rx="2"/>
+                        <ellipse cx="45" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="55" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <rect x="30" y="55" width="40" height="45" fill="#FFC93C" rx="8"/>
+                        <rect x="42" y="55" width="16" height="45" fill="#E0AC1F" opacity="0.3"/>
+                        <circle cx="50" cy="38" r="20" fill="#F5C99B"/>
+                        <path d="M30 35 Q50 15 70 35 Q65 25 50 22 Q35 25 30 35" fill="#3E2723"/>
+                        <ellipse cx="43" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="57" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <path d="M44 47 Q50 52 56 47" stroke="#8B4513" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        <circle cx="36" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                        <circle cx="64" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div class="burbuja">
+                    <span class="nombre">Armando y Carlos dicen:</span>
+                    <span class="etiqueta-idioma es">ESPAÑOL</span>
+                    <div class="espanol">¡Gracias Julia!</div>
+                    <span class="etiqueta-idioma pq">POQOMAN</span>
+                    <div class="poqoman">tiyox a ko Julia</div>
+                </div>
+            </div>
+
+            <div class="dialogo julia">
+                <div class="avatar-svg">
+                    <svg viewBox="0 0 100 130" width="90" height="117">
+                        <ellipse cx="50" cy="125" rx="22" ry="5" fill="#000" opacity="0.15"/>
+                        <rect x="42" y="95" width="6" height="25" fill="#2C3E50" rx="2"/>
+                        <rect x="52" y="95" width="6" height="25" fill="#2C3E50" rx="2"/>
+                        <ellipse cx="45" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="55" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <rect x="28" y="55" width="44" height="45" fill="#FF6B81" rx="8"/>
+                        <rect x="42" y="55" width="16" height="45" fill="#E04D63" opacity="0.3"/>
+                        <path d="M30 55 L50 68 L70 55" stroke="#E04D63" stroke-width="2" fill="none"/>
+                        <circle cx="50" cy="38" r="20" fill="#F5C99B"/>
+                        <path d="M28 40 Q28 18 50 18 Q72 18 72 40 Q72 32 65 30 Q55 28 45 32 Q35 35 28 40" fill="#5D4037"/>
+                        <path d="M25 38 Q22 55 28 65" stroke="#5D4037" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <path d="M75 38 Q78 55 72 65" stroke="#5D4037" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <ellipse cx="43" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="57" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <path d="M44 47 Q50 52 56 47" stroke="#C2185B" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <circle cx="36" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                        <circle cx="64" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div class="burbuja">
+                    <span class="nombre">Julia regresa con el helado y dice:</span>
+                    <span class="etiqueta-idioma es">ESPAÑOL</span>
+                    <div class="espanol">¡Aquí tienes Armando, ten Carlos, coman!</div>
+                    <span class="etiqueta-idioma pq">POQOMAN</span>
+                    <div class="poqoman">he' Armando, he' Carlos, cha k'ox ta</div>
+                </div>
+            </div>
+
+            <div class="dialogo narrador">
+                <div class="avatar-svg">
+                    <svg viewBox="0 0 100 100" width="90" height="90">
+                        <circle cx="50" cy="50" r="45" fill="#FFF8E1"/>
+                        <text x="50" y="68" font-size="55" text-anchor="middle">📖</text>
+                    </svg>
+                </div>
+                <div class="burbuja">
+                    <span class="nombre">Mientras comen helado...</span>
+                    <div class="espanol">Los tres amiguitos se sientan en una banca a comer helado y platicar.</div>
+                </div>
+            </div>
+
+            <div class="dialogo julia">
+                <div class="avatar-svg">
+                    <svg viewBox="0 0 100 130" width="90" height="117">
+                        <ellipse cx="50" cy="125" rx="22" ry="5" fill="#000" opacity="0.15"/>
+                        <rect x="42" y="95" width="6" height="25" fill="#2C3E50" rx="2"/>
+                        <rect x="52" y="95" width="6" height="25" fill="#2C3E50" rx="2"/>
+                        <ellipse cx="45" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="55" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <rect x="28" y="55" width="44" height="45" fill="#FF6B81" rx="8"/>
+                        <rect x="42" y="55" width="16" height="45" fill="#E04D63" opacity="0.3"/>
+                        <path d="M30 55 L50 68 L70 55" stroke="#E04D63" stroke-width="2" fill="none"/>
+                        <circle cx="50" cy="38" r="20" fill="#F5C99B"/>
+                        <path d="M28 40 Q28 18 50 18 Q72 18 72 40 Q72 32 65 30 Q55 28 45 32 Q35 35 28 40" fill="#5D4037"/>
+                        <path d="M25 38 Q22 55 28 65" stroke="#5D4037" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <path d="M75 38 Q78 55 72 65" stroke="#5D4037" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <ellipse cx="43" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="57" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <path d="M44 47 Q50 52 56 47" stroke="#C2185B" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <circle cx="36" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                        <circle cx="64" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div class="burbuja">
+                    <span class="nombre">Pero Julia tiene un interés personal y dice:</span>
+                    <span class="etiqueta-idioma es">ESPAÑOL</span>
+                    <div class="espanol">¡Tengo una duda!<br>¡Estiven quiere que sea su novia, qué opinan!</div>
+                    <span class="etiqueta-idioma pq">POQOMAN</span>
+                    <div class="poqoman">wile naj duda hen<br>¡Estiven ram nu wach, kayo' na q'arr awe ta!</div>
+                </div>
+            </div>
+
+            <div class="dialogo armando">
+                <div class="avatar-svg">
+                    <svg viewBox="0 0 100 130" width="90" height="117">
+                        <ellipse cx="50" cy="125" rx="22" ry="5" fill="#000" opacity="0.15"/>
+                        <rect x="42" y="95" width="6" height="25" fill="#3D5A80" rx="2"/>
+                        <rect x="52" y="95" width="6" height="25" fill="#3D5A80" rx="2"/>
+                        <ellipse cx="45" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="55" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <rect x="30" y="55" width="40" height="45" fill="#FFC93C" rx="8"/>
+                        <rect x="42" y="55" width="16" height="45" fill="#E0AC1F" opacity="0.3"/>
+                        <circle cx="50" cy="38" r="20" fill="#F5C99B"/>
+                        <path d="M30 35 Q50 15 70 35 Q65 25 50 22 Q35 25 30 35" fill="#3E2723"/>
+                        <ellipse cx="43" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="57" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <path d="M44 47 Q50 52 56 47" stroke="#8B4513" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        <circle cx="36" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                        <circle cx="64" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div class="burbuja">
+                    <span class="nombre">Armando dice:</span>
+                    <span class="etiqueta-idioma es">ESPAÑOL</span>
+                    <div class="espanol">¡Dile que no!</div>
+                    <span class="etiqueta-idioma pq">POQOMAN</span>
+                    <div class="poqoman">ko chaq'ar reh</div>
+                </div>
+            </div>
+
+            <div class="dialogo carlos">
+                <div class="avatar-svg">
+                    <svg viewBox="0 0 100 130" width="90" height="117">
+                        <ellipse cx="50" cy="125" rx="22" ry="5" fill="#000" opacity="0.15"/>
+                        <rect x="42" y="95" width="6" height="25" fill="#2980B9" rx="2"/>
+                        <rect x="52" y="95" width="6" height="25" fill="#2980B9" rx="2"/>
+                        <ellipse cx="45" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="55" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <rect x="30" y="55" width="40" height="45" fill="#E74C3C" rx="8"/>
+                        <rect x="42" y="55" width="16" height="45" fill="#C0392B" opacity="0.3"/>
+                        <circle cx="50" cy="38" r="20" fill="#E8B88A"/>
+                        <path d="M28 35 Q50 12 72 35 Q65 22 50 20 Q35 22 28 35" fill="#2C1810"/>
+                        <ellipse cx="43" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="57" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <path d="M44 47 Q50 52 56 47" stroke="#8B4513" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        <circle cx="36" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                        <circle cx="64" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div class="burbuja">
+                    <span class="nombre">Carlos dice:</span>
+                    <span class="etiqueta-idioma es">ESPAÑOL</span>
+                    <div class="espanol">¡Por qué no!</div>
+                    <span class="etiqueta-idioma pq">POQOMAN</span>
+                    <div class="poqoman">qaj'um nko</div>
+                </div>
+            </div>
+
+            <div class="dialogo armando">
+                <div class="avatar-svg">
+                    <svg viewBox="0 0 100 130" width="90" height="117">
+                        <ellipse cx="50" cy="125" rx="22" ry="5" fill="#000" opacity="0.15"/>
+                        <rect x="42" y="95" width="6" height="25" fill="#3D5A80" rx="2"/>
+                        <rect x="52" y="95" width="6" height="25" fill="#3D5A80" rx="2"/>
+                        <ellipse cx="45" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="55" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <rect x="30" y="55" width="40" height="45" fill="#FFC93C" rx="8"/>
+                        <rect x="42" y="55" width="16" height="45" fill="#E0AC1F" opacity="0.3"/>
+                        <circle cx="50" cy="38" r="20" fill="#F5C99B"/>
+                        <path d="M30 35 Q50 15 70 35 Q65 25 50 22 Q35 25 30 35" fill="#3E2723"/>
+                        <ellipse cx="43" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="57" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <path d="M44 47 Q50 52 56 47" stroke="#8B4513" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        <circle cx="36" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                        <circle cx="64" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div class="burbuja">
+                    <span class="nombre">Armando dice en secreto a Carlos:</span>
+                    <span class="etiqueta-idioma es">ESPAÑOL</span>
+                    <div class="espanol">¡Estoy enamorada de Julia!</div>
+                    <span class="etiqueta-idioma pq">POQOMAN</span>
+                    <div class="poqoman">hen wan ru wach Julia</div>
+                </div>
+            </div>
+
+            <div class="dialogo carlos">
+                <div class="avatar-svg">
+                    <svg viewBox="0 0 100 130" width="90" height="117">
+                        <ellipse cx="50" cy="125" rx="22" ry="5" fill="#000" opacity="0.15"/>
+                        <rect x="42" y="95" width="6" height="25" fill="#2980B9" rx="2"/>
+                        <rect x="52" y="95" width="6" height="25" fill="#2980B9" rx="2"/>
+                        <ellipse cx="45" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="55" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <rect x="30" y="55" width="40" height="45" fill="#E74C3C" rx="8"/>
+                        <rect x="42" y="55" width="16" height="45" fill="#C0392B" opacity="0.3"/>
+                        <circle cx="50" cy="38" r="20" fill="#E8B88A"/>
+                        <path d="M28 35 Q50 12 72 35 Q65 22 50 20 Q35 22 28 35" fill="#2C1810"/>
+                        <ellipse cx="43" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="57" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <path d="M44 47 Q50 52 56 47" stroke="#8B4513" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        <circle cx="36" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                        <circle cx="64" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div class="burbuja">
+                    <span class="nombre">Carlos dice:</span>
+                    <span class="etiqueta-idioma es">ESPAÑOL</span>
+                    <div class="espanol">¡Ahhh! ¡Ahhh!</div>
+                    <span class="etiqueta-idioma pq">POQOMAN</span>
+                    <div class="poqoman">Ahhh Ahhh</div>
+                </div>
+            </div>
+
+            <div class="dialogo julia">
+                <div class="avatar-svg">
+                    <svg viewBox="0 0 100 130" width="90" height="117">
+                        <ellipse cx="50" cy="125" rx="22" ry="5" fill="#000" opacity="0.15"/>
+                        <rect x="42" y="95" width="6" height="25" fill="#2C3E50" rx="2"/>
+                        <rect x="52" y="95" width="6" height="25" fill="#2C3E50" rx="2"/>
+                        <ellipse cx="45" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="55" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <rect x="28" y="55" width="44" height="45" fill="#FF6B81" rx="8"/>
+                        <rect x="42" y="55" width="16" height="45" fill="#E04D63" opacity="0.3"/>
+                        <path d="M30 55 L50 68 L70 55" stroke="#E04D63" stroke-width="2" fill="none"/>
+                        <circle cx="50" cy="38" r="20" fill="#F5C99B"/>
+                        <path d="M28 40 Q28 18 50 18 Q72 18 72 40 Q72 32 65 30 Q55 28 45 32 Q35 35 28 40" fill="#5D4037"/>
+                        <path d="M25 38 Q22 55 28 65" stroke="#5D4037" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <path d="M75 38 Q78 55 72 65" stroke="#5D4037" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <ellipse cx="43" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="57" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <path d="M44 47 Q50 52 56 47" stroke="#C2185B" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <circle cx="36" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                        <circle cx="64" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div class="burbuja">
+                    <span class="nombre">Julia dice:</span>
+                    <span class="etiqueta-idioma es">ESPAÑOL</span>
+                    <div class="espanol">¡De qué hablan!</div>
+                    <span class="etiqueta-idioma pq">POQOMAN</span>
+                    <div class="poqoman">qayo' na k'o taj</div>
+                </div>
+            </div>
+
+            <div class="escena-titulo">🎬 Escena 3: La despedida</div>
+
+            <div class="dialogo narrador">
+                <div class="avatar-svg">
+                    <svg viewBox="0 0 100 100" width="90" height="90">
+                        <circle cx="50" cy="50" r="45" fill="#FFF8E1"/>
+                        <text x="50" y="68" font-size="55" text-anchor="middle">📖</text>
+                    </svg>
+                </div>
+                <div class="burbuja">
+                    <span class="nombre">Narrador:</span>
+                    <div class="espanol">Y la conversación sigue... Luego de una larga charla, cada uno se despide y se dirige hacia su casa:</div>
+                </div>
+            </div>
+
+            <div class="dialogo julia">
+                <div class="avatar-svg">
+                    <svg viewBox="0 0 100 130" width="90" height="117">
+                        <ellipse cx="50" cy="125" rx="22" ry="5" fill="#000" opacity="0.15"/>
+                        <rect x="42" y="95" width="6" height="25" fill="#2C3E50" rx="2"/>
+                        <rect x="52" y="95" width="6" height="25" fill="#2C3E50" rx="2"/>
+                        <ellipse cx="45" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="55" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <rect x="28" y="55" width="44" height="45" fill="#FF6B81" rx="8"/>
+                        <rect x="42" y="55" width="16" height="45" fill="#E04D63" opacity="0.3"/>
+                        <path d="M30 55 L50 68 L70 55" stroke="#E04D63" stroke-width="2" fill="none"/>
+                        <circle cx="50" cy="38" r="20" fill="#F5C99B"/>
+                        <path d="M28 40 Q28 18 50 18 Q72 18 72 40 Q72 32 65 30 Q55 28 45 32 Q35 35 28 40" fill="#5D4037"/>
+                        <path d="M25 38 Q22 55 28 65" stroke="#5D4037" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <path d="M75 38 Q78 55 72 65" stroke="#5D4037" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <ellipse cx="43" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="57" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <path d="M44 47 Q50 52 56 47" stroke="#C2185B" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <circle cx="36" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                        <circle cx="64" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div class="burbuja">
+                    <span class="nombre">Julia dice:</span>
+                    <span class="etiqueta-idioma es">ESPAÑOL</span>
+                    <div class="espanol">¡Ya me voy, mi mamá puede venir a buscarme!</div>
+                    <span class="etiqueta-idioma pq">POQOMAN</span>
+                    <div class="poqoman">waje ti, nu tuut n ru chale ni'e reh nu sik'em</div>
+                </div>
+            </div>
+
+            <div class="dialogo carlos">
+                <div class="avatar-svg">
+                    <svg viewBox="0 0 100 130" width="90" height="117">
+                        <ellipse cx="50" cy="125" rx="22" ry="5" fill="#000" opacity="0.15"/>
+                        <rect x="42" y="95" width="6" height="25" fill="#2980B9" rx="2"/>
+                        <rect x="52" y="95" width="6" height="25" fill="#2980B9" rx="2"/>
+                        <ellipse cx="45" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="55" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <rect x="30" y="55" width="40" height="45" fill="#E74C3C" rx="8"/>
+                        <rect x="42" y="55" width="16" height="45" fill="#C0392B" opacity="0.3"/>
+                        <circle cx="50" cy="38" r="20" fill="#E8B88A"/>
+                        <path d="M28 35 Q50 12 72 35 Q65 22 50 20 Q35 22 28 35" fill="#2C1810"/>
+                        <ellipse cx="43" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="57" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <path d="M44 47 Q50 52 56 47" stroke="#8B4513" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        <circle cx="36" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                        <circle cx="64" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div class="burbuja">
+                    <span class="nombre">Carlos responde:</span>
+                    <span class="etiqueta-idioma es">ESPAÑOL</span>
+                    <div class="espanol">¡Yo también, adiós!</div>
+                    <span class="etiqueta-idioma pq">POQOMAN</span>
+                    <div class="poqoman">ja'r hen, cha'kib'</div>
+                </div>
+            </div>
+
+            <div class="dialogo armando">
+                <div class="avatar-svg">
+                    <svg viewBox="0 0 100 130" width="90" height="117">
+                        <ellipse cx="50" cy="125" rx="22" ry="5" fill="#000" opacity="0.15"/>
+                        <rect x="42" y="95" width="6" height="25" fill="#3D5A80" rx="2"/>
+                        <rect x="52" y="95" width="6" height="25" fill="#3D5A80" rx="2"/>
+                        <ellipse cx="45" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="55" cy="121" rx="6" ry="3" fill="#1a1a1a"/>
+                        <rect x="30" y="55" width="40" height="45" fill="#FFC93C" rx="8"/>
+                        <rect x="42" y="55" width="16" height="45" fill="#E0AC1F" opacity="0.3"/>
+                        <circle cx="50" cy="38" r="20" fill="#F5C99B"/>
+                        <path d="M30 35 Q50 15 70 35 Q65 25 50 22 Q35 25 30 35" fill="#3E2723"/>
+                        <ellipse cx="43" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <ellipse cx="57" cy="38" rx="2" ry="3" fill="#1a1a1a"/>
+                        <path d="M44 47 Q50 52 56 47" stroke="#8B4513" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        <circle cx="36" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                        <circle cx="64" cy="42" r="2" fill="#FFB6C1" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div class="burbuja">
+                    <span class="nombre">Armando se despide:</span>
+                    <span class="etiqueta-idioma es">ESPAÑOL</span>
+                    <div class="espanol">¡Adiós a todos, hasta mañana!</div>
+                    <span class="etiqueta-idioma pq">POQOMAN</span>
+                    <div class="poqoman">Cha'kib' ta, akal cha'arr</div>
+                </div>
+            </div>
+
+            <div class="escena-titulo">💡 Consejo final para Julia</div>
+
+            <div class="dialogo narrador">
+                <div class="avatar-svg">
+                    <svg viewBox="0 0 100 100" width="90" height="90">
+                        <circle cx="50" cy="50" r="45" fill="#FFF8E1"/>
+                        <text x="50" y="68" font-size="55" text-anchor="middle">📖</text>
+                    </svg>
+                </div>
+                <div class="burbuja">
+                    <span class="nombre">Y le da un consejo a Julia:</span>
+                    <span class="etiqueta-idioma es">ESPAÑOL</span>
+                    <div class="espanol">¡Mejor dedícate a estudiar, puede traerte muchos problemas!</div>
+                    <span class="etiqueta-idioma pq">POQOMAN</span>
+                    <div class="poqoman">Mejor cha'an estudiar, n ruy'am k'eeh problemas awe</div>
+                </div>
+            </div>
+
+            <div class="dialogo narrador">
+                <div class="avatar-svg">
+                    <svg viewBox="0 0 100 100" width="90" height="90">
+                        <circle cx="50" cy="50" r="45" fill="#FFF8E1"/>
+                        <text x="50" y="68" font-size="55" text-anchor="middle">📖</text>
+                    </svg>
+                </div>
+                <div class="burbuja">
+                    <span class="nombre">Y continúa:</span>
+                    <span class="etiqueta-idioma es">ESPAÑOL</span>
+                    <div class="espanol">¡Goza tu juventud, obedece a tus padres!</div>
+                    <span class="etiqueta-idioma pq">POQOMAN</span>
+                    <div class="poqoman">cha'an gozar a juventud, cha'an cas reh a tuut y a taat</div>
+                </div>
+            </div>
+
+            <div class="escena-titulo">🌍 Reflexión final</div>
+
+            <div class="seccion-extra">
+                <h3>🌍 Sobre nuestra lengua y nuestra adolescencia</h3>
+                <p>Algunos adolescentes, quizá el <strong>2%</strong>, aún se expresan en su <strong>lengua maya</strong> sin avergonzarse, pero la mayoría ha perdido esta costumbre por la imposición de otros idiomas como el inglés y el español, modas juveniles de otros países y una sociedad idealista que trata de imponer pensamientos manipulados.</p>
+                <br>
+                <p>Busca amistades sanas y de provecho, al final verás buenos resultados, goza tu adolescencia de la mejor manera, sana y agradable ante tus padres o encargados.</p>
+                <br>
+                <p>Seguramente en tu adolescencia, te identificaste con la obra anterior, pero algunos jóvenes tuvieron una adolescencia difícil, de necesidad, pobreza y dolor, pero según la naturaleza de la vida, esa etapa es donde forja el carácter y responsabilidad para afrontar la realidad. Pero algunos por su nivel económico estable, no les imponen responsabilidades que les serán útiles en la vida adulta, adquiriendo actitudes negativas.</p>
+            </div>
+
+            <div class="frase-bonita">
+                ❓ "¿Qué opinas de lo último?" ❓
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 5 -->
+<div class="fondo-modal" id="m5">
+    <div class="caja-modal">
+        <div class="arriba-modal" style="background: linear-gradient(90deg, #2ED573, #66DE93);">
+            <h2><span class="logo-modal">💡</span> Consejitos</h2>
+            <button class="cerrar" onclick="cerrar('m5')">🏠</button>
+        </div>
+        <div class="cuerpo-modal">
+            <p style="font-size: 1.3rem;">Para crecer feliz y contento: 🌟</p>
+            
+            <div class="grid-emojis">
+                <div class="emoji-card" onclick="abrirInfo('i-estudiar')"><span class="emoji-grande">📖</span><strong>Estudiar</strong><small>Aprender cada día</small></div>
+                <div class="emoji-card" onclick="abrirInfo('i-escuchar2')"><span class="emoji-grande">👂</span><strong>Escuchar</strong><small>A mamá y papá</small></div>
+                <div class="emoji-card" onclick="abrirInfo('i-hablar2')"><span class="emoji-grande">🗣️</span><strong>Hablar</strong><small>Con respeto</small></div>
+                <div class="emoji-card" onclick="abrirInfo('i-orgullo')"><span class="emoji-grande">🌍</span><strong>Orgullo</strong><small>De nuestra cultura</small></div>
+                <div class="emoji-card" onclick="abrirInfo('i-amigos')"><span class="emoji-grande">🤝</span><strong>Amigos</strong><small>Que nos hacen bien</small></div>
+                <div class="emoji-card" onclick="abrirInfo('i-amable')"><span class="emoji-grande">💜</span><strong>Amable</strong><small>Y bondadoso</small></div>
+            </div>
+
+            <div class="frase-bonita">
+                🌟 "Tú eres único y especial. ¡Tú ya eres perfecto!" 🌟
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 6: JUEGO -->
+<div class="fondo-modal" id="m6">
+    <div class="caja-modal">
+        <div class="arriba-modal" style="background: linear-gradient(90deg, #A55EEA, #C084FC);">
+            <h2><span class="logo-modal">🎮</span> ¡Juguemos!</h2>
+            <button class="cerrar" onclick="cerrar('m6')">🏠</button>
+        </div>
+        <div class="cuerpo-modal" id="cuerpoJuego">
+
+            <div class="paso activo" id="p1">
+                <div class="pregunta"><strong>1️⃣ ¿Qué es la comunicación?</strong></div>
+                <button class="opcion" onclick="responder(this, true)">Platicar y escucharnos con cariño</button>
+                <button class="opcion" onclick="responder(this, false)">Gritar sin parar</button>
+                <button class="opcion" onclick="responder(this, false)">No decir nada</button>
+                <button class="siguiente-btn" onclick="siguiente(2)">➡️ Siguiente</button>
+            </div>
+
+            <div class="paso" id="p2">
+                <div class="pregunta"><strong>2️⃣ ¿Quiénes deben ayudar en casa?</strong></div>
+                <button class="opcion" onclick="responder(this, false)">Solo mamá</button>
+                <button class="opcion" onclick="responder(this, true)">¡Todos! Incluyéndome a mí</button>
+                <button class="opcion" onclick="responder(this, false)">Solo los abuelitos</button>
+                <button class="siguiente-btn" onclick="siguiente(3)">➡️ Siguiente</button>
+            </div>
+
+            <div class="paso" id="p3">
+                <div class="pregunta"><strong>3️⃣ ¿Cómo saludamos bien?</strong></div>
+                <button class="opcion" onclick="responder(this, true)">¡Hola! ¿Cómo estás? 😊</button>
+                <button class="opcion" onclick="responder(this, false)">Dar la espalda</button>
+                <button class="opcion" onclick="responder(this, false)">Decir "no me hables"</button>
+                <button class="siguiente-btn" onclick="siguiente(4)">➡️ Siguiente</button>
+            </div>
+
+            <div class="paso" id="p4">
+                <div class="pregunta"><strong>4️⃣ ¿Qué hacen buenos amigos?</strong></div>
+                <button class="opcion" onclick="responder(this, false)">Se pelean siempre</button>
+                <button class="opcion" onclick="responder(this, true)">Se escuchan y se quieren 🤝</button>
+                <button class="opcion" onclick="responder(this, false)">No se comparten nada</button>
+                <button class="siguiente-btn" onclick="siguiente(5)">➡️ Siguiente</button>
+            </div>
+
+            <div class="paso" id="p5">
+                <div class="pregunta"><strong>5️⃣ ¿Qué debemos cuidar siempre?</strong></div>
+                <button class="opcion" onclick="responder(this, true)">Nuestra lengua y costumbres 💜</button>
+                <button class="opcion" onclick="responder(this, false)">Olvidar todo lo nuestro</button>
+                <button class="opcion" onclick="responder(this, false)">Copiar solo a otros</button>
+                <button class="siguiente-btn" onclick="siguiente(6)">➡️ Siguiente</button>
+            </div>
+
+            <div class="paso" id="p6">
+                <div class="pregunta"><strong>6️⃣ ¿A quién debemos obedecer?</strong></div>
+                <button class="opcion" onclick="responder(this, false)">A nadie</button>
+                <button class="opcion" onclick="responder(this, true)">A mamá, papá y maestros 🏫</button>
+                <button class="opcion" onclick="responder(this, false)">Solo a mis amigos</button>
+                <button class="siguiente-btn" onclick="siguiente(7)">➡️ Siguiente</button>
+            </div>
+
+            <div class="paso" id="p7">
+                <div class="pregunta"><strong>7️⃣ ¿Qué hacemos por la tarde?</strong></div>
+                <button class="opcion" onclick="responder(this, true)">Jugar y compartir con amigos 👫</button>
+                <button class="opcion" onclick="responder(this, false)">No salir nunca</button>
+                <button class="opcion" onclick="responder(this, false)">Pelear con todos</button>
+                <button class="siguiente-btn" onclick="siguiente(8)">➡️ Siguiente</button>
+            </div>
+
+            <div class="paso" id="p8">
+                <div class="pregunta"><strong>8️⃣ Si alguien dice algo que no me gusta, ¿qué hago?</strong></div>
+                <button class="opcion" onclick="responder(this, false)">Gritar y pelear</button>
+                <button class="opcion" onclick="responder(this, true)">Hablar con calma y decir lo que siento 💬</button>
+                <button class="opcion" onclick="responder(this, false)">Llorar sin decir nada</button>
+                <button class="siguiente-btn" onclick="siguiente(9)">➡️ Siguiente</button>
+            </div>
+
+            <div class="paso" id="p9">
+                <div class="pregunta"><strong>9️⃣ ¿Por qué estudiar es importante?</strong></div>
+                <button class="opcion" onclick="responder(this, false)">Porque sí nomás</button>
+                <button class="opcion" onclick="responder(this, true)">Para aprender y cumplir mis sueños ✨</button>
+                <button class="opcion" onclick="responder(this, false)">No sirve para nada</button>
+                <button class="siguiente-btn" onclick="siguiente(10)">➡️ Siguiente</button>
+            </div>
+
+            <div class="paso" id="p10">
+                <div class="pregunta"><strong>🔟 Tú eres especial porque...</strong></div>
+                <button class="opcion" onclick="responder(this, true)">¡Soy único y valioso tal como soy! 💜🌟</button>
+                <button class="opcion" onclick="responder(this, false)">Solo si soy igual a los demás</button>
+                <button class="opcion" onclick="responder(this, false)">Si tengo muchas cosas</button>
+                <button class="siguiente-btn" onclick="siguiente(0)">🎉 Terminar</button>
+            </div>
+
+            <div class="mensaje-final" id="final">
+                <div class="estrellas">
+                    <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+                </div>
+                <h2>🎉 ¡FELICIDADES! 🎉</h2>
+                <p style="font-size: 1.2rem; margin: 1rem 0;">¡Lo hiciste genial, amiguito!</p>
+                <p>Respondiste todo con cariño y aprendiste mucho. 💜</p>
+                <p style="font-weight: bold; color: var(--morado); font-size: 1.2rem; margin-top: 1rem;">✨ ¡Sigue brillando siempre! ✨</p>
+                <button class="siguiente-btn" onclick="cerrar('m6')" style="margin-top: 1.5rem;">🏠 Volver a casa</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 7: MÁS INFORMACIÓN -->
+<div class="fondo-modal" id="m7">
+    <div class="caja-modal">
+        <div class="arriba-modal" style="background: linear-gradient(90deg, #00D2D3, #48DBFB);">
+            <h2><span class="logo-modal">📖</span> Más Información</h2>
+            <button class="cerrar" onclick="cerrar('m7')">🏠</button>
+        </div>
+        <div class="cuerpo-modal">
+            <p style="font-size: 1.3rem;">¡Aquí aprenderás más sobre cómo convivir feliz! 🌈</p>
+
+            <div class="seccion-extra">
+                <h3>🌍 ¿Qué es la convivencia?</h3>
+                <p>Es cuando compartimos con otras personas: en casa, en la escuela, en el barrio. Aprender a convivir nos ayuda a tener paz y ser felices.</p>
+            </div>
+
+            <div class="grid-emojis">
+                <div class="emoji-card" onclick="abrirInfo('i-comunicacion')"><span class="emoji-grande">💬</span><strong>Comunicación</strong><small>Hablar y escuchar</small></div>
+                <div class="emoji-card" onclick="abrirInfo('i-empatia2')"><span class="emoji-grande">🤗</span><strong>Empatía</strong><small>Entender a otros</small></div>
+                <div class="emoji-card" onclick="abrirInfo('i-respeto2')"><span class="emoji-grande">⚖️</span><strong>Respeto</strong><small>A las diferencias</small></div>
+                <div class="emoji-card" onclick="abrirInfo('i-colaboracion')"><span class="emoji-grande">🤝</span><strong>Colaboración</strong><small>Trabajar juntos</small></div>
+                <div class="emoji-card" onclick="abrirInfo('i-amabilidad')"><span class="emoji-grande">😊</span><strong>Amabilidad</strong><small>Ser buenos</small></div>
+                <div class="emoji-card" onclick="abrirInfo('i-celebrar')"><span class="emoji-grande">🎉</span><strong>Celebrar</strong><small>Con todos</small></div>
+            </div>
+
+            <div class="seccion-extra">
+                <h3>🏫 La convivencia en la escuela</h3>
+                <ul>
+                    <li>📚 Compartir útiles y conocimientos</li>
+                    <li>🤝 Ayudar a quien lo necesita</li>
+                    <li>🎨 Respetar las ideas de los demás</li>
+                    <li>🌱 Crecer juntos aprendiendo</li>
+                    <li>🚫 No hacer bullying ni burlas</li>
+                </ul>
+            </div>
+
+            <div class="seccion-extra">
+                <h3>🏠 La convivencia en casa</h3>
+                <ul>
+                    <li>❤️ Amarnos y respetarnos</li>
+                    <li>🗣️ Hablar de lo que sentimos</li>
+                    <li>🍽️ Compartir comidas en familia</li>
+                    <li>🎲 Jugar y divertirnos juntos</li>
+                    <li>🤲 Ayudarnos con las tareas</li>
+                </ul>
+            </div>
+
+            <div class="contador-bonito">
+                <div class="stat" onclick="abrirInfo('i-comunidad')"><span class="numero">🌍</span><span class="etiqueta">Comunidad</span></div>
+                <div class="stat" onclick="abrirInfo('i-amor2')"><span class="numero">💜</span><span class="etiqueta">Amor</span></div>
+                <div class="stat" onclick="abrirInfo('i-respeto3')"><span class="numero">🌟</span><span class="etiqueta">Respeto</span></div>
+                <div class="stat" onclick="abrirInfo('i-amistad')"><span class="numero">🤝</span><span class="etiqueta">Amistad</span></div>
+            </div>
+
+            <div class="frase-bonita">
+                🌈 "Conviviendo aprendemos a ser mejores personas" 🌈
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 8: DICCIONARIO -->
+<div class="fondo-modal" id="m8">
+    <div class="caja-modal">
+        <div class="arriba-modal" style="background: linear-gradient(90deg, #FF6B81, #FD79A8);">
+            <h2><span class="logo-modal">🔤</span> Diccionario Bonito</h2>
+            <button class="cerrar" onclick="cerrar('m8')">🏠</button>
+        </div>
+        <div class="cuerpo-modal">
+            <p style="font-size: 1.2rem;">🌟 Toca cada palabra para ver su significado, ejemplo y sinónimos 🌟</p>
+
+            <div class="grid-diccionario">
+                <div class="palabra-card" onclick="abrirPalabra('p-comunicacion')">
+                    <span class="logo-palabra">💬</span><h4>Comunicación</h4><small>Hablar y escuchar</small>
+                </div>
+                <div class="palabra-card" onclick="abrirPalabra('p-amistad')">
+                    <span class="logo-palabra">🤝</span><h4>Amistad</h4><small>Amigos que se quieren</small>
+                </div>
+                <div class="palabra-card" onclick="abrirPalabra('p-respeto')">
+                    <span class="logo-palabra">⚖️</span><h4>Respeto</h4><small>Valorar a los demás</small>
+                </div>
+                <div class="palabra-card" onclick="abrirPalabra('p-amor')">
+                    <span class="logo-palabra">❤️</span><h4>Amor</h4><small>Sentimiento bonito</small>
+                </div>
+                <div class="palabra-card" onclick="abrirPalabra('p-empatia')">
+                    <span class="logo-palabra">🤗</span><h4>Empatía</h4><small>Entender a otros</small>
+                </div>
+                <div class="palabra-card" onclick="abrirPalabra('p-solidaridad')">
+                    <span class="logo-palabra">🤲</span><h4>Solidaridad</h4><small>Ayudar al otro</small>
+                </div>
+                <div class="palabra-card" onclick="abrirPalabra('p-tolerancia')">
+                    <span class="logo-palabra">🕊️</span><h4>Tolerancia</h4><small>Aceptar diferencias</small>
+                </div>
+                <div class="palabra-card" onclick="abrirPalabra('p-familia')">
+                    <span class="logo-palabra">👨‍👩‍👧</span><h4>Familia</h4><small>Los que nos cuidan</small>
+                </div>
+                <div class="palabra-card" onclick="abrirPalabra('p-gratitud')">
+                    <span class="logo-palabra">🙏</span><h4>Gratitud</h4><small>Dar las gracias</small>
+                </div>
+                <div class="palabra-card" onclick="abrirPalabra('p-honestidad')">
+                    <span class="logo-palabra">💎</span><h4>Honestidad</h4><small>Decir la verdad</small>
+                </div>
+                <div class="palabra-card" onclick="abrirInfo('i-bondad')">
+                    <span class="logo-palabra">🌟</span><h4>Bondad</h4><small>Ser buena persona</small>
+                </div>
+                <div class="palabra-card" onclick="abrirInfo('i-convivencia')">
+                    <span class="logo-palabra">🌈</span><h4>Convivencia</h4><small>Vivir en armonía</small>
+                </div>
+            </div>
+
+            <div class="frase-bonita">
+                📖 "Las palabras bonitas hacen bonitos los corazones" 📖
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL DE PALABRA: COMUNICACIÓN -->
+<div class="fondo-modal" id="p-comunicacion">
+    <div class="caja-palabra">
+        <div class="arriba-palabra color-cielo">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('p-comunicacion')">🏠</button>
+            <span class="logo-grande">💬</span>
+            <h2>Comunicación</h2>
+            <span class="tipo">Sustantivo femenino</span>
+        </div>
+        <div class="cuerpo-palabra">
+            <div class="definicion"><strong>📖 Significado:</strong><br>Es la acción de hablar, escribir o expresarse con otras personas para compartir ideas, sentimientos y pensamientos.</div>
+            <div class="ejemplo"><strong>💡 Ejemplo:</strong>"Cuando le dije a mi mamá cómo me sentía, tuvimos una buena comunicación."</div>
+            <strong style="color: var(--morado);">✨ Sinónimos:</strong>
+            <div class="sinonimos">
+                <span class="sinonimo-tag">Diálogo</span>
+                <span class="sinonimo-tag">Conversación</span>
+                <span class="sinonimo-tag">Expresión</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="p-amistad">
+    <div class="caja-palabra">
+        <div class="arriba-palabra color-naranja">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('p-amistad')">🏠</button>
+            <span class="logo-grande">🤝</span>
+            <h2>Amistad</h2>
+            <span class="tipo">Sustantivo femenino</span>
+        </div>
+        <div class="cuerpo-palabra">
+            <div class="definicion"><strong>📖 Significado:</strong><br>Es el cariño y confianza que existe entre dos o más amigos. Se construye con respeto y compartiendo momentos.</div>
+            <div class="ejemplo"><strong>💡 Ejemplo:</strong>"Mi amistad con Julia es muy bonita porque siempre me escucha."</div>
+            <strong style="color: var(--morado);">✨ Sinónimos:</strong>
+            <div class="sinonimos">
+                <span class="sinonimo-tag">Cariño</span>
+                <span class="sinonimo-tag">Compañerismo</span>
+                <span class="sinonimo-tag">Confianza</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="p-respeto">
+    <div class="caja-palabra">
+        <div class="arriba-palabra color-verde">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('p-respeto')">🏠</button>
+            <span class="logo-grande">⚖️</span>
+            <h2>Respeto</h2>
+            <span class="tipo">Sustantivo masculino</span>
+        </div>
+        <div class="cuerpo-palabra">
+            <div class="definicion"><strong>📖 Significado:</strong><br>Es valorar y tratar bien a todas las personas, aceptando sus diferencias y opiniones.</div>
+            <div class="ejemplo"><strong>💡 Ejemplo:</strong>"Respeto a mi maestra cuando levanto la mano para hablar."</div>
+            <strong style="color: var(--morado);">✨ Sinónimos:</strong>
+            <div class="sinonimos">
+                <span class="sinonimo-tag">Consideración</span>
+                <span class="sinonimo-tag">Tolerancia</span>
+                <span class="sinonimo-tag">Cortesía</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="p-amor">
+    <div class="caja-palabra">
+        <div class="arriba-palabra color-rosa">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('p-amor')">🏠</button>
+            <span class="logo-grande">❤️</span>
+            <h2>Amor</h2>
+            <span class="tipo">Sustantivo masculino</span>
+        </div>
+        <div class="cuerpo-palabra">
+            <div class="definicion"><strong>📖 Significado:</strong><br>Es un sentimiento profundo de cariño y afecto hacia otra persona, animal o cosa.</div>
+            <div class="ejemplo"><strong>💡 Ejemplo:</strong>"El amor de mi familia me hace sentir seguro y feliz."</div>
+            <strong style="color: var(--morado);">✨ Sinónimos:</strong>
+            <div class="sinonimos">
+                <span class="sinonimo-tag">Cariño</span>
+                <span class="sinonimo-tag">Afecto</span>
+                <span class="sinonimo-tag">Ternura</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="p-empatia">
+    <div class="caja-palabra">
+        <div class="arriba-palabra color-morado">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('p-empatia')">🏠</button>
+            <span class="logo-grande">🤗</span>
+            <h2>Empatía</h2>
+            <span class="tipo">Sustantivo femenino</span>
+        </div>
+        <div class="cuerpo-palabra">
+            <div class="definicion"><strong>📖 Significado:</strong><br>Es la capacidad de ponerse en el lugar del otro y entender cómo se siente.</div>
+            <div class="ejemplo"><strong>💡 Ejemplo:</strong>"Tuve empatía cuando mi amigo estaba triste y lo abracé."</div>
+            <strong style="color: var(--morado);">✨ Sinónimos:</strong>
+            <div class="sinonimos">
+                <span class="sinonimo-tag">Comprensión</span>
+                <span class="sinonimo-tag">Sensibilidad</span>
+                <span class="sinonimo-tag">Solidaridad</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="p-solidaridad">
+    <div class="caja-palabra">
+        <div class="arriba-palabra color-turquesa">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('p-solidaridad')">🏠</button>
+            <span class="logo-grande">🤲</span>
+            <h2>Solidaridad</h2>
+            <span class="tipo">Sustantivo femenino</span>
+        </div>
+        <div class="cuerpo-palabra">
+            <div class="definicion"><strong>📖 Significado:</strong><br>Es cuando ayudamos a otras personas que lo necesitan, sin esperar nada a cambio.</div>
+            <div class="ejemplo"><strong>💡 Ejemplo:</strong>"Mostré solidaridad cuando compartí mi lunch con mi compañero."</div>
+            <strong style="color: var(--morado);">✨ Sinónimos:</strong>
+            <div class="sinonimos">
+                <span class="sinonimo-tag">Apoyo</span>
+                <span class="sinonimo-tag">Ayuda</span>
+                <span class="sinonimo-tag">Generosidad</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="p-tolerancia">
+    <div class="caja-palabra">
+        <div class="arriba-palabra color-amarillo">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('p-tolerancia')">🏠</button>
+            <span class="logo-grande">🕊️</span>
+            <h2>Tolerancia</h2>
+            <span class="tipo">Sustantivo femenino</span>
+        </div>
+        <div class="cuerpo-palabra">
+            <div class="definicion"><strong>📖 Significado:</strong><br>Es aceptar y respetar las ideas, costumbres y formas de ser de los demás, aunque sean diferentes a las nuestras.</div>
+            <div class="ejemplo"><strong>💡 Ejemplo:</strong>"Tengo tolerancia cuando escucho opiniones diferentes a la mía."</div>
+            <strong style="color: var(--morado);">✨ Sinónimos:</strong>
+            <div class="sinonimos">
+                <span class="sinonimo-tag">Respeto</span>
+                <span class="sinonimo-tag">Aceptación</span>
+                <span class="sinonimo-tag">Paciencia</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="p-familia">
+    <div class="caja-palabra">
+        <div class="arriba-palabra color-terracota">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('p-familia')">🏠</button>
+            <span class="logo-grande">👨‍👩‍👧</span>
+            <h2>Familia</h2>
+            <span class="tipo">Sustantivo femenino</span>
+        </div>
+        <div class="cuerpo-palabra">
+            <div class="definicion"><strong>📖 Significado:</strong><br>Es el grupo de personas que nos cuidan, nos aman y con quienes vivimos.</div>
+            <div class="ejemplo"><strong>💡 Ejemplo:</strong>"Mi familia me apoya en todo lo que hago."</div>
+            <strong style="color: var(--morado);">✨ Sinónimos:</strong>
+            <div class="sinonimos">
+                <span class="sinonimo-tag">Hogar</span>
+                <span class="sinonimo-tag">Parientes</span>
+                <span class="sinonimo-tag">Seres queridos</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="p-gratitud">
+    <div class="caja-palabra">
+        <div class="arriba-palabra color-violeta">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('p-gratitud')">🏠</button>
+            <span class="logo-grande">🙏</span>
+            <h2>Gratitud</h2>
+            <span class="tipo">Sustantivo femenino</span>
+        </div>
+        <div class="cuerpo-palabra">
+            <div class="definicion"><strong>📖 Significado:</strong><br>Es el sentimiento de agradecer lo que tenemos y lo que otros hacen por nosotros.</div>
+            <div class="ejemplo"><strong>💡 Ejemplo:</strong>"Siento gratitud cuando le doy las gracias a mi mamá por la comida."</div>
+            <strong style="color: var(--morado);">✨ Sinónimos:</strong>
+            <div class="sinonimos">
+                <span class="sinonimo-tag">Agradecimiento</span>
+                <span class="sinonimo-tag">Reconocimiento</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="p-honestidad">
+    <div class="caja-palabra">
+        <div class="arriba-palabra color-esmeralda">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('p-honestidad')">🏠</button>
+            <span class="logo-grande">💎</span>
+            <h2>Honestidad</h2>
+            <span class="tipo">Sustantivo femenino</span>
+        </div>
+        <div class="cuerpo-palabra">
+            <div class="definicion"><strong>📖 Significado:</strong><br>Es decir siempre la verdad y actuar con rectitud, sin engañar a nadie.</div>
+            <div class="ejemplo"><strong>💡 Ejemplo:</strong>"Fui honesto cuando le dije a mi maestra que yo rompí el cuaderno."</div>
+            <strong style="color: var(--morado);">✨ Sinónimos:</strong>
+            <div class="sinonimos">
+                <span class="sinonimo-tag">Sinceridad</span>
+                <span class="sinonimo-tag">Verdad</span>
+                <span class="sinonimo-tag">Rectitud</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODALES DE INFORMACIÓN -->
+<div class="fondo-modal" id="i-hablar">
+    <div class="caja-info">
+        <div class="arriba-info color-cielo">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-hablar')">🏠</button>
+            <span class="logo-info">🗣️</span>
+            <h2>Hablar</h2>
+            <span class="subtitulo">Decir lo que sientes</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>💬 ¿Qué es?</strong>Es expresar con palabras lo que pensamos y sentimos.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>Cuando hablamos, los demás nos entienden y podemos resolver problemas juntos.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Le dije a mi mamá que me sentía triste y ella me abrazó."</div>
+            <div class="frase-info">✨ "Hablar con cariño abre corazones" ✨</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-escuchar">
+    <div class="caja-info">
+        <div class="arriba-info color-amarillo">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-escuchar')">🏠</button>
+            <span class="logo-info">👂</span>
+            <h2>Escuchar</h2>
+            <span class="subtitulo">Prestar atención</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>👂 ¿Qué es?</strong>Es poner atención a lo que otra persona nos dice, con respeto y sin interrumpir.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>Escuchar hace que los demás se sientan queridos y valorados.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Escuché con atención a mi amigo cuando me contó su problema."</div>
+            <div class="frase-info">💫 "Escuchar es un regalo que le das al otro" 💫</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-respetar">
+    <div class="caja-info">
+        <div class="arriba-info color-verde">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-respetar')">🏠</button>
+            <span class="logo-info">🤝</span>
+            <h2>Respetar</h2>
+            <span class="subtitulo">A los demás</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>🤝 ¿Qué es?</strong>Es tratar bien a todas las personas, sin importar cómo sean.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>El respeto hace que vivamos en paz y armonía.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Respeto a mis compañeros cuando espero mi turno para hablar."</div>
+            <div class="frase-info">🌟 "Respetar es amar las diferencias" 🌟</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-querer">
+    <div class="caja-info">
+        <div class="arriba-info color-rosa">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-querer')">🏠</button>
+            <span class="logo-info">💜</span>
+            <h2>Querer</h2>
+            <span class="subtitulo">Con el corazón</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>💜 ¿Qué es?</strong>Es sentir cariño y afecto por alguien, desearle lo mejor.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>El cariño nos hace sentir seguros y felices.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Quiero mucho a mi familia y a mis amiguitos."</div>
+            <div class="frase-info">💜 "Querer es dar sin esperar nada" 💜</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-ordenar">
+    <div class="caja-info">
+        <div class="arriba-info color-naranja">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-ordenar')">🏠</button>
+            <span class="logo-info">🧹</span>
+            <h2>Ordenar mi cuarto</h2>
+            <span class="subtitulo">Tarea de todos los días</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>🧹 ¿Qué es?</strong>Es mantener mis cosas en su lugar y limpias.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>Un cuarto ordenado me ayuda a encontrar mis cosas y a sentirme bien.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Cada mañana tiendo mi cama y guardo mi ropa."</div>
+            <div class="frase-info">✨ "Un cuarto ordenado, una mente tranquila" ✨</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-mesa">
+    <div class="caja-info">
+        <div class="arriba-info color-amarillo">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-mesa')">🏠</button>
+            <span class="logo-info">🍽️</span>
+            <h2>Poner la mesa</h2>
+            <span class="subtitulo">Ayudar en casa</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>🍽️ ¿Qué es?</strong>Es colocar los platos, vasos y cubiertos antes de comer.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>Ayudar hace que la comida en familia sea más especial.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Pongo la mesa mientras mi mamá cocina."</div>
+            <div class="frase-info">🏡 "Ayudar en casa nos une más" 🏡</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-hermanitos">
+    <div class="caja-info">
+        <div class="arriba-info color-morado">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-hermanitos')">🏠</button>
+            <span class="logo-info">👫</span>
+            <h2>Cuidar a mis hermanitos</h2>
+            <span class="subtitulo">Amor de hermanos</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>👫 ¿Qué es?</strong>Es proteger y acompañar a mis hermanos menores.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>Los hermanos son nuestros primeros amigos.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Juego con mi hermanito y le enseño cosas nuevas."</div>
+            <div class="frase-info">💜 "Los hermanos son un tesoro" 💜</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-cosas">
+    <div class="caja-info">
+        <div class="arriba-info color-turquesa">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-cosas')">🏠</button>
+            <span class="logo-info">💧</span>
+            <h2>Cuidar las cosas</h2>
+            <span class="subtitulo">De mi casa</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>💧 ¿Qué es?</strong>Es usar con cuidado los objetos de la casa para que duren más.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>Cuidar lo que tenemos es muestra de respeto.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Cierro la llave del agua para no desperdiciarla."</div>
+            <div class="frase-info">🌍 "Cuidar el hogar es cuidar el planeta" 🌍</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-obedecer">
+    <div class="caja-info">
+        <div class="arriba-info color-rosa">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-obedecer')">🏠</button>
+            <span class="logo-info">❤️</span>
+            <h2>Obedecer a mamá y papá</h2>
+            <span class="subtitulo">Con amor</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>❤️ ¿Qué es?</strong>Es hacer caso a lo que nos dicen nuestros padres porque nos quieren y nos cuidan.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>Obedecer nos protege y nos ayuda a crecer bien.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Hago mi tarea cuando mamá me lo pide."</div>
+            <div class="frase-info">💜 "Obedecer con amor, crecer con seguridad" 💜</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-regar">
+    <div class="caja-info">
+        <div class="arriba-info color-verde">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-regar')">🏠</button>
+            <span class="logo-info">🌱</span>
+            <h2>Regar las plantitas</h2>
+            <span class="subtitulo">Cuidar la naturaleza</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>🌱 ¿Qué es?</strong>Es dar agua a las plantas para que crezcan sanas y fuertes.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>Las plantas nos dan oxígeno y alegría.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Riego las macetas del patio cada mañana."</div>
+            <div class="frase-info">🌿 "Cuidar las plantas es cuidar la vida" 🌿</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-peine">
+    <div class="caja-info">
+        <div class="arriba-info color-morado">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-peine')">🏠</button>
+            <span class="logo-info">🪮</span>
+            <h2>El peine</h2>
+            <span class="subtitulo">Siempre a la mano</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>🪮 ¿Qué es?</strong>Es un objeto que usamos para acomodar nuestro cabello.</div>
+            <div class="caja-dato"><strong>🌟 Dato curioso:</strong>En la comunidad de Chinautla, los jóvenes siempre lo llevan consigo.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Siempre llevo mi peine en la mochila."</div>
+            <div class="frase-info">✨ "Verse bien empieza por cuidarse" ✨</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-peinarse">
+    <div class="caja-info">
+        <div class="arriba-info color-rosa">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-peinarse')">🏠</button>
+            <span class="logo-info">💇</span>
+            <h2>Peinarse</h2>
+            <span class="subtitulo">Para verse bien</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>💇 ¿Qué es?</strong>Es acomodar nuestro cabello con el peine o cepillo.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>Estar arreglados nos da confianza y nos hace sentir bien.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Me peino todas las mañanas antes de ir a la escuela."</div>
+            <div class="frase-info">💫 "Un buen peinado, una gran sonrisa" 💫</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-lavarse">
+    <div class="caja-info">
+        <div class="arriba-info color-turquesa">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-lavarse')">🏠</button>
+            <span class="logo-info">🧼</span>
+            <h2>Lavarse las manos</h2>
+            <span class="subtitulo">¡Muy importante!</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>🧼 ¿Qué es?</strong>Es limpiar nuestras manos con agua y jabón.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>Nos protege de gérmenes y enfermedades.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Me lavo las manos antes de comer y después del baño."</div>
+            <div class="frase-info">🧼 "Manos limpias, cuerpo sano" 🧼</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-ropa">
+    <div class="caja-info">
+        <div class="arriba-info color-verde">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-ropa')">🏠</button>
+            <span class="logo-info">👕</span>
+            <h2>Ropa limpia</h2>
+            <span class="subtitulo">Para brillar</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>👕 ¿Qué es?</strong>Es usar ropa lavada y en buen estado.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>La ropa limpia nos cuida y nos hace sentir bien.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Elijo ropa limpia cada día para ir a la escuela."</div>
+            <div class="frase-info">✨ "La limpieza es parte de la belleza" ✨</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-armando">
+    <div class="caja-info">
+        <div class="arriba-info color-cielo">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-armando')">🏠</button>
+            <span class="logo-info">👦</span>
+            <h2>Armando</h2>
+            <span class="subtitulo">Vecino 1 · Amable y divertido</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>👦 ¿Quién es?</strong>Armando es un niño simpático y educado, siempre saluda con una sonrisa.</div>
+            <div class="caja-dato"><strong>🌟 Su virtud:</strong>Es muy amable y le gusta hacer reír a sus amigos.</div>
+            <div class="caja-dato"><strong>💡 En la obrita:</strong>Armando inicia la conversación con un saludo y comparte con sus amigos.</div>
+            <div class="frase-info">💫 "La amabilidad abre todas las puertas" 💫</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-julia">
+    <div class="caja-info">
+        <div class="arriba-info color-rosa">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-julia')">🏠</button>
+            <span class="logo-info">👧</span>
+            <h2>Julia</h2>
+            <span class="subtitulo">Vecina 2 · Lista y cariñosa</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>👧 ¿Quién es?</strong>Julia es una niña inteligente y muy cariñosa con todos.</div>
+            <div class="caja-dato"><strong>🌟 Su virtud:</strong>Siempre está dispuesta a escuchar y ayudar.</div>
+            <div class="caja-dato"><strong>💡 En la obrita:</strong>Julia comparte sus dudas y compra helado para todos.</div>
+            <div class="frase-info">💜 "El cariño es el mejor idioma" 💜</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-carlos">
+    <div class="caja-info">
+        <div class="arriba-info color-naranja">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-carlos')">🏠</button>
+            <span class="logo-info">🧒</span>
+            <h2>Carlos</h2>
+            <span class="subtitulo">Visitante de otra cuadra · Juguetón</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>🧒 ¿Quién es?</strong>Carlos es un niño lleno de energía, le encanta jugar y hacer nuevos amigos.</div>
+            <div class="caja-dato"><strong>🌟 Su virtud:</strong>Siempre defiende a sus amigos y los cuida.</div>
+            <div class="caja-dato"><strong>💡 En la obrita:</strong>Carlos es el visitante de otra cuadra que se une a la plática.</div>
+            <div class="frase-info">⚽ "Jugar juntos es más divertido" ⚽</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-estudiar">
+    <div class="caja-info">
+        <div class="arriba-info color-morado">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-estudiar')">🏠</button>
+            <span class="logo-info">📖</span>
+            <h2>Estudiar</h2>
+            <span class="subtitulo">Aprender cada día</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>📖 ¿Qué es?</strong>Es dedicar tiempo a aprender cosas nuevas en la escuela y en casa.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>Estudiar nos ayuda a cumplir nuestros sueños.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Estudio todos los días para ser un buen profesional."</div>
+            <div class="frase-info">✨ "Estudiar es sembrar el futuro" ✨</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-escuchar2">
+    <div class="caja-info">
+        <div class="arriba-info color-amarillo">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-escuchar2')">🏠</button>
+            <span class="logo-info">👂</span>
+            <h2>Escuchar a mamá y papá</h2>
+            <span class="subtitulo">Con respeto</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>👂 ¿Qué es?</strong>Es prestar atención a los consejos de nuestros padres.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>Ellos quieren lo mejor para nosotros.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Escucho con atención cuando mi papá me aconseja."</div>
+            <div class="frase-info">💜 "Escuchar a los padres es sabio" 💜</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-hablar2">
+    <div class="caja-info">
+        <div class="arriba-info color-cielo">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-hablar2')">🏠</button>
+            <span class="logo-info">🗣️</span>
+            <h2>Hablar con respeto</h2>
+            <span class="subtitulo">Buenas palabras</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>🗣️ ¿Qué es?</strong>Es usar palabras amables cuando nos comunicamos.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>Las palabras bonitas construyen amistades.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Hablo con respeto a mis compañeros y maestros."</div>
+            <div class="frase-info">💫 "Palabras bonitas, corazón contento" 💫</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-orgullo">
+    <div class="caja-info">
+        <div class="arriba-info color-verde">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-orgullo')">🏠</button>
+            <span class="logo-info">🌍</span>
+            <h2>Orgullo de mi cultura</h2>
+            <span class="subtitulo">Mis raíces</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>🌍 ¿Qué es?</strong>Es sentirse feliz de pertenecer a nuestra comunidad y tradiciones.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>Nuestra cultura nos da identidad.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Me siento orgulloso de hablar mi lengua materna (poqoman)."</div>
+            <div class="frase-info">🌈 "Nuestras raíces nos hacen únicos" 🌈</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-amigos">
+    <div class="caja-info">
+        <div class="arriba-info color-naranja">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-amigos')">🏠</button>
+            <span class="logo-info">🤝</span>
+            <h2>Amigos que hacen bien</h2>
+            <span class="subtitulo">Los mejores</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>🤝 ¿Qué es?</strong>Son personas que nos acompañan y nos hacen sentir bien.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>Los buenos amigos nos ayudan a crecer.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Mis amigos me apoyan cuando estoy triste."</div>
+            <div class="frase-info">💜 "Un buen amigo es un tesoro" 💜</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-amable">
+    <div class="caja-info">
+        <div class="arriba-info color-rosa">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-amable')">🏠</button>
+            <span class="logo-info">💜</span>
+            <h2>Amable y bondadoso</h2>
+            <span class="subtitulo">Buen corazón</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>💜 ¿Qué es?</strong>Es tratar con cariño y bondad a todas las personas.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>La amabilidad hace un mundo mejor.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Ayudo a quien lo necesita sin esperar nada."</div>
+            <div class="frase-info">✨ "Sé amable, todos estamos luchando" ✨</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-comunicacion">
+    <div class="caja-info">
+        <div class="arriba-info color-cielo">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-comunicacion')">🏠</button>
+            <span class="logo-info">💬</span>
+            <h2>Comunicación</h2>
+            <span class="subtitulo">Hablar y escuchar</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>💬 ¿Qué es?</strong>Es compartir ideas y sentimientos con otras personas.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>Sin comunicación no nos entenderíamos.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"La comunicación con mi familia es muy buena."</div>
+            <div class="frase-info">💫 "Comunicar es conectar corazones" 💫</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-empatia2">
+    <div class="caja-info">
+        <div class="arriba-info color-morado">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-empatia2')">🏠</button>
+            <span class="logo-info">🤗</span>
+            <h2>Empatía</h2>
+            <span class="subtitulo">Entender a otros</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>🤗 ¿Qué es?</strong>Es ponerse en el lugar del otro y entender sus sentimientos.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>La empatía crea lazos fuertes.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Tengo empatía cuando ayudo a un compañero triste."</div>
+            <div class="frase-info">💜 "Sentir con el otro nos hace humanos" 💜</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-respeto2">
+    <div class="caja-info">
+        <div class="arriba-info color-verde">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-respeto2')">🏠</button>
+            <span class="logo-info">⚖️</span>
+            <h2>Respeto a las diferencias</h2>
+            <span class="subtitulo">Todos somos únicos</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>⚖️ ¿Qué es?</strong>Es aceptar que cada persona es diferente y valiosa.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>El respeto construye paz.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Respeto a quien piensa distinto a mí."</div>
+            <div class="frase-info">🌈 "Diferentes pero iguales en valor" 🌈</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-colaboracion">
+    <div class="caja-info">
+        <div class="arriba-info color-naranja">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-colaboracion')">🏠</button>
+            <span class="logo-info">🤝</span>
+            <h2>Colaboración</h2>
+            <span class="subtitulo">Trabajar juntos</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>🤝 ¿Qué es?</strong>Es trabajar en equipo para lograr algo.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>Juntos hacemos más y mejor.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Colaboro con mis compañeros en los proyectos."</div>
+            <div class="frase-info">✨ "Solos vamos rápido, juntos llegamos lejos" ✨</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-amabilidad">
+    <div class="caja-info">
+        <div class="arriba-info color-amarillo">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-amabilidad')">🏠</button>
+            <span class="logo-info">😊</span>
+            <h2>Amabilidad</h2>
+            <span class="subtitulo">Ser buenos</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>😊 ¿Qué es?</strong>Es tratar a los demás con cariño y cortesía.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>La amabilidad alegra el corazón.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Doy los buenos días con una sonrisa."</div>
+            <div class="frase-info">💫 "Una sonrisa cambia el día" 💫</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-celebrar">
+    <div class="caja-info">
+        <div class="arriba-info color-rosa">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-celebrar')">🏠</button>
+            <span class="logo-info">🎉</span>
+            <h2>Celebrar juntos</h2>
+            <span class="subtitulo">Con todos</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>🎉 ¿Qué es?</strong>Es compartir momentos alegres con los demás.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>Las celebraciones unen a la comunidad.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Celebro las fiestas de mi pueblo con mi familia."</div>
+            <div class="frase-info">🎊 "Celebrar es agradecer la vida" 🎊</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-comunidad">
+    <div class="caja-info">
+        <div class="arriba-info color-turquesa">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-comunidad')">🏠</button>
+            <span class="logo-info">🌍</span>
+            <h2>Comunidad</h2>
+            <span class="subtitulo">Todos juntos</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>🌍 ¿Qué es?</strong>Es el grupo de personas que viven en un mismo lugar y comparten cosas.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>La comunidad nos da apoyo y pertenencia.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Ayudo a mi comunidad cuando cuido el parque."</div>
+            <div class="frase-info">🌈 "Juntos somos más fuertes" 🌈</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-amor2">
+    <div class="caja-info">
+        <div class="arriba-info color-rosa">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-amor2')">🏠</button>
+            <span class="logo-info">💜</span>
+            <h2>Amor</h2>
+            <span class="subtitulo">El sentimiento más bonito</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>💜 ¿Qué es?</strong>Es el cariño profundo que sentimos por alguien.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>El amor mueve el mundo.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"El amor de mi familia me hace feliz."</div>
+            <div class="frase-info">💜 "Amar es el arte más bonito" 💜</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-respeto3">
+    <div class="caja-info">
+        <div class="arriba-info color-verde">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-respeto3')">🏠</button>
+            <span class="logo-info">🌟</span>
+            <h2>Respeto</h2>
+            <span class="subtitulo">Base de la convivencia</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>🌟 ¿Qué es?</strong>Es valorar a cada persona como merece.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>Sin respeto no hay buena convivencia.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Respeto a mis mayores y a mis compañeros."</div>
+            <div class="frase-info">✨ "Respeto gana respeto" ✨</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-amistad">
+    <div class="caja-info">
+        <div class="arriba-info color-naranja">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-amistad')">🏠</button>
+            <span class="logo-info">🤝</span>
+            <h2>Amistad</h2>
+            <span class="subtitulo">Un tesoro</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>🤝 ¿Qué es?</strong>Es el cariño y la confianza entre amigos.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>Los amigos alegran la vida.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"Mi amistad con mis compañeros es muy valiosa."</div>
+            <div class="frase-info">💜 "Quien tiene un amigo, tiene un tesoro" 💜</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-bondad">
+    <div class="caja-info">
+        <div class="arriba-info color-amarillo">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-bondad')">🏠</button>
+            <span class="logo-info">🌟</span>
+            <h2>Bondad</h2>
+            <span class="subtitulo">Ser buena persona</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>🌟 ¿Qué es?</strong>Es la cualidad de hacer el bien a los demás.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>La bondad transforma el mundo.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"La bondad de mi abuela me llena de amor."</div>
+            <div class="frase-info">💜 "La bondad es contagiosa" 💜</div>
+        </div>
+    </div>
+</div>
+
+<div class="fondo-modal" id="i-convivencia">
+    <div class="caja-info">
+        <div class="arriba-info color-morado">
+            <button class="cerrar-palabra" onclick="cerrarPalabra('i-convivencia')">🏠</button>
+            <span class="logo-info">🌈</span>
+            <h2>Convivencia</h2>
+            <span class="subtitulo">Vivir en armonía</span>
+        </div>
+        <div class="cuerpo-info">
+            <div class="caja-dato"><strong>🌈 ¿Qué es?</strong>Es compartir con otros en paz y respeto.</div>
+            <div class="caja-dato"><strong>🌟 ¿Por qué es importante?</strong>Nos permite vivir felices juntos.</div>
+            <div class="caja-dato"><strong>💡 Ejemplo:</strong>"La buena convivencia en mi salón es genial."</div>
+            <div class="frase-info">✨ "Convivir es aprender del otro" ✨</div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL DE EJERCICIOS (HOJAS DE TRABAJO) -->
+<div class="fondo-modal" id="modal-ejercicios">
+    <div class="caja-modal">
+        <div class="arriba-modal" style="background: linear-gradient(90deg, #00B894, #55EFC4);">
+            <h2><span class="logo-modal">📝</span> Hojas de Trabajo</h2>
+            <button class="cerrar" onclick="cerrar('modal-ejercicios')">🏠</button>
+        </div>
+        <div class="cuerpo-modal" style="display:flex; flex-direction:column; padding: 15px;">
+            <div class="ejercicio-nav">
+                <button class="btn-nav" id="btn-hoja-anterior" onclick="hojaAnterior()">⬅️ Anterior</button>
+                <div class="titulo-hoja" id="titulo-hoja-actual">Hoja 1 de 10</div>
+                <button class="btn-nav" id="btn-hoja-siguiente" onclick="hojaSiguiente()">Siguiente ➡️</button>
+            </div>
+            <h2 id="subtitulo-hoja" style="text-align:center; color:#00B894; margin-bottom:15px; font-size: 1.3rem;">Hoja 1</h2>
+            <div class="ejercicio-contenido" id="ejercicio-contenido"></div>
+            <div style="display:flex; gap:10px; margin-top:10px; padding-top:10px; border-top: 2px dashed #ff6b81; flex-wrap: wrap;">
+                <button onclick="imprimirHojaActual()" style="flex:1; min-width:180px; background:#ef4444; color:white; padding:14px; border-radius:20px; font-size:1rem; font-weight:700; border:none; cursor:pointer;">🖨️ Imprimir esta hoja</button>
+                <button onclick="imprimirTodasLasHojas()" id="btn-imprimir-todas" style="flex:1; min-width:180px; background:linear-gradient(135deg,#7c3aed,#5b21b6); color:white; padding:14px; border-radius:20px; font-size:1rem; font-weight:700; border:none; cursor:pointer; display:none;">🖨️ Imprimir TODAS las hojas</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="pdf-loading" id="pdfLoading">
+    <div class="spinner"></div>
+    <div class="texto-carga">📚 Generando tus hojas de trabajo...</div>
+</div>
+
+<footer class="pie">
+    <p>🌸 Para los niños y niñas brillantes 💜</p>
+    <div class="frase-motivacional" style="margin-top: 15px;">
+        🌟 "Vive con amor, ríe con el corazón y comparte con todos." 🌟
+    </div>
+    <div class="icono-gigante-deco">💖🌟</div>
+</footer>
+
+<script>
+// 🎵 Música
+let sonando = false;
+const audio = document.getElementById('cancion');
+const btnMusica = document.getElementById('btnMusica');
+
+function musica() {
+    if (sonando) {
+        audio.pause();
+        btnMusica.textContent = '🔇';
+    } else {
+        audio.play().catch(() => alert('Haz clic otra vez para escuchar la música 🎵'));
+        btnMusica.textContent = '🔊';
+    }
+    sonando = !sonando;
+}
+
+// 🪟 Abrir/cerrar modales principales
+function abrir(id) {
+    document.getElementById(id).classList.add('activo');
+    document.body.style.overflow = 'hidden';
+    if (id === 'm6') {
+        document.querySelectorAll('.paso').forEach(p => p.classList.remove('activo'));
+        document.getElementById('p1').classList.add('activo');
+        document.getElementById('final').style.display = 'none';
+        document.querySelectorAll('.opcion').forEach(b => {
+            b.classList.remove('correcta', 'incorrecta');
+            b.style.pointerEvents = 'auto';
+        });
+    }
+}
+
+function cerrar(id) {
+    document.getElementById(id).classList.remove('activo');
+    document.body.style.overflow = 'auto';
+}
+
+function abrirPalabra(id) { document.getElementById(id).classList.add('activo'); }
+function abrirInfo(id) { document.getElementById(id).classList.add('activo'); }
+function cerrarPalabra(id) { document.getElementById(id).classList.remove('activo'); }
+
+document.querySelectorAll('.fondo-modal').forEach(fondo => {
+    fondo.addEventListener('click', e => {
+        if (e.target === fondo) {
+            fondo.classList.remove('activo');
+            const abiertos = document.querySelectorAll('.fondo-modal.activo');
+            if (abiertos.length === 0) {
+                document.body.style.overflow = 'auto';
+            }
+        }
+    });
+});
+
+function responder(boton, esCorrecta) {
+    boton.parentElement.querySelectorAll('.opcion').forEach(op => {
+        op.classList.remove('correcta', 'incorrecta');
+        op.style.pointerEvents = 'auto';
+    });
+    boton.classList.add(esCorrecta ? 'correcta' : 'incorrecta');
+    boton.parentElement.querySelectorAll('.opcion').forEach(op => {
+        op.style.pointerEvents = 'none';
+    });
+}
+
+function siguiente(num) {
+    document.querySelectorAll('.paso').forEach(p => p.classList.remove('activo'));
+    if (num === 0) {
+        document.getElementById('final').style.display = 'block';
+    } else {
+        document.getElementById('p' + num).classList.add('activo');
+    }
+}
+
+// ==================== SISTEMA DE HOJAS DE TRABAJO ====================
+const CONFIG_EJERCICIOS = {
+    titulo: "Vida Social y Convivencia",
+    subtitulo: "Aprendiendo a Vivir Juntos",
+    materia: "Formación Ciudadana",
+    colorPrimario: [255, 107, 129],
+    colorSecundario: [46, 213, 115],
+    nombreArchivo: "Ejercicios_Vida_Social",
+    hojas: [
+        { titulo: "Hoja 1: Sopa de Letras", tipo: "sopa", instrucciones: "Encuentra las palabras relacionadas con la convivencia.", contenido: { palabras: ["RESPETO","AMISTAD","AMOR","EMPATIA","TOLERANCIA","SOLIDARIDAD","FAMILIA","HONESTIDAD","GRATITUD","CONVIVENCIA"], tamano: 14 } },
+        { titulo: "Hoja 2: Completar Oraciones", tipo: "completar", instrucciones: "Completa las oraciones con las palabras del recuadro.", contenido: { banco: ["respeto","amistad","empatia","honestidad","familia"], oraciones: ["El ___________ es tratar bien a los demás.","La ___________ es un tesoro muy valioso.","La ___________ es entender a los demás.","La ___________ es decir siempre la verdad.","La ___________ es nuestro primer hogar."] } },
+        { titulo: "Hoja 3: Relacionar Columnas", tipo: "relacionar", instrucciones: "Une cada valor con su descripción.", contenido: { columnaA: ["Respeto","Amistad","Empatía","Honestidad","Solidaridad"], columnaB: ["Ayudar al otro","Valorar a los demás","Confianza entre amigos","Decir la verdad","Entender sentimientos"] } },
+        { titulo: "Hoja 4: Verdadero o Falso", tipo: "verdadero_falso", instrucciones: "Escribe V o F según corresponda.", contenido: { items: ["El respeto es importante. ( )","Los amigos se pelean siempre. ( )","La empatía nos ayuda a entender. ( )","La honestidad es decir mentiras. ( )","La familia nos cuida. ( )","La solidaridad es ayudar. ( )","La tolerancia acepta diferencias. ( )","Solo mamá debe ayudar. ( )","Debemos obedecer a nuestros padres. ( )","El amor es un sentimiento bonito. ( )"] } },
+        { titulo: "Hoja 5: Preguntas de Comprensión", tipo: "preguntas", instrucciones: "Responde las siguientes preguntas.", contenido: { preguntas: ["¿Qué es la convivencia?","¿Por qué es importante el respeto?","¿Cómo demuestras amor a tu familia?","¿Qué hace un buen amigo?","¿Por qué debemos cuidar nuestra cultura?"] } },
+        { titulo: "Hoja 6: Clasificar Valores", tipo: "clasificar", instrucciones: "Clasifica cada valor según la categoría.", contenido: { categorias: ["En Familia","Con Amigos","En la Escuela"], palabras: ["Amor","Compartir","Estudiar","Respeto","Jugar","Ayudar","Obedecer","Escuchar","Tolerancia","Colaborar"] } },
+        { titulo: "Hoja 7: Escribir Oraciones", tipo: "escribir", instrucciones: "Escribe una oración con cada palabra.", contenido: { palabras: ["Respeto","Amistad","Empatía","Honestidad","Familia","Gratitud","Solidaridad","Tolerancia","Convivencia","Amor"] } },
+        { titulo: "Hoja 8: Crucigrama de Valores", tipo: "crucigrama", instrucciones: "Completa el crucigrama con las pistas.", contenido: { palabras: [{ palabra: "AMOR", pista: "Sentimiento bonito" },{ palabra: "RESPETO", pista: "Valorar a los demás" },{ palabra: "AMISTAD", pista: "Confianza entre amigos" },{ palabra: "FAMILIA", pista: "Nuestro primer hogar" },{ palabra: "EMPATIA", pista: "Entender sentimientos" }] } },
+        { titulo: "Hoja 9: Colorear Valores", tipo: "colorear", instrucciones: "Colorea cada dibujo y escribe su significado.", contenido: { simbolos: [{ emoji: "❤️", nombre: "Amor" },{ emoji: "🤝", nombre: "Respeto" },{ emoji: "🤗", nombre: "Empatía" },{ emoji: "👨‍👩‍👧", nombre: "Familia" },{ emoji: "🙏", nombre: "Gratitud" },{ emoji: "🌈", nombre: "Convivencia" }] } },
+        { titulo: "Hoja 10: Autoevaluación", tipo: "autoevaluacion", instrucciones: "Marca los aprendizajes que lograste.", contenido: { items: ["Entiendo qué es la convivencia.","Practico el respeto con los demás.","Soy un buen amigo.","Ayudo a mi familia.","Tengo empatía con otros.","Digo siempre la verdad.","Acepto las diferencias.","Soy agradecido con los demás.","Cuido a mi comunidad.","Me siento orgulloso de mi cultura."] } }
+    ]
+};
+
+let hojaActual = 0;
+
+function abrirEjercicios() {
+    hojaActual = 0;
+    renderHojaActual();
+    document.getElementById('modal-ejercicios').classList.add('activo');
+    document.body.style.overflow = 'hidden';
+}
+
+function renderHojaActual() {
+    const hoja = CONFIG_EJERCICIOS.hojas[hojaActual];
+    document.getElementById('titulo-hoja-actual').innerText = `Hoja ${hojaActual + 1} de ${CONFIG_EJERCICIOS.hojas.length}`;
+    document.getElementById('subtitulo-hoja').innerText = hoja.titulo;
+    document.getElementById('btn-hoja-anterior').disabled = hojaActual === 0;
+    document.getElementById('btn-hoja-siguiente').disabled = hojaActual === CONFIG_EJERCICIOS.hojas.length - 1;
+    const btnTodas = document.getElementById('btn-imprimir-todas');
+    if (hojaActual === CONFIG_EJERCICIOS.hojas.length - 1) btnTodas.style.display = 'block'; else btnTodas.style.display = 'none';
+    const cont = document.getElementById('ejercicio-contenido');
+    let html = `<div style="background:#fef3c7; padding:12px 18px; border-radius:12px; margin-bottom:15px; border-left:5px solid #f59e0b;"><strong>📋 Instrucciones:</strong> ${hoja.instrucciones}</div>`;
+    switch (hoja.tipo) {
+        case 'sopa': html += renderSopaInteractiva(hoja.contenido); break;
+        case 'completar': html += renderCompletarInteractivo(hoja.contenido); break;
+        case 'relacionar': html += renderRelacionarInteractivo(hoja.contenido); break;
+        case 'verdadero_falso': html += renderVFInteractivo(hoja.contenido); break;
+        case 'crucigrama': html += renderCrucigramaInteractivo(hoja.contenido); break;
+        case 'colorear': html += renderColorearInteractivo(hoja.contenido); break;
+        case 'preguntas': html += renderPreguntasInteractivo(hoja.contenido); break;
+        case 'clasificar': html += renderClasificarInteractivo(hoja.contenido); break;
+        case 'escribir': html += renderEscribirInteractivo(hoja.contenido); break;
+        case 'autoevaluacion': html += renderAutoInteractivo(hoja.contenido); break;
+    }
+    cont.innerHTML = html; cont.scrollTop = 0;
+}
+
+function hojaAnterior() { if (hojaActual > 0) { hojaActual--; renderHojaActual(); } }
+function hojaSiguiente() { if (hojaActual < CONFIG_EJERCICIOS.hojas.length - 1) { hojaActual++; renderHojaActual(); } }
+
+function renderSopaInteractiva(cont) {
+    const tamano = cont.tamano;
+    const grid = Array(tamano).fill(null).map(() => Array(tamano).fill(''));
+    const dirs = [{ dx: 1, dy: 0 }, { dx: 0, dy: 1 }, { dx: 1, dy: 1 }, { dx: -1, dy: 1 }];
+    cont.palabras.forEach(palabra => {
+        let ok = false, int = 0;
+        while (!ok && int < 150) {
+            const d = dirs[Math.floor(Math.random() * dirs.length)];
+            const f = Math.floor(Math.random() * tamano);
+            const c = Math.floor(Math.random() * tamano);
+            let puede = true;
+            for (let i = 0; i < palabra.length; i++) {
+                const ff = f + i * d.dy, cc = c + i * d.dx;
+                if (ff < 0 || ff >= tamano || cc < 0 || cc >= tamano) { puede = false; break; }
+                if (grid[ff][cc] !== '' && grid[ff][cc] !== palabra[i]) { puede = false; break; }
+            }
+            if (puede) { for (let i = 0; i < palabra.length; i++) grid[f + i * d.dy][c + i * d.dx] = palabra[i]; ok = true; }
+            int++;
+        }
+    });
+    const letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    for (let f = 0; f < tamano; f++) for (let c = 0; c < tamano; c++) if (grid[f][c] === '') grid[f][c] = letras[Math.floor(Math.random() * letras.length)];
+    let html = '<div style="text-align:center;"><div class="ejercicio-sopa" style="grid-template-columns: repeat(' + tamano + ', 34px); display:inline-grid;">';
+    for (let f = 0; f < tamano; f++) for (let c = 0; c < tamano; c++) html += `<div class="celda" onclick="this.classList.toggle('seleccionada')">${grid[f][c]}</div>`;
+    html += '</div></div>';
+    html += '<div style="background:#fef3c7; padding:12px; border-radius:12px; margin-top:15px;"><strong>🔍 Palabras a buscar:</strong> ' + cont.palabras.join(' • ') + '</div>';
+    return html;
+}
+
+function renderCompletarInteractivo(cont) {
+    let html = '<div class="ejercicio-completar"><div class="banco">';
+    cont.banco.forEach((p, i) => html += `<span onclick="usarPalabra(this)" id="palabra-${i}">${p}</span>`);
+    html += '</div>';
+    cont.oraciones.forEach((o, i) => {
+        let oracionHTML = o.replace(/___________/g, `<span class="hueco" onclick="colocarPalabra(this)" id="hueco-${i}">___________</span>`);
+        html += `<div class="oracion"><strong>${i + 1}.</strong> ${oracionHTML}</div>`;
+    });
+    html += '</div>'; return html;
+}
+let palabraSeleccionada = null;
+function usarPalabra(el) { if (el.classList.contains('usada')) return; document.querySelectorAll('.banco span').forEach(p => p.style.transform = 'scale(1)'); el.style.transform = 'scale(1.1)'; palabraSeleccionada = el; }
+function colocarPalabra(el) { if (!palabraSeleccionada) return; el.textContent = palabraSeleccionada.textContent; el.classList.add('lleno'); palabraSeleccionada.classList.add('usada'); palabraSeleccionada = null; }
+
+function renderRelacionarInteractivo(cont) {
+    let html = '<div class="ejercicio-relacionar"><div class="columna">';
+    cont.columnaA.forEach((item, i) => html += `<div class="item" onclick="seleccionarItem(this)">${i + 1}. ${item}</div>`);
+    html += '</div><div class="columna">';
+    const colB = [...cont.columnaB].sort(() => Math.random() - 0.5);
+    colB.forEach((item, i) => html += `<div class="item" onclick="seleccionarItem(this)">${String.fromCharCode(65 + i)}. ${item}</div>`);
+    html += '</div></div>'; return html;
+}
+let itemSeleccionado = null;
+function seleccionarItem(el) {
+    if (!itemSeleccionado) { itemSeleccionado = el; el.classList.add('seleccionado'); }
+    else { if (itemSeleccionado === el) { el.classList.remove('seleccionado'); itemSeleccionado = null; return; } itemSeleccionado.classList.remove('seleccionado'); itemSeleccionado.classList.add('conectado'); el.classList.add('conectado'); itemSeleccionado = null; }
+}
+
+function renderVFInteractivo(cont) {
+    let html = '<div class="ejercicio-vf">';
+    cont.items.forEach((item, i) => { html += `<div class="item"><span><strong>${i + 1}.</strong> ${item.replace('( )', '')}</span><div class="botones"><button class="btn-vf v" onclick="marcarVF(this)">V</button><button class="btn-vf f" onclick="marcarVF(this)">F</button></div></div>`; });
+    html += '</div>'; return html;
+}
+function marcarVF(btn) { btn.parentElement.querySelectorAll('.btn-vf').forEach(b => b.classList.remove('seleccionado')); btn.classList.add('seleccionado'); }
+
+function renderCrucigramaInteractivo(cont) {
+    let html = '<div class="ejercicio-crucigrama">';
+    cont.palabras.forEach((item, i) => {
+        html += `<div class="pista-row"><div class="num">${i + 1}</div><div class="pista">${item.pista}</div><div class="casillas">`;
+        for (let c = 0; c < item.palabra.length; c++) html += `<input type="text" maxlength="1" class="casilla" oninput="saltarSiguiente(this)">`;
+        html += `</div></div>`;
+    });
+    html += '</div>'; return html;
+}
+function saltarSiguiente(input) { if (input.value.length === 1) { const next = input.nextElementSibling; if (next) next.focus(); } }
+
+function renderColorearInteractivo(cont) {
+    let html = '<div class="ejercicio-colorear">';
+    cont.simbolos.forEach((s, i) => {
+        html += `<div class="simbolo"><div class="emoji">${s.emoji}</div><input type="text" placeholder="Escribe aquí..."></div>`;
+    });
+    html += '</div>'; return html;
+}
+
+function renderPreguntasInteractivo(cont) {
+    let html = '<div class="ejercicio-preguntas">';
+    cont.preguntas.forEach((p, i) => { html += `<div class="pregunta"><p><strong>${i + 1}.</strong> ${p}</p><textarea placeholder="Escribe tu respuesta aquí..."></textarea></div>`; });
+    html += '</div>'; return html;
+}
+
+function renderClasificarInteractivo(cont) {
+    let html = '<div class="palabras-suelta">';
+    cont.palabras.forEach(p => html += `<span class="palabra-chip" onclick="seleccionarParaClasificar(this)">${p}</span>`);
+    html += '</div>';
+    html += '<p style="text-align:center; color:#c0392b; font-weight:700; margin-bottom:10px;">Selecciona una palabra y luego haz clic en su categoría.</p>';
+    html += '<div class="ejercicio-clasificar"><div class="categorias">';
+    cont.categorias.forEach((cat, i) => { html += `<div class="categoria" onclick="colocarEnCategoria(${i})"><h5>${cat}</h5><div class="zona" id="zona-cat-${i}"></div></div>`; });
+    html += '</div></div>'; return html;
+}
+let palabraParaClasificar = null;
+function seleccionarParaClasificar(el) { if (el.classList.contains('usada')) return; if (palabraParaClasificar) palabraParaClasificar.style.borderColor = '#fbbf24'; palabraParaClasificar = el; el.style.borderColor = '#dc2626'; }
+function colocarEnCategoria(idx) { if (!palabraParaClasificar) return; const chip = palabraParaClasificar; chip.style.background = '#dcfce7'; chip.style.borderColor = '#16a34a'; chip.classList.add('usada'); document.getElementById(`zona-cat-${idx}`).appendChild(chip); palabraParaClasificar = null; }
+
+function renderEscribirInteractivo(cont) {
+    let html = '<div class="ejercicio-escribir">';
+    cont.palabras.forEach((p, i) => { html += `<div class="palabra-bloque"><h5>${i + 1}. ${p}</h5><textarea placeholder="Escribe tu oración aquí..."></textarea></div>`; });
+    html += '</div>'; return html;
+}
+
+function renderAutoInteractivo(cont) {
+    let html = '<div class="ejercicio-autoevaluacion">';
+    cont.items.forEach(item => { html += `<label class="item"><input type="checkbox"><span>${item}</span></label>`; });
+    html += '</div>'; return html;
+}
+
+// ========== GENERADOR DE PDF ==========
+async function imprimirHojaActual() {
+    const loading = document.getElementById('pdfLoading');
+    loading.classList.add('activo');
+    try {
+        const hoja = CONFIG_EJERCICIOS.hojas[hojaActual];
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'letter' });
+        const config = CONFIG_EJERCICIOS;
+        const anchoPag = doc.internal.pageSize.getWidth();
+        const altoPag = doc.internal.pageSize.getHeight();
+        const margen = 15;
+        dibujarEncabezado(doc, config, hoja.titulo, anchoPag, hojaActual + 1);
+        let y = 48;
+        doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.setTextColor(60, 60, 60);
+        doc.text('Nombre: _________________________________', margen, y);
+        doc.text('Fecha: _______________', anchoPag - margen - 45, y); y += 8;
+        doc.text('Grado y Seccion: ______________________', margen, y);
+        doc.text('Punteo: _______ / 10', anchoPag - margen - 40, y); y += 10;
+        doc.setDrawColor(config.colorPrimario[0], config.colorPrimario[1], config.colorPrimario[2]);
+        doc.setLineWidth(0.8); doc.line(margen, y, anchoPag - margen, y); y += 8;
+        doc.setFontSize(11); doc.setFont('helvetica', 'bold');
+        doc.setTextColor(config.colorPrimario[0], config.colorPrimario[1], config.colorPrimario[2]);
+        doc.text('Instrucciones:', margen, y); y += 6;
+        doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40); doc.setFontSize(10);
+        const instr = doc.splitTextToSize(hoja.instrucciones, anchoPag - margen * 2);
+        doc.text(instr, margen, y); y += instr.length * 5 + 8;
+        dibujarPorTipo(doc, hoja, margen, y, anchoPag, config);
+        dibujarPiePagina(doc, config, anchoPag, altoPag, hojaActual + 1);
+        doc.save(`Hoja_${hojaActual + 1}_${config.nombreArchivo}.pdf`);
+        loading.classList.remove('activo');
+    } catch (error) { console.error(error); alert('Error al generar PDF.'); loading.classList.remove('activo'); }
+}
+
+async function imprimirTodasLasHojas() {
+    const loading = document.getElementById('pdfLoading');
+    loading.classList.add('activo');
+    try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'letter' });
+        const config = CONFIG_EJERCICIOS;
+        const anchoPag = doc.internal.pageSize.getWidth();
+        const altoPag = doc.internal.pageSize.getHeight();
+        const margen = 15;
+        dibujarPortada(doc, config, anchoPag, altoPag);
+        for (let i = 0; i < config.hojas.length; i++) {
+            doc.addPage();
+            const hoja = config.hojas[i];
+            dibujarEncabezado(doc, config, hoja.titulo, anchoPag, i + 1);
+            let y = 48;
+            doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.setTextColor(60, 60, 60);
+            doc.text('Nombre: _________________________________', margen, y);
+            doc.text('Fecha: _______________', anchoPag - margen - 45, y); y += 8;
+            doc.text('Grado y Seccion: ______________________', margen, y);
+            doc.text('Punteo: _______ / 10', anchoPag - margen - 40, y); y += 10;
+            doc.setDrawColor(config.colorPrimario[0], config.colorPrimario[1], config.colorPrimario[2]);
+            doc.setLineWidth(0.8); doc.line(margen, y, anchoPag - margen, y); y += 8;
+            doc.setFontSize(11); doc.setFont('helvetica', 'bold');
+            doc.setTextColor(config.colorPrimario[0], config.colorPrimario[1], config.colorPrimario[2]);
+            doc.text('Instrucciones:', margen, y); y += 6;
+            doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40); doc.setFontSize(10);
+            const instr = doc.splitTextToSize(hoja.instrucciones, anchoPag - margen * 2);
+            doc.text(instr, margen, y); y += instr.length * 5 + 8;
+            dibujarPorTipo(doc, hoja, margen, y, anchoPag, config);
+            dibujarPiePagina(doc, config, anchoPag, altoPag, i + 1);
+        }
+        doc.save(config.nombreArchivo + '_COMPLETO.pdf');
+        loading.classList.remove('activo');
+    } catch (error) { console.error(error); alert('Error al generar PDF.'); loading.classList.remove('activo'); }
+}
+
+function dibujarPorTipo(doc, hoja, margen, y, anchoPag, config) {
+    switch (hoja.tipo) {
+        case 'sopa': dibujarSopaLetras(doc, hoja.contenido, margen, y, anchoPag, config); break;
+        case 'completar': dibujarCompletar(doc, hoja.contenido, margen, y, anchoPag, config); break;
+        case 'relacionar': dibujarRelacionar(doc, hoja.contenido, margen, y, anchoPag, config); break;
+        case 'verdadero_falso': dibujarVerdaderoFalso(doc, hoja.contenido, margen, y, anchoPag, config); break;
+        case 'crucigrama': dibujarCrucigrama(doc, hoja.contenido, margen, y, anchoPag, config); break;
+        case 'colorear': dibujarColorear(doc, hoja.contenido, margen, y, anchoPag, config); break;
+        case 'preguntas': dibujarPreguntas(doc, hoja.contenido, margen, y, anchoPag, config); break;
+        case 'clasificar': dibujarClasificar(doc, hoja.contenido, margen, y, anchoPag, config); break;
+        case 'escribir': dibujarEscribir(doc, hoja.contenido, margen, y, anchoPag, config); break;
+        case 'autoevaluacion': dibujarAutoevaluacion(doc, hoja.contenido, margen, y, anchoPag, config); break;
+    }
+}
+
+function dibujarPortada(doc, config, anchoPag, altoPag) {
+    const [r, g, b] = config.colorPrimario;
+    const [r2, g2, b2] = config.colorSecundario;
+    doc.setFillColor(250, 248, 245); doc.rect(0, 0, anchoPag, altoPag, 'F');
+    doc.setFillColor(r2, g2, b2, 0.3); doc.circle(30, 30, 20, 'F'); doc.circle(anchoPag - 25, altoPag - 25, 25, 'F');
+    doc.setFillColor(255, 255, 255); doc.roundedRect(15, 60, anchoPag - 30, altoPag - 140, 8, 8, 'F');
+    doc.setDrawColor(r, g, b); doc.setLineWidth(2); doc.roundedRect(15, 60, anchoPag - 30, altoPag - 140, 8, 8, 'S');
+    doc.setFontSize(60); doc.text('🌈', anchoPag / 2, 110, { align: 'center' });
+    doc.setFontSize(24); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+    const tit = doc.splitTextToSize(config.titulo, anchoPag - 50);
+    doc.text(tit, anchoPag / 2, 145, { align: 'center' });
+    doc.setFontSize(14); doc.setFont('helvetica', 'normal'); doc.setTextColor(80, 80, 80);
+    doc.text(config.subtitulo, anchoPag / 2, 170, { align: 'center' });
+    doc.setFillColor(250, 245, 235); doc.roundedRect(35, 190, anchoPag - 70, 50, 6, 6, 'F');
+    doc.setFontSize(12); doc.setTextColor(60, 60, 60); doc.setFont('helvetica', 'bold');
+    doc.text('CONTENIDO:', anchoPag / 2, 205, { align: 'center' });
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
+    doc.text('10 Hojas de ejercicios imprimibles', anchoPag / 2, 215, { align: 'center' });
+    doc.text('Sopa de letras, crucigrama, completar,', anchoPag / 2, 222, { align: 'center' });
+    doc.text('relacionar, preguntas y autoevaluacion', anchoPag / 2, 229, { align: 'center' });
+    doc.setFontSize(14); doc.setFont('helvetica', 'bold'); doc.setTextColor(r2, g2, b2);
+    doc.text('Materia: ' + config.materia, anchoPag / 2, 260, { align: 'center' });
+    doc.setFontSize(10); doc.setFont('helvetica', 'italic'); doc.setTextColor(100, 100, 100);
+    doc.text('Material educativo - Formato Carta Vertical', anchoPag / 2, altoPag - 15, { align: 'center' });
+}
+
+function dibujarEncabezado(doc, config, titulo, anchoPag, numHoja) {
+    const [r, g, b] = config.colorPrimario;
+    doc.setFillColor(r, g, b); doc.rect(0, 0, anchoPag, 20, 'F');
+    doc.setFontSize(9); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
+    doc.text(config.titulo, 15, 8);
+    doc.text('Hoja ' + numHoja + ' de 10', anchoPag - 15, 8, { align: 'right' });
+    doc.text(config.subtitulo, 15, 15);
+    doc.setFontSize(15); doc.setTextColor(r, g, b);
+    doc.text(titulo, anchoPag / 2, 33, { align: 'center' });
+}
+
+function dibujarPiePagina(doc, config, anchoPag, altoPag, numHoja) {
+    const [r, g, b] = config.colorPrimario;
+    doc.setDrawColor(r, g, b); doc.setLineWidth(0.5);
+    doc.line(15, altoPag - 15, anchoPag - 15, altoPag - 15);
+    doc.setFontSize(8); doc.setFont('helvetica', 'italic'); doc.setTextColor(120, 120, 120);
+    doc.text('Material educativo - Guatemala', 15, altoPag - 10);
+    doc.text('Pagina ' + numHoja + ' de 10', anchoPag - 15, altoPag - 10, { align: 'right' });
+}
+
+function dibujarSopaLetras(doc, contenido, margenX, margenY, anchoPag, config) {
+    const [r, g, b] = config.colorPrimario;
+    const tamano = contenido.tamano, celdasTam = 8;
+    const gridAncho = tamano * celdasTam;
+    const startX = (anchoPag - gridAncho) / 2, startY = margenY + 5;
+    const grid = Array(tamano).fill(null).map(() => Array(tamano).fill(''));
+    const dirs = [{ dx: 1, dy: 0 }, { dx: 0, dy: 1 }, { dx: 1, dy: 1 }, { dx: -1, dy: 1 }];
+    contenido.palabras.forEach(palabra => {
+        let ok = false, intentos = 0;
+        while (!ok && intentos < 150) {
+            const d = dirs[Math.floor(Math.random() * dirs.length)];
+            const fila = Math.floor(Math.random() * tamano);
+            const col = Math.floor(Math.random() * tamano);
+            let puede = true;
+            for (let i = 0; i < palabra.length; i++) {
+                const f = fila + i * d.dy, c = col + i * d.dx;
+                if (f < 0 || f >= tamano || c < 0 || c >= tamano) { puede = false; break; }
+                if (grid[f][c] !== '' && grid[f][c] !== palabra[i]) { puede = false; break; }
+            }
+            if (puede) { for (let i = 0; i < palabra.length; i++) grid[fila + i * d.dy][col + i * d.dx] = palabra[i]; ok = true; }
+            intentos++;
+        }
+    });
+    const letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    for (let f = 0; f < tamano; f++) for (let c = 0; c < tamano; c++) if (grid[f][c] === '') grid[f][c] = letras[Math.floor(Math.random() * letras.length)];
+    doc.setFontSize(10); doc.setFont('helvetica', 'bold');
+    for (let f = 0; f < tamano; f++) for (let c = 0; c < tamano; c++) {
+        const x = startX + c * celdasTam, y = startY + f * celdasTam;
+        doc.setDrawColor(200, 200, 200); doc.setLineWidth(0.3); doc.rect(x, y, celdasTam, celdasTam);
+        doc.setTextColor(40, 40, 40); doc.text(grid[f][c], x + celdasTam / 2, y + celdasTam / 2 + 1, { align: 'center' });
+    }
+    const listaY = startY + gridAncho + 12;
+    doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+    doc.text('Palabras a buscar:', margenX, listaY);
+    doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+    let x = margenX, y = listaY + 7;
+    contenido.palabras.forEach(p => { if (x > anchoPag - margenX - 35) { x = margenX; y += 6; } doc.text('[ ] ' + p, x, y); x += 35; });
+}
+
+function dibujarCompletar(doc, contenido, margenX, margenY, anchoPag, config) {
+    const [r, g, b] = config.colorPrimario;
+    doc.setFillColor(255, 245, 200); doc.roundedRect(margenX, margenY, anchoPag - margenX * 2, 20, 4, 4, 'F');
+    doc.setDrawColor(200, 180, 100); doc.setLineWidth(0.8); doc.roundedRect(margenX, margenY, anchoPag - margenX * 2, 20, 4, 4, 'S');
+    doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+    doc.text('Banco de palabras:', margenX + 5, margenY + 7);
+    doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+    let xB = margenX + 5, yB = margenY + 14;
+    contenido.banco.forEach(p => {
+        doc.setFillColor(255, 255, 255); doc.roundedRect(xB, yB - 4, doc.getTextWidth(p) + 6, 6, 2, 2, 'F');
+        doc.setDrawColor(150, 150, 150); doc.roundedRect(xB, yB - 4, doc.getTextWidth(p) + 6, 6, 2, 2, 'S');
+        doc.text(p, xB + 3, yB); xB += doc.getTextWidth(p) + 12;
+    });
+    let y = margenY + 35;
+    doc.setFontSize(11); doc.setTextColor(40, 40, 40);
+    contenido.oraciones.forEach((o, i) => {
+        doc.setFont('helvetica', 'bold'); doc.text((i + 1) + '.', margenX, y);
+        doc.setFont('helvetica', 'normal');
+        const lineas = doc.splitTextToSize(o, anchoPag - margenX * 2 - 10);
+        doc.text(lineas, margenX + 8, y); y += lineas.length * 6 + 8;
+    });
+}
+
+function dibujarRelacionar(doc, contenido, margenX, margenY, anchoPag, config) {
+    const [r, g, b] = config.colorPrimario;
+    const yInicio = margenY + 8, esp = 18;
+    doc.setFontSize(11); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+    doc.text('COLUMNA A', margenX + 30, yInicio, { align: 'center' });
+    doc.text('COLUMNA B', anchoPag - margenX - 60, yInicio, { align: 'center' });
+    doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+    contenido.columnaA.forEach((item, i) => {
+        const y = yInicio + 12 + i * esp;
+        doc.setFillColor(240, 249, 255); doc.roundedRect(margenX, y - 5, 100, 12, 3, 3, 'F');
+        doc.setDrawColor(r, g, b); doc.setLineWidth(0.5); doc.roundedRect(margenX, y - 5, 100, 12, 3, 3, 'S');
+        doc.text((i + 1) + '. ' + item, margenX + 5, y + 2);
+    });
+    const colB = [...contenido.columnaB].sort(() => Math.random() - 0.5);
+    colB.forEach((item, i) => {
+        const y = yInicio + 12 + i * esp;
+        const xB = anchoPag - margenX - 100;
+        doc.setFillColor(255, 245, 240); doc.roundedRect(xB, y - 5, 100, 12, 3, 3, 'F');
+        doc.setDrawColor(200, 100, 100); doc.roundedRect(xB, y - 5, 100, 12, 3, 3, 'S');
+        doc.text(String.fromCharCode(65 + i) + '. ' + item, xB + 5, y + 2);
+    });
+}
+
+function dibujarVerdaderoFalso(doc, contenido, margenX, margenY, anchoPag, config) {
+    const [r, g, b] = config.colorPrimario;
+    doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+    doc.text('Escribe V (Verdadero) o F (Falso):', margenX, margenY);
+    let y = margenY + 12;
+    doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+    contenido.items.forEach((item, i) => {
+        const lineas = doc.splitTextToSize(item, anchoPag - margenX * 2 - 15);
+        doc.setFont('helvetica', 'bold'); doc.text((i + 1) + '.', margenX, y);
+        doc.setFont('helvetica', 'normal'); doc.text(lineas, margenX + 8, y);
+        y += lineas.length * 6 + 6;
+    });
+}
+
+function dibujarCrucigrama(doc, contenido, margenX, margenY, anchoPag, config) {
+    const [r, g, b] = config.colorPrimario;
+    doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+    doc.text('PISTAS:', margenX, margenY);
+    let y = margenY + 10;
+    doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+    contenido.palabras.forEach((item, i) => {
+        doc.setFont('helvetica', 'bold'); doc.text((i + 1) + '.', margenX, y);
+        doc.setFont('helvetica', 'normal');
+        doc.text(item.pista + ' (' + item.palabra.length + ' letras)', margenX + 8, y);
+        const xC = anchoPag - margenX - (item.palabra.length * 8);
+        for (let c = 0; c < item.palabra.length; c++) {
+            doc.setDrawColor(150, 150, 150); doc.setLineWidth(0.4); doc.rect(xC + c * 8, y - 5, 7, 7);
+        }
+        y += 12;
+    });
+    doc.setFontSize(9); doc.setFont('helvetica', 'italic'); doc.setTextColor(120, 120, 120);
+    doc.text('Dibuja el crucigrama aqui:', margenX, y + 5);
+    const gridY = y + 12, gridSize = 12, startX = margenX;
+    for (let f = 0; f < gridSize; f++) for (let c = 0; c < gridSize; c++) {
+        doc.setDrawColor(200, 200, 200); doc.setLineWidth(0.3); doc.rect(startX + c * 12, gridY + f * 12, 12, 12);
+    }
+}
+
+function dibujarColorear(doc, contenido, margenX, margenY, anchoPag, config) {
+    const [r, g, b] = config.colorPrimario;
+    doc.setFontSize(10); doc.setFont('helvetica', 'italic'); doc.setTextColor(100, 100, 100);
+    doc.text('Colorea cada dibujo y escribe su nombre:', margenX, margenY);
+    const cols = 3, tam = 55, espX = (anchoPag - margenX * 2) / cols;
+    let y = margenY + 10;
+    contenido.simbolos.forEach((s, i) => {
+        const col = i % cols, fila = Math.floor(i / cols);
+        const x = margenX + col * espX + 5;
+        const yItem = y + fila * (tam + 20);
+        doc.setDrawColor(r, g, b); doc.setLineWidth(0.8); doc.roundedRect(x, yItem, tam, tam, 4, 4);
+        doc.setFontSize(40); doc.text(s.emoji, x + tam / 2, yItem + tam / 2 + 8, { align: 'center' });
+        doc.setDrawColor(100, 100, 100); doc.setLineWidth(0.4); doc.line(x, yItem + tam + 12, x + tam, yItem + tam + 12);
+    });
+}
+
+function dibujarPreguntas(doc, contenido, margenX, margenY, anchoPag, config) {
+    const [r, g, b] = config.colorPrimario;
+    let y = margenY + 5;
+    contenido.preguntas.forEach((pregunta, i) => {
+        doc.setFillColor(r, g, b); doc.circle(margenX + 4, y - 2, 4, 'F');
+        doc.setFontSize(9); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
+        doc.text(String(i + 1), margenX + 4, y, { align: 'center' });
+        doc.setFontSize(11); doc.setTextColor(40, 40, 40);
+        const lineas = doc.splitTextToSize(pregunta, anchoPag - margenX * 2 - 15);
+        doc.text(lineas, margenX + 12, y); y += lineas.length * 6 + 6;
+        doc.setDrawColor(200, 200, 200); doc.setLineWidth(0.4);
+        for (let l = 0; l < 3; l++) { doc.line(margenX + 12, y, anchoPag - margenX, y); y += 6; }
+        y += 6;
+    });
+}
+
+function dibujarClasificar(doc, contenido, margenX, margenY, anchoPag, config) {
+    const [r, g, b] = config.colorPrimario;
+    doc.setFillColor(240, 245, 255); doc.roundedRect(margenX, margenY, anchoPag - margenX * 2, 25, 4, 4, 'F');
+    doc.setDrawColor(100, 130, 200); doc.roundedRect(margenX, margenY, anchoPag - margenX * 2, 25, 4, 4, 'S');
+    doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+    doc.text('Palabras para clasificar:', margenX + 5, margenY + 7);
+    doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+    let x = margenX + 5, y = margenY + 16;
+    contenido.palabras.forEach(p => {
+        if (x > anchoPag - margenX - 30) { x = margenX + 5; y += 7; }
+        doc.text('* ' + p, x, y); x += doc.getTextWidth(p) + 15;
+    });
+    const yTabla = margenY + 35;
+    const anchoCol = (anchoPag - margenX * 2) / contenido.categorias.length;
+    contenido.categorias.forEach((cat, i) => {
+        const xCol = margenX + i * anchoCol;
+        doc.setFillColor(r, g, b); doc.rect(xCol, yTabla, anchoCol - 3, 10, 'F');
+        doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
+        doc.text(cat, xCol + anchoCol / 2 - 1.5, yTabla + 7, { align: 'center' });
+        doc.setDrawColor(150, 150, 150); doc.setLineWidth(0.4);
+        for (let f = 0; f < 6; f++) doc.rect(xCol, yTabla + 10 + f * 10, anchoCol - 3, 10);
+    });
+}
+
+function dibujarEscribir(doc, contenido, margenX, margenY, anchoPag, config) {
+    const [r, g, b] = config.colorPrimario;
+    let y = margenY + 5;
+    contenido.palabras.forEach(palabra => {
+        doc.setFillColor(r, g, b); doc.roundedRect(margenX, y - 4, doc.getTextWidth(palabra) + 16, 8, 3, 3, 'F');
+        doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
+        doc.text(palabra, margenX + 8, y + 1);
+        doc.setDrawColor(180, 180, 180); doc.setLineWidth(0.4);
+        y += 12; doc.line(margenX, y, anchoPag - margenX, y); y += 10;
+    });
+}
+
+function dibujarAutoevaluacion(doc, contenido, margenX, margenY, anchoPag, config) {
+    const [r, g, b] = config.colorPrimario;
+    doc.setFontSize(10); doc.setFont('helvetica', 'italic'); doc.setTextColor(100, 100, 100);
+    doc.text('Marca con un check si cumpliste:', margenX, margenY);
+    let y = margenY + 12;
+    doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+    contenido.items.forEach(item => {
+        doc.setDrawColor(r, g, b); doc.setLineWidth(0.8); doc.rect(margenX, y - 4, 6, 6);
+        const lineas = doc.splitTextToSize(item, anchoPag - margenX * 2 - 15);
+        doc.text(lineas, margenX + 10, y); y += lineas.length * 6 + 5;
+    });
+    y += 15;
+    doc.setDrawColor(100, 100, 100); doc.setLineWidth(0.5);
+    doc.line(margenX + 20, y, margenX + 90, y);
+    doc.line(anchoPag - margenX - 90, y, anchoPag - margenX - 20, y);
+    doc.setFontSize(9);
+    doc.text('Firma del estudiante', margenX + 55, y + 5, { align: 'center' });
+    doc.text('Firma del maestro/a', anchoPag - margenX - 55, y + 5, { align: 'center' });
+}
+</script>
+
+</body>
+</html>

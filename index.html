@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menú Principal Mágico</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Great+Vibes&display=swap');
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Fredoka', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  background: linear-gradient(135deg, #fce7f3 0%, #e0f2fe 25%, #fef3c7 50%, #e8ffe0 75%, #f0e0ff 100%);
+  background-attachment: fixed;
+  padding: 20px;
+}
+
+.mariposas-fondo {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.mariposa {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.5;
+  animation: volarMariposa 12s ease-in-out infinite;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.08));
+}
+.mariposa:nth-child(1) { top: 8%; left: 6%; animation-delay: 0s; font-size: 2.2rem; }
+.mariposa:nth-child(2) { top: 15%; right: 10%; animation-delay: 1.5s; font-size: 1.8rem; }
+.mariposa:nth-child(3) { top: 55%; left: 5%; animation-delay: 3s; font-size: 2.5rem; }
+.mariposa:nth-child(4) { top: 75%; right: 8%; animation-delay: 4.5s; font-size: 2rem; }
+.mariposa:nth-child(5) { top: 40%; left: 50%; animation-delay: 6s; font-size: 1.9rem; }
+.mariposa:nth-child(6) { top: 85%; left: 25%; animation-delay: 7.5s; font-size: 2.3rem; }
+.mariposa:nth-child(7) { top: 25%; left: 45%; animation-delay: 2s; font-size: 1.7rem; }
+.mariposa:nth-child(8) { top: 65%; right: 20%; animation-delay: 5s; font-size: 2.4rem; }
+.mariposa:nth-child(9) { top: 5%; right: 35%; animation-delay: 8s; font-size: 2rem; }
+.mariposa:nth-child(10) { top: 92%; right: 40%; animation-delay: 3.5s; font-size: 1.8rem; }
+
+@keyframes volarMariposa {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  25% { transform: translate(20px, -25px) rotate(10deg) scale(1.15); }
+  50% { transform: translate(-15px, -45px) rotate(-8deg) scale(1.05); }
+  75% { transform: translate(25px, -20px) rotate(12deg) scale(1.2); }
+}
+
+.destello {
+  position: fixed;
+  font-size: 1.5rem;
+  animation: brillarDestello 3s infinite ease-in-out;
+  z-index: 1;
+  filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.8));
+}
+.destello:nth-child(1) { top: 12%; left: 20%; animation-delay: 0s; }
+.destello:nth-child(2) { top: 30%; right: 15%; animation-delay: 0.5s; }
+.destello:nth-child(3) { top: 60%; left: 12%; animation-delay: 1s; }
+.destello:nth-child(4) { top: 80%; right: 25%; animation-delay: 1.5s; }
+.destello:nth-child(5) { top: 45%; left: 80%; animation-delay: 2s; }
+.destello:nth-child(6) { top: 5%; right: 5%; animation-delay: 2.5s; }
+
+@keyframes brillarDestello {
+  0%, 100% { opacity: 0.4; transform: scale(0.8) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.3) rotate(180deg); }
+}
+
+.nube {
+  position: fixed;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 60px;
+  z-index: 0;
+  animation: flotarNube 20s ease-in-out infinite;
+}
+.nube::before, .nube::after {
+  content: '';
+  position: absolute;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+}
+.nube-1 { width: 140px; height: 50px; top: 5%; left: 10%; }
+.nube-1::before { width: 60px; height: 60px; top: -25px; left: 25px; }
+.nube-1::after { width: 50px; height: 50px; top: -18px; left: 70px; }
+.nube-2 { width: 180px; height: 60px; top: 70%; right: 5%; animation-duration: 25s; animation-delay: 3s; }
+.nube-2::before { width: 80px; height: 80px; top: -35px; left: 30px; }
+.nube-2::after { width: 60px; height: 60px; top: -22px; left: 90px; }
+.nube-3 { width: 120px; height: 45px; bottom: 15%; left: 5%; animation-duration: 22s; animation-delay: 6s; }
+.nube-3::before { width: 55px; height: 55px; top: -22px; left: 20px; }
+.nube-3::after { width: 45px; height: 45px; top: -15px; left: 60px; }
+
+@keyframes flotarNube {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(40px) translateY(-15px); }
+}
+
+.titulo-principal {
+  z-index: 10;
+  color: #a8328f;
+  font-family: 'Great Vibes', cursive;
+  font-size: 5rem;
+  font-weight: 400;
+  text-shadow: 2px 2px 0 #fff, 4px 4px 0 #ffd966, 6px 6px 12px rgba(168, 50, 143, 0.3);
+  margin-bottom: 20px;
+  letter-spacing: 3px;
+  text-align: center;
+  animation: brilloTitulo 3s ease-in-out infinite;
+  position: relative;
+}
+@keyframes brilloTitulo {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.frase-motivacional {
+  background: linear-gradient(135deg, #fff0f6, #ffe4ec);
+  border: 3px dashed #f472b6;
+  border-radius: 20px;
+  padding: 15px 25px;
+  margin: 15px auto;
+  max-width: 800px;
+  text-align: center;
+  font-weight: 700;
+  color: #831843;
+  box-shadow: 0 6px 15px rgba(244, 114, 182, 0.2);
+  animation: latidoFrase 3s infinite ease-in-out;
+  font-size: 1.1rem;
+  position: relative;
+  z-index: 5;
+  font-family: 'Fredoka', sans-serif;
+}
+@keyframes latidoFrase {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+.icono-gigante-deco {
+  font-size: 4rem;
+  text-align: center;
+  margin: 10px 0;
+  filter: drop-shadow(0 6px 8px rgba(0,0,0,0.1));
+  animation: flotarIcono 3s infinite ease-in-out;
+  position: relative;
+  z-index: 5;
+}
+@keyframes flotarIcono {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+.contenedor-tarjetas {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  max-width: 1300px;
+  padding: 20px;
+  z-index: 10;
+}
+
+.tarjeta-menu {
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 25px 20px;
+  width: 170px;
+  height: 170px;
+  border-radius: 22px;
+  cursor: pointer;
+  color: #4c1d95;
+  text-shadow: 1px 1px 3px rgba(255,255,255,0.9);
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08), inset 0 0 20px rgba(255,255,255,0.5);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  animation: aparecerTarjeta 0.8s backwards;
+  overflow: hidden;
+}
+.tarjeta-menu::before {
+  content: '🦋';
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  font-size: 1.3rem;
+  animation: brillarEsquina 2s infinite ease-in-out;
+  filter: drop-shadow(0 0 6px #fbcfe8);
+}
+@keyframes brillarEsquina {
+  0%, 100% { opacity: 0.5; transform: scale(1) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.4) rotate(180deg); }
+}
+
+.tarjeta-menu:nth-child(1) { animation-delay: 0.05s; background: linear-gradient(135deg, #fce7f3, #fbcfe8); border-color: #f9a8d4; }
+.tarjeta-menu:nth-child(2) { animation-delay: 0.1s; background: linear-gradient(135deg, #e0f2fe, #bae6fd); border-color: #7dd3fc; }
+.tarjeta-menu:nth-child(3) { animation-delay: 0.15s; background: linear-gradient(135deg, #fef3c7, #fde68a); border-color: #fbbf24; }
+.tarjeta-menu:nth-child(4) { animation-delay: 0.2s; background: linear-gradient(135deg, #f3e8ff, #e9d5ff); border-color: #c084fc; }
+.tarjeta-menu:nth-child(5) { animation-delay: 0.25s; background: linear-gradient(135deg, #d1fae5, #a7f3d0); border-color: #34d399; }
+.tarjeta-menu:nth-child(6) { animation-delay: 0.3s; background: linear-gradient(135deg, #ffedd5, #fed7aa); border-color: #fb923c; }
+.tarjeta-menu:nth-child(7) { animation-delay: 0.35s; background: linear-gradient(135deg, #fee2e2, #fecaca); border-color: #f87171; }
+.tarjeta-menu:nth-child(8) { animation-delay: 0.4s; background: linear-gradient(135deg, #cffafe, #a5f3fc); border-color: #22d3ee; }
+.tarjeta-menu:nth-child(9) { animation-delay: 0.45s; background: linear-gradient(135deg, #fce7f3, #fbcfe8); border-color: #f472b6; }
+.tarjeta-menu:nth-child(10) { animation-delay: 0.5s; background: linear-gradient(135deg, #ecfeff, #cffafe); border-color: #67e8f9; }
+.tarjeta-menu:nth-child(11) { animation-delay: 0.55s; background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-color: #4ade80; }
+.tarjeta-menu:nth-child(12) { animation-delay: 0.6s; background: linear-gradient(135deg, #fffbeb, #fef3c7); border-color: #fcd34d; }
+.tarjeta-menu:nth-child(13) { animation-delay: 0.65s; background: linear-gradient(135deg, #fdf2f8, #fce7f3); border-color: #f9a8d4; }
+.tarjeta-menu:nth-child(14) { animation-delay: 0.7s; background: linear-gradient(135deg, #fef3c7, #fde68a); border-color: #fbbf24; }
+.tarjeta-menu:nth-child(15) { animation-delay: 0.75s; background: linear-gradient(135deg, #ede9fe, #ddd6fe); border-color: #a78bfa; }
+.tarjeta-menu:nth-child(16) { animation-delay: 0.8s; background: linear-gradient(135deg, #ffe0e0, #ffc9c9); border-color: #e74c3c; }
+
+.tarjeta-menu .icono {
+  font-size: 3.2rem;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+  animation: latidoIcono 2.5s infinite ease-in-out;
+  z-index: 2;
+}
+@keyframes latidoIcono {
+  0%, 100% { transform: scale(1) rotate(-3deg); }
+  50% { transform: scale(1.18) rotate(3deg); }
+}
+
+.tarjeta-menu span:not(.icono) {
+  z-index: 2;
+  text-shadow: 1px 1px 3px rgba(255,255,255,0.9);
+}
+
+@keyframes aparecerTarjeta {
+  from { opacity: 0; transform: translateY(50px) scale(0.5); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.tarjeta-menu:hover {
+  transform: translateY(-12px) rotate(2deg) scale(1.08);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), inset 0 0 30px rgba(255, 255, 255, 0.7);
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.95);
+}
+.tarjeta-menu:active {
+  transform: translateY(5px) scale(0.95);
+}
+
+dialog {
+  margin: 0; padding: 0; border: none; position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  width: 95%; max-width: 1400px; height: 90vh;
+  border-radius: 25px;
+  box-shadow: 0 30px 80px rgba(244, 114, 182, 0.4), 0 0 60px rgba(192, 132, 252, 0.5);
+  overflow: hidden; background: #fff;
+  opacity: 0; transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+dialog[open] { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+dialog::backdrop {
+  background: radial-gradient(circle at center, rgba(168, 50, 143, 0.4), rgba(107, 75, 138, 0.7));
+  backdrop-filter: blur(8px);
+}
+
+.modal-header {
+  background: linear-gradient(135deg, #f9a8d4 0%, #c084fc 50%, #a78bfa 100%);
+  color: #ffffff; padding: 12px 20px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 4px solid #ffffff; gap: 15px;
+}
+.modal-header span {
+  font-family: 'Great Vibes', cursive; font-size: 2rem; font-weight: 400;
+  color: #ffffff;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 2px 2px 4px rgba(0,0,0,0.2);
+  padding: 5px 15px; flex: 1; text-align: center; letter-spacing: 2px;
+}
+
+.btn-cerrar {
+  background: linear-gradient(135deg, #ff6b6b, #dc143c);
+  color: white; border: 2px solid #ffffff;
+  font-family: 'Fredoka', sans-serif; font-size: 1rem; font-weight: bold;
+  padding: 10px 18px; border-radius: 12px; cursor: pointer;
+  display: flex; align-items: center; gap: 5px;
+  box-shadow: 0 5px 0 #8b0000; transition: all 0.2s; white-space: nowrap;
+}
+.btn-cerrar:hover { background: linear-gradient(135deg, #ff5252, #ff1744); transform: scale(1.08); }
+
+.btn-inicio {
+  background: linear-gradient(135deg, #98fb98, #3cb371);
+  color: white; border: 2px solid #ffffff;
+  font-family: 'Fredoka', sans-serif; font-size: 1rem; font-weight: bold;
+  padding: 10px 18px; border-radius: 12px; cursor: pointer;
+  display: flex; align-items: center; gap: 5px;
+  box-shadow: 0 5px 0 #228b22; transition: all 0.2s; white-space: nowrap;
+}
+.btn-inicio:hover { background: linear-gradient(135deg, #7cfc00, #32cd32); transform: scale(1.08); }
+
+#visor-modal {
+  width: 100%;
+  height: calc(100% - 70px);
+  border: none;
+  background-color: #f4f6f7;
+}
+
+/* FORMULARIO REGISTRO */
+.registro-overlay {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: radial-gradient(circle at center, rgba(244, 114, 182, 0.4), rgba(168, 50, 143, 0.6));
+  backdrop-filter: blur(10px);
+  z-index: 9999; display: flex; justify-content: center; align-items: center;
+  padding: 20px;
+}
+
+.registro-card {
+  background: linear-gradient(180deg, #fff9e6 0%, #ffe4ec 100%);
+  border-radius: 20px; padding: 40px 35px;
+  width: 100%; max-width: 500px; text-align: center;
+  border: 6px double #f472b6;
+  box-shadow: 0 20px 60px rgba(244, 114, 182, 0.4);
+  animation: aparecer 0.8s ease-out; position: relative;
+}
+.registro-card::before {
+  content: '🦋'; position: absolute; top: -15px; left: 20px;
+  font-size: 2rem; animation: brillarEsquina 2s infinite;
+}
+.registro-card::after {
+  content: '🌸'; position: absolute; top: -15px; right: 20px;
+  font-size: 2rem; animation: brillarEsquina 2s infinite 0.5s;
+}
+@keyframes aparecer {
+  from { opacity: 0; transform: scale(0.8) rotate(-5deg); }
+  to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.registro-card h2 {
+  font-family: 'Great Vibes', cursive; color: #a8328f;
+  font-size: 2.5rem; margin-bottom: 10px;
+  text-shadow: 0 0 15px rgba(244, 114, 182, 0.6);
+}
+.registro-card p { color: #6b4b8a; margin-bottom: 25px; font-weight: 600; }
+
+.campo { margin-bottom: 20px; text-align: left; }
+.campo label { display: block; font-weight: 700; color: #a8328f; margin-bottom: 8px; font-size: 1.05rem; }
+.campo input, .campo select {
+  width: 100%; padding: 12px 15px;
+  border: 3px solid #fbcfe8; border-radius: 12px;
+  font-family: 'Fredoka', sans-serif; font-size: 1rem;
+  outline: none; background: rgba(255, 255, 255, 0.8);
+  transition: all 0.3s;
+}
+.campo input:focus, .campo select:focus {
+  border-color: #f472b6;
+  box-shadow: 0 0 15px rgba(244, 114, 182, 0.5);
+  background: #fff;
+}
+
+.btn-ingresar {
+  background: linear-gradient(135deg, #ec4899, #a855f7);
+  color: white; border: 3px solid #ffffff;
+  font-family: 'Fredoka', sans-serif; font-size: 1.3rem; font-weight: 700;
+  padding: 15px 30px; border-radius: 50px; cursor: pointer;
+  width: 100%; box-shadow: 0 8px 0 #831843;
+  transition: all 0.2s; margin-top: 10px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+.btn-ingresar:hover { transform: translateY(-3px); box-shadow: 0 11px 0 #831843; }
+.btn-ingresar:active { transform: translateY(5px); box-shadow: 0 3px 0 #831843; }
+
+.barra-usuario {
+  position: fixed; top: 15px; right: 20px;
+  z-index: 100; display: flex; align-items: center; gap: 10px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border: 2px solid #f9a8d4;
+  padding: 8px 15px; border-radius: 30px;
+  color: #831843; font-weight: 600; font-size: 0.95rem;
+  box-shadow: 0 4px 15px rgba(244, 114, 182, 0.2);
+}
+.btn-salir {
+  background: linear-gradient(135deg, #ff6b6b, #dc143c);
+  color: white; border: 2px solid #ffffff;
+  font-family: 'Fredoka', sans-serif; font-weight: bold;
+  padding: 6px 14px; border-radius: 20px; cursor: pointer;
+  font-size: 0.85rem; box-shadow: 0 3px 0 #8b0000;
+}
+.btn-salir:hover { transform: scale(1.08); }
+
+@media (max-width: 600px) {
+  .titulo-principal { font-size: 3rem; }
+  .tarjeta-menu { width: 130px; height: 130px; font-size: 0.9rem; }
+  .tarjeta-menu .icono { font-size: 2rem; }
+  dialog { width: 98%; height: 95vh; }
+  .modal-header span { font-size: 1.4rem; }
+  .btn-cerrar, .btn-inicio { font-size: 0.85rem; padding: 8px 12px; }
+  .registro-card h2 { font-size: 2rem; }
+  .mariposa { font-size: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="mariposas-fondo">
+  <span class="mariposa">🦋</span>
+  <span class="mariposa">🦋</span>
+  <span class="mariposa">🌸</span>
+  <span class="mariposa">🦋</span>
+  <span class="mariposa">🌺</span>
+  <span class="mariposa">🦋</span>
+  <span class="mariposa">🌸</span>
+  <span class="mariposa">🦋</span>
+  <span class="mariposa">🌼</span>
+  <span class="mariposa">🦋</span>
+</div>
+
+<div class="destello">✨</div>
+<div class="destello">⭐</div>
+<div class="destello">💫</div>
+<div class="destello">🌟</div>
+<div class="destello">✨</div>
+<div class="destello">⭐</div>
+
+<div class="nube nube-1"></div>
+<div class="nube nube-2"></div>
+<div class="nube nube-3"></div>
+
+<!-- LOGIN -->
+<div class="registro-overlay" id="registroOverlay">
+  <div class="registro-card">
+    <h2>🔐 Iniciar Sesión</h2>
+    <p>Ingresa tu usuario y contraseña para acceder al menú:</p>
+    <form onsubmit="iniciarSesion(event)" autocomplete="off">
+      <div class="campo"><label>👤 Usuario:</label><input type="text" id="usuarioInput" placeholder="Escribe tu usuario..." required autocapitalize="none"></div>
+      <div class="campo"><label>🔑 Contraseña:</label><input type="password" id="claveInput" placeholder="Escribe tu contraseña..." required></div>
+      <div id="loginError" style="display:none; color:#b91c1c; font-weight:700; margin-bottom:10px;">❌ Usuario o contraseña incorrectos</div>
+      <button type="submit" class="btn-ingresar">Ingresar 🚀</button>
+    </form>
+  </div>
+</div>
+
+<!-- BARRA DE USUARIO -->
+<div class="barra-usuario" id="barraUsuario" style="display: none;">
+  <span id="saludoUsuario">👋 Hola</span>
+  <button class="btn-salir" onclick="cerrarSesion()">Salir</button>
+</div>
+
+<!-- MENÚ PRINCIPAL -->
+<div id="menuContenido" style="display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 10; width: 100%; position: relative;">
+  <h1 class="titulo-principal">Menú Mágico</h1>
+  <div class="frase-motivacional">✨ "Cada aventura comienza con un clic. ¡Elige tu destino y aprende jugando!" ✨</div>
+  <div class="icono-gigante-deco">🌟🦋</div>
+  <div class="contenedor-tarjetas">
+    <button class="tarjeta-menu" onclick="abrirPagina('culturahumana.html', 'INVESTIGACIÓN Y ESTUDIO')"><span class="icono">📖</span><span>INVESTIGACIÓN Y ESTUDIO</span></button>
+    <button class="tarjeta-menu" onclick="abrirPagina('gramatica.html', 'Antropología e Interculturalidad')"><span class="icono">🔤</span><span>Antropología e Interculturalidad</span></button>
+    <button class="tarjeta-menu" onclick="abrirPagina('leyes.html', 'Gramática y Fonética')"><span class="icono">⚖️</span><span>Gramática y Fonética</span></button>
+    <button class="tarjeta-menu" onclick="abrirPagina('lectora.html', 'Leyes e Idiomas')"><span class="icono">📚</span><span>Leyes e Idiomas</span></button>
+    <button class="tarjeta-menu" onclick="abrirPagina('poqomam.html', 'Idioma poqoman')"><span class="icono">🏺</span><span>Idioma poqoman</span></button>
+    <button class="tarjeta-menu" onclick="abrirPagina('aventura.html', 'Cultura y Patrimonio')"><span class="icono">🗿</span><span>Cultura y Patrimonio</span></button>
+    <button class="tarjeta-menu" onclick="abrirPagina('manualidades.html', 'Idioma Poqomam Maya')"><span class="icono">🎨</span><span>Idioma Poqomam Maya</span></button>
+    <button class="tarjeta-menu" onclick="abrirPagina('laboratorio.html', 'Cultural Intangible')"><span class="icono">🔬</span><span>Cultural Intangible</span></button>
+    <button class="tarjeta-menu" onclick="abrirPagina('convivencia.html', 'Convivencia en la Sociedad')"><span class="icono">🌍</span><span>Convivencia en la Sociedad</span></button>
+    <button class="tarjeta-menu" onclick="abrirPagina('vidasocial.html', 'Vida Social')"><span class="icono">🌟</span><span>Vida Social</span></button>
+    <button class="tarjeta-menu" onclick="abrirPagina('bosquesito.html', 'Comprensión Lectora')"><span class="icono">🌳</span><span>Comprensión Lectora</span></button>
+    <button class="tarjeta-menu" onclick="abrirPagina('destrezas.html', 'Lingüístico')"><span class="icono">🧠</span><span>Lingüístico</span></button>
+    <button class="tarjeta-menu" onclick="abrirPagina('comunicacion.html', 'La Comunicación Escrita')"><span class="icono">✍️</span><span>La Comunicación Escrita</span></button>
+    <button class="tarjeta-menu" onclick="abrirPagina('cristianismo.html', 'Cristianismo y Cosmovisión Maya')"><span class="icono">✝️</span><span>Cristianismo y Cosmovisión Maya</span></button>
+    <button class="tarjeta-menu" onclick="abrirPagina('culturas-gestuales.html', 'Culturas Gestuales')"><span class="icono">🤟</span><span>Culturas Gestuales</span></button>
+  </div>
+  <div class="frase-motivacional" style="margin-top: 20px;">🌟 "El conocimiento es un tesoro que nadie te puede quitar." 🌟</div>
+  <div class="icono-gigante-deco">💪🌸</div>
+</div>
+
+<!-- MODAL -->
+<dialog id="miModal">
+  <div class="modal-header">
+    <button class="btn-inicio" onclick="irAlInicioPagina()">🏠 Inicio</button>
+    <span id="titulo-modal">Cargando...</span>
+    <button class="btn-cerrar" onclick="cerrarModal()">✕ Cerrar</button>
+  </div>
+  <iframe id="visor-modal" src="about:blank"></iframe>
+</dialog>
+
+<script src="usuarios.js"></script>
+<script>
+const modal = document.getElementById('miModal');
+const visor = document.getElementById('visor-modal');
+const titulo = document.getElementById('titulo-modal');
+const registroOverlay = document.getElementById('registroOverlay');
+const menuContenido = document.getElementById('menuContenido');
+const barraUsuario = document.getElementById('barraUsuario');
+const saludoUsuario = document.getElementById('saludoUsuario');
+
+function iniciarSesion(e) {
+  e.preventDefault();
+  const usuario = document.getElementById('usuarioInput').value.trim().toLowerCase();
+  const clave = document.getElementById('claveInput').value;
+  const error = document.getElementById('loginError');
+  const u = USUARIOS.find(function(x) {
+    return x.usuario.toLowerCase() === usuario && x.clave === clave;
+  });
+  if (!u) { error.style.display = 'block'; return; }
+  error.style.display = 'none';
+  // Mismas claves que leen las demás páginas
+  localStorage.setItem('sesionUsuario', u.usuario);
+  localStorage.setItem('estudianteNombre', u.nombre);
+  localStorage.setItem('estudianteGrado', u.grado);
+  localStorage.setItem('estudianteSeccion', u.seccion);
+  document.getElementById('claveInput').value = '';
+  mostrarMenu();
+}
+
+function mostrarMenu() {
+  const nombre = localStorage.getItem('estudianteNombre');
+  const grado = localStorage.getItem('estudianteGrado');
+  const seccion = localStorage.getItem('estudianteSeccion');
+  registroOverlay.style.display = 'none';
+  menuContenido.style.display = 'flex';
+  barraUsuario.style.display = 'flex';
+  saludoUsuario.textContent = '👋 ¡Hola, ' + nombre + '! (' + grado + ' "' + seccion + '")';
+}
+
+function cerrarSesion() {
+  ['sesionUsuario', 'estudianteNombre', 'estudianteGrado', 'estudianteSeccion'].forEach(function(k) {
+    localStorage.removeItem(k);
+  });
+  registroOverlay.style.display = 'flex';
+  menuContenido.style.display = 'none';
+  barraUsuario.style.display = 'none';
+}
+
+window.onload = function() {
+  if (localStorage.getItem('sesionUsuario')) mostrarMenu();
+};
+
+function abrirPagina(url, nombre) {
+  visor.src = url;
+  titulo.textContent = nombre;
+  modal.showModal();
+}
+
+function irAlInicioPagina() {
+  cerrarModal();
+}
+
+function cerrarModal() {
+  modal.close();
+  setTimeout(function() { visor.src = 'about:blank'; }, 300);
+}
+
+modal.addEventListener('click', function(e) {
+  if (e.target === modal) cerrarModal();
+});
+
+window.addEventListener('message', function(event) {
+  if (event.data === 'volverAlMenu') {
+    cerrarModal();
+  }
+});
+</script>
+
+</body>
+</html>

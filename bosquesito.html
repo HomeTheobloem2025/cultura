@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bosque Encantado: Aventura de Comprensión Lectora</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        :root {
+            --bg-dark: #0a192f; --bg-magic: #112240; --leaf-green: #64ffda;
+            --moss-green: #2e8b57; --wood-brown: #8b5a2b; --magic-glow: #e6f1ff;
+            --text-main: #ccd6f6; --text-dim: #8892b0; --gold: #ffd700;
+            --danger: #ff6b6b; --nikki-blue: #3498db; --nikki-pink: #e84393;
+            --card-bg: rgba(17, 34, 64, 0.95); --fairy-pink: #ff9ff3;
+        }
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(100, 255, 218, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 215, 0, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(232, 67, 147, 0.1) 0%, transparent 50%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center;
+            padding: 20px 10px; overflow-x: hidden; position: relative;
+        }
+        .cloud { position: absolute; background: rgba(255,255,255,0.08); border-radius: 50%; filter: blur(15px); pointer-events: none; z-index: 1; animation: floatCloud 20s infinite linear; }
+        .cloud-1 { width: 300px; height: 100px; top: 5%; left: -10%; }
+        .cloud-2 { width: 400px; height: 120px; top: 15%; right: -15%; animation-duration: 30s; animation-delay: 5s; }
+        .cloud-3 { width: 250px; height: 80px; bottom: 10%; left: 20%; animation-duration: 22s; animation-delay: 10s; }
+        .cloud-4 { width: 350px; height: 110px; bottom: 20%; right: 10%; animation-duration: 28s; animation-delay: 2s; }
+        @keyframes floatCloud { 0% { transform: translateX(0); } 50% { transform: translateX(50px); } 100% { transform: translateX(0); } }
+        .fairy, .butterfly { position: absolute; font-size: 2.5em; pointer-events: none; z-index: 2; filter: drop-shadow(0 0 10px var(--fairy-pink)); }
+        .fairy-1 { top: 15%; left: 5%; animation: fly1 12s infinite ease-in-out; }
+        .fairy-2 { bottom: 20%; right: 8%; animation: fly2 15s infinite ease-in-out; }
+        .butterfly-1 { top: 30%; right: 20%; animation: fly1 10s infinite ease-in-out; font-size: 1.8em; }
+        .butterfly-2 { bottom: 30%; left: 15%; animation: fly2 14s infinite ease-in-out; font-size: 1.8em; }
+        @keyframes fly1 { 0% { transform: translate(0,0) rotate(0deg); } 25% { transform: translate(30px,-20px) rotate(10deg); } 50% { transform: translate(0,-40px); } 75% { transform: translate(-30px,-20px) rotate(-10deg); } 100% { transform: translate(0,0); } }
+        @keyframes fly2 { 0% { transform: translate(0,0); } 25% { transform: translate(-40px,-30px) rotate(-15deg); } 50% { transform: translate(0,-50px); } 75% { transform: translate(40px,-30px) rotate(15deg); } 100% { transform: translate(0,0); } }
+        header { text-align: center; margin-bottom: 20px; z-index: 10; padding: 0 20px; }
+        header h1 { font-size: 2.5em; color: var(--leaf-green); text-shadow: 0 0 20px rgba(100,255,218,0.8), 0 0 40px rgba(100,255,218,0.4); margin-bottom: 5px; letter-spacing: 2px; animation: glow 2s infinite alternate; }
+        @keyframes glow { from { text-shadow: 0 0 20px rgba(100,255,218,0.8); } to { text-shadow: 0 0 30px rgba(100,255,218,1), 0 0 50px rgba(100,255,218,0.6); } }
+        header p { font-size: 1.1em; color: var(--text-dim); font-style: italic; max-width: 800px; margin: 0 auto; }
+        .frase-motivacional { background: rgba(100,255,218,0.1); border: 2px dashed var(--leaf-green); border-radius: 20px; padding: 15px 25px; margin: 15px auto; max-width: 800px; text-align: center; font-weight: 700; color: var(--leaf-green); box-shadow: 0 0 15px rgba(100,255,218,0.2); animation: latidoFrase 3s infinite ease-in-out; font-size: 1.1em; }
+        @keyframes latidoFrase { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+        .icono-gigante-deco { font-size: 4rem; text-align: center; margin: 10px 0; filter: drop-shadow(0 0 15px var(--leaf-green)); animation: flotarIcono 3s infinite ease-in-out; }
+        @keyframes flotarIcono { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-10px) rotate(5deg); } }
+        .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; width: 95%; max-width: 1400px; padding: 10px; z-index: 10; }
+        .node-btn { background: var(--card-bg); border: 4px solid rgba(100,255,218,0.5); border-radius: 25px; padding: 25px 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; transition: all 0.4s ease; box-shadow: 0 15px 30px rgba(0,0,0,0.6), 0 0 20px rgba(100,255,218,0.2); backdrop-filter: blur(5px); position: relative; overflow: hidden; }
+        .node-btn::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(100,255,218,0.3) 0%, transparent 60%); opacity: 0; transition: opacity 0.4s; transform: rotate(45deg); }
+        .node-btn:hover { transform: translateY(-8px) scale(1.05); border-color: var(--leaf-green); box-shadow: 0 0 40px rgba(100,255,218,0.8), 0 0 60px rgba(100,255,218,0.4); }
+        .node-btn:hover::before { opacity: 1; }
+        .node-icon { font-size: 3em; margin-bottom: 10px; filter: drop-shadow(0 0 15px var(--leaf-green)); transition: transform 0.3s; z-index: 2; }
+        .node-btn:hover .node-icon { transform: scale(1.2) rotate(15deg); }
+        .node-title { font-size: 1.2em; font-weight: bold; color: var(--gold); z-index: 2; text-shadow: 0 0 10px rgba(255,215,0,0.5); }
+        .node-desc { font-size: 0.9em; color: var(--text-main); margin-top: 5px; z-index: 2; opacity: 0.8; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10,25,47,0.9); backdrop-filter: blur(12px); display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 1000; padding: 10px; box-sizing: border-box; }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-content { background: linear-gradient(135deg, #112240, #1a2f4c); border: 5px solid var(--leaf-green); border-radius: 30px; width: 95%; max-width: 1600px; height: 90vh; overflow: hidden; padding: 30px; box-shadow: 0 0 80px rgba(100,255,218,0.6), inset 0 0 50px rgba(0,0,0,0.5); transform: scale(0.8) translateY(30px); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; display: flex; flex-direction: column; }
+        .modal-overlay.active .modal-content { transform: scale(1) translateY(0); }
+        .close-btn { position: absolute; top: 15px; right: 25px; font-size: 2.2em; color: var(--gold); cursor: pointer; background: rgba(0,0,0,0.3); border: 3px solid var(--gold); border-radius: 50%; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; transition: all 0.3s; z-index: 10; line-height: 1; box-shadow: 0 0 20px rgba(255,215,0,0.4); }
+        .close-btn:hover { transform: scale(1.1) rotate(10deg); background: var(--gold); color: var(--bg-magic); }
+        .modal-title { color: var(--leaf-green); font-size: 2.2em; margin: 0 0 15px 0; border-bottom: 4px dashed var(--moss-green); padding-bottom: 10px; display: flex; align-items: center; gap: 15px; }
+        .mind-map-container { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 20px; flex: 1; overflow-y: auto; padding: 10px; }
+        .mind-node { background: linear-gradient(145deg, rgba(46,139,87,0.15), rgba(100,255,218,0.05)); border: 2px solid rgba(100,255,218,0.4); border-radius: 25px; padding: 25px; flex: 1 1 300px; max-width: 400px; transition: all 0.4s ease; box-shadow: 0 10px 20px rgba(0,0,0,0.4); display: flex; flex-direction: column; }
+        .mind-node:hover { border-color: var(--leaf-green); background: linear-gradient(145deg, rgba(46,139,87,0.25), rgba(100,255,218,0.1)); transform: translateY(-8px) scale(1.02); box-shadow: 0 15px 30px rgba(100,255,218,0.3); }
+        .mind-node-icon { font-size: 3em; margin-bottom: 15px; text-align: center; background: rgba(100,255,218,0.1); width: 80px; height: 80px; line-height: 80px; border-radius: 50%; margin-left: auto; margin-right: auto; border: 2px solid var(--leaf-green); }
+        .mind-node h4 { margin: 0 0 15px 0; color: var(--gold); font-size: 1.4em; text-align: center; border-bottom: 2px dotted rgba(255,215,0,0.4); padding-bottom: 10px; }
+        .mind-node p { margin: 0 0 10px 0; font-size: 1em; line-height: 1.6; color: var(--text-main); flex-grow: 1; }
+        .mind-node ul { margin: 10px 0 0 20px; padding: 0; color: var(--text-main); font-size: 0.95em; line-height: 1.7; }
+        .mind-node li { margin-bottom: 8px; }
+        .highlight-box { background: rgba(255,215,0,0.1); border-left: 5px solid var(--gold); padding: 12px; border-radius: 0 10px 10px 0; margin-top: 15px; font-style: italic; font-size: 0.95em; }
+        .dict-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-top: 15px; flex: 1; overflow-y: auto; }
+        .dict-word-btn { background: linear-gradient(145deg, rgba(100,255,218,0.1), rgba(100,255,218,0.02)); border: 3px solid var(--leaf-green); border-radius: 20px; padding: 15px; display: flex; flex-direction: column; align-items: center; cursor: pointer; transition: all 0.3s; }
+        .dict-word-btn:hover { background: linear-gradient(145deg, rgba(100,255,218,0.3), rgba(100,255,218,0.1)); transform: translateY(-5px) scale(1.05); box-shadow: 0 0 25px rgba(100,255,218,0.6); }
+        .dict-word-icon { font-size: 2.5em; margin-bottom: 5px; }
+        .dict-word-text { font-weight: bold; color: var(--gold); font-size: 1.1em; }
+        .game-container { text-align: center; padding: 10px; flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 900px; margin: 0 auto; width: 100%; }
+        .game-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 1.3em; color: var(--gold); border-bottom: 3px dashed var(--moss-green); padding-bottom: 10px; }
+        .game-question-box { background: rgba(0,0,0,0.4); border: 4px solid var(--leaf-green); border-radius: 25px; padding: 30px; margin-bottom: 20px; min-height: 120px; display: flex; align-items: center; justify-content: center; font-size: 1.4em; line-height: 1.6; color: var(--magic-glow); }
+        .game-options { display: flex; flex-direction: column; gap: 12px; }
+        .game-option-btn { background: rgba(17,34,64,0.9); border: 3px solid var(--text-dim); border-radius: 15px; padding: 18px 20px; color: var(--text-main); font-size: 1.1em; cursor: pointer; transition: all 0.2s; text-align: left; font-family: inherit; }
+        .game-option-btn:hover:not(:disabled) { background: rgba(100,255,218,0.1); border-color: var(--leaf-green); }
+        .game-option-btn:disabled { cursor: default; opacity: 0.7; }
+        .nikki-container { display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; flex: 1; }
+        .nikki-avatar { font-size: 8em; animation: bounce 1.2s infinite alternate; filter: drop-shadow(0 0 30px var(--nikki-blue)); margin-bottom: 15px; }
+        @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-20px); } }
+        .nikki-message { background: rgba(52,152,219,0.2); border: 4px solid var(--nikki-blue); border-radius: 25px; padding: 25px; margin-top: 15px; font-size: 1.3em; color: var(--magic-glow); max-width: 800px; line-height: 1.5; }
+
+        .ejercicio-nav { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 12px 20px; background: linear-gradient(135deg, rgba(100,255,218,0.2), rgba(46,139,87,0.2)); border-radius: 20px; margin-bottom: 15px; border: 3px solid var(--leaf-green); }
+        .ejercicio-nav .titulo-hoja { font-size: 1.2rem; color: var(--gold); font-weight: 700; flex: 1; text-align: center; }
+        .btn-nav { background: var(--leaf-green); color: var(--bg-dark); border: 3px solid white; padding: 10px 18px; border-radius: 20px; cursor: pointer; transition: all 0.2s; font-weight: 700; font-size: 0.9rem; }
+        .btn-nav:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(100,255,218,0.4); }
+        .btn-nav:disabled { opacity: 0.4; cursor: not-allowed; }
+        .ejercicio-contenido { flex: 1; overflow-y: auto; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 15px; margin-bottom: 15px; }
+
+        .ejercicio-sopa { display: grid; gap: 3px; justify-content: center; margin: 15px auto; }
+        .ejercicio-sopa .celda { width: 34px; height: 34px; background: #f0f9ff; border: 2px solid #94a3b8; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; color: #1e293b; border-radius: 5px; cursor: pointer; }
+        .ejercicio-sopa .celda.seleccionada { background: #fde047; border-color: #eab308; }
+
+        .ejercicio-completar .banco { background: rgba(255,215,0,0.15); border: 3px dashed var(--gold); border-radius: 15px; padding: 12px; margin-bottom: 15px; display: flex; flex-wrap: wrap; gap: 8px; }
+        .ejercicio-completar .banco span { background: rgba(0,0,0,0.4); padding: 6px 14px; border-radius: 12px; border: 2px solid var(--gold); font-weight: 800; color: var(--gold); cursor: pointer; }
+        .ejercicio-completar .banco span.usada { opacity: 0.4; text-decoration: line-through; }
+        .ejercicio-completar .oracion { background: rgba(0,0,0,0.3); padding: 12px 15px; border-radius: 12px; margin-bottom: 10px; font-size: 1rem; line-height: 1.7; color: var(--text-main); }
+        .ejercicio-completar .hueco { display: inline-block; min-width: 130px; border-bottom: 2px solid var(--leaf-green); padding: 2px 8px; color: var(--leaf-green); font-weight: 800; text-align: center; cursor: pointer; background: rgba(100,255,218,0.1); }
+        .ejercicio-completar .hueco.lleno { background: rgba(100,255,218,0.3); color: white; }
+
+        .ejercicio-relacionar { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .ejercicio-relacionar .columna { display: flex; flex-direction: column; gap: 10px; }
+        .ejercicio-relacionar .item { background: rgba(100,255,218,0.1); padding: 12px 15px; border-radius: 12px; border: 2px solid var(--leaf-green); font-weight: 700; color: var(--text-main); cursor: pointer; }
+        .ejercicio-relacionar .item.seleccionado { background: rgba(255,215,0,0.3); border-color: var(--gold); color: var(--gold); }
+        .ejercicio-relacionar .item.conectado { background: rgba(100,255,218,0.3); border-color: var(--leaf-green); }
+
+        .ejercicio-vf .item { display: flex; justify-content: space-between; align-items: center; gap: 15px; background: rgba(0,0,0,0.3); padding: 12px 15px; border-radius: 12px; margin-bottom: 10px; color: var(--text-main); }
+        .ejercicio-vf .item span { flex: 1; font-size: 0.95rem; }
+        .ejercicio-vf .item .botones { display: flex; gap: 8px; }
+        .ejercicio-vf .btn-vf { width: 45px; height: 45px; border-radius: 12px; border: 3px solid; font-size: 1.3rem; cursor: pointer; background: transparent; font-weight: 700; }
+        .ejercicio-vf .btn-vf.v { border-color: #22c55e; color: #22c55e; }
+        .ejercicio-vf .btn-vf.f { border-color: #ef4444; color: #ef4444; }
+        .ejercicio-vf .btn-vf.seleccionado { background: var(--gold); border-color: var(--gold); color: var(--bg-dark); }
+
+        .ejercicio-crucigrama .pista-row { display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,0.3); padding: 10px 15px; border-radius: 12px; margin-bottom: 8px; flex-wrap: wrap; color: var(--text-main); }
+        .ejercicio-crucigrama .pista-row .num { background: var(--leaf-green); color: var(--bg-dark); width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; }
+        .ejercicio-crucigrama .pista-row .pista { flex: 1; font-size: 0.9rem; font-weight: 700; min-width: 200px; }
+        .ejercicio-crucigrama .pista-row .casillas { display: flex; gap: 3px; flex-wrap: wrap; }
+        .ejercicio-crucigrama .pista-row .casilla { width: 30px; height: 30px; border: 2px solid var(--leaf-green); border-radius: 5px; text-align: center; font-size: 1rem; color: var(--leaf-green); background: rgba(0,0,0,0.3); font-weight: 700; }
+
+        .ejercicio-nombre .item { display: flex; align-items: center; gap: 15px; background: rgba(100,255,218,0.1); border: 3px solid var(--leaf-green); border-radius: 15px; padding: 15px 20px; margin-bottom: 12px; }
+        .ejercicio-nombre .item .pista-icono { font-size: 2.5rem; flex-shrink: 0; }
+        .ejercicio-nombre .item .descripcion { flex: 1; font-weight: 700; color: var(--text-main); font-size: 1rem; }
+        .ejercicio-nombre .item input { width: 200px; padding: 10px; border: 2px solid var(--leaf-green); border-radius: 10px; text-align: center; font-size: 1rem; font-weight: 700; background: rgba(0,0,0,0.3); color: var(--leaf-green); }
+        .ejercicio-nombre .item input:focus { outline: 3px solid var(--gold); }
+
+        .ejercicio-preguntas .pregunta { background: rgba(0,0,0,0.3); padding: 15px; border-radius: 12px; margin-bottom: 12px; color: var(--text-main); }
+        .ejercicio-preguntas .pregunta p { font-weight: 700; margin-bottom: 8px; }
+        .ejercicio-preguntas .pregunta textarea { width: 100%; min-height: 70px; padding: 10px; border: 2px solid var(--leaf-green); border-radius: 10px; font-family: inherit; font-size: 0.95rem; resize: vertical; background: rgba(0,0,0,0.3); color: var(--text-main); }
+
+        .ejercicio-clasificar .categorias { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 15px; }
+        .ejercicio-clasificar .categoria { background: rgba(100,255,218,0.08); border: 3px solid var(--leaf-green); border-radius: 15px; padding: 12px; min-height: 180px; }
+        .ejercicio-clasificar .categoria h5 { color: var(--gold); text-align: center; margin-bottom: 10px; font-size: 0.95rem; font-weight: 700; }
+        .ejercicio-clasificar .categoria .zona { min-height: 130px; border: 2px dashed var(--text-dim); border-radius: 10px; padding: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; }
+
+        .palabras-suelta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; padding: 10px; background: rgba(255,215,0,0.1); border-radius: 12px; border: 2px dashed var(--gold); }
+        .palabras-suelta .palabra-chip { background: rgba(0,0,0,0.4); padding: 8px 14px; border-radius: 12px; border: 2px solid var(--gold); font-weight: 800; color: var(--gold); cursor: pointer; }
+
+        .ejercicio-escribir .palabra-bloque { background: rgba(100,255,218,0.08); border: 2px solid var(--leaf-green); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+        .ejercicio-escribir .palabra-bloque h5 { color: var(--gold); margin-bottom: 6px; font-weight: 700; }
+        .ejercicio-escribir .palabra-bloque textarea { width: 100%; min-height: 55px; padding: 8px; border: 2px solid var(--leaf-green); border-radius: 8px; font-family: inherit; font-size: 0.95rem; resize: vertical; background: rgba(0,0,0,0.3); color: var(--text-main); }
+
+        .ejercicio-autoevaluacion .item { display: flex; align-items: center; gap: 12px; padding: 12px; background: rgba(0,0,0,0.3); border-radius: 12px; margin-bottom: 8px; color: var(--text-main); }
+        .ejercicio-autoevaluacion .item input[type="checkbox"] { width: 24px; height: 24px; accent-color: var(--leaf-green); cursor: pointer; }
+
+        .pdf-loading { position: fixed; inset: 0; background: rgba(10,25,47,0.95); backdrop-filter: blur(8px); z-index: 10000; display: none; flex-direction: column; align-items: center; justify-content: center; color: var(--leaf-green); gap: 20px; }
+        .pdf-loading.activo { display: flex; }
+        .pdf-loading .spinner { width: 70px; height: 70px; border: 8px solid rgba(100,255,218,0.2); border-top-color: var(--leaf-green); border-radius: 50%; animation: girarSpinner 1s linear infinite; }
+        .pdf-loading .texto-carga { font-size: 1.4rem; font-weight: 700; text-align: center; padding: 0 20px; }
+        @keyframes girarSpinner { to { transform: rotate(360deg); } }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8em; }
+            .board { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+            .modal-content { padding: 15px; height: 95vh; }
+            .game-question-box { font-size: 1.1em; padding: 15px; }
+            .nikki-avatar { font-size: 5em; }
+            .mind-node { padding: 15px; }
+            .close-btn { width: 45px; height: 45px; font-size: 1.8em; top: 10px; right: 15px; }
+            .ejercicio-clasificar .categorias { grid-template-columns: 1fr; }
+            .ejercicio-relacionar { grid-template-columns: 1fr; }
+            .ejercicio-nombre .item { flex-direction: column; text-align: center; }
+            .ejercicio-nombre .item input { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+    <div class="fairy fairy-1">🧚‍♀️</div>
+    <div class="fairy fairy-2">🧚‍♂️</div>
+    <div class="butterfly butterfly-1">🦋</div>
+    <div class="butterfly butterfly-2">🦋</div>
+
+    <header>
+        <h1>🌳 El Bosque de la Comprensión Lectora 🌳</h1>
+        <p>¡Hola amiguito! Explora los portales mágicos, aprende palabras nuevas y juega para volverte un súper lector. ¡El bosque te espera!</p>
+        <div class="frase-motivacional">✨ "Leer es viajar sin mover los pies. ¡Cada libro es un nuevo mundo por descubrir!" ✨</div>
+        <div class="icono-gigante-deco">📖🌳</div>
+    </header>
+
+    <div class="board">
+        <div class="node-btn" onclick="openModal('modal-intro')">
+            <div class="node-icon">📜</div><div class="node-title">Contexto</div><div class="node-desc">El desafío del lector</div>
+        </div>
+        <div class="node-btn" onclick="openModal('modal-literal')">
+            <div class="node-icon">🔍</div><div class="node-title">1. Literal</div><div class="node-desc">Datos explícitos</div>
+        </div>
+        <div class="node-btn" onclick="openModal('modal-inferencial')">
+            <div class="node-icon">🧠</div><div class="node-title">2. Inferencial</div><div class="node-desc">Leer entre líneas</div>
+        </div>
+        <div class="node-btn" onclick="openModal('modal-critica')">
+            <div class="node-icon">⚖️</div><div class="node-title">3. Crítica</div><div class="node-desc">Evaluar y juzgar</div>
+        </div>
+        <div class="node-btn" onclick="openModal('modal-apreciativa')">
+            <div class="node-icon">❤️</div><div class="node-title">4. Apreciativa</div><div class="node-desc">Conectar emocionalmente</div>
+        </div>
+        <div class="node-btn" onclick="openModal('modal-diccionario')" style="border-color: var(--gold);">
+            <div class="node-icon">📖</div><div class="node-title" style="color: var(--leaf-green);">Diccionario Mágico</div><div class="node-desc">Aprende nuevas palabras</div>
+        </div>
+        <div class="node-btn" onclick="openModal('modal-juego')" style="border-color: var(--nikki-pink); background: rgba(232, 67, 147, 0.15);">
+            <div class="node-icon">🎮</div><div class="node-title" style="color: var(--nikki-pink);">¡Juego de Preguntas!</div><div class="node-desc">10 desafíos te esperan</div>
+        </div>
+        <div class="node-btn" onclick="abrirEjercicios()" style="border-color: var(--gold); background: rgba(255,215,0,0.15);">
+            <div class="node-icon">📝</div><div class="node-title" style="color: var(--gold);">Hojas de Trabajo</div><div class="node-desc">10 hojas para responder</div>
+        </div>
+    </div>
+
+    <!-- MODAL INTRO -->
+    <div class="modal-overlay" id="modal-intro">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('modal-intro')">🏠</button>
+            <h2 class="modal-title">📜 Contexto: El Desafío del Lector</h2>
+            <div class="mind-map-container">
+                <div class="mind-node">
+                    <div class="mind-node-icon">🧭</div><h4>El Viaje Comienza</h4>
+                    <p>Para entender un cuento, una historia o lo que pasa en el mundo, ¡no basta con leer las palabras! Hay que entender qué nos quieren decir.</p>
+                    <div class="highlight-box"><p>No se trata solo de leer, sino de entender qué dicen, por qué lo dicen y qué podemos aprender.</p></div>
+                </div>
+                <div class="mind-node">
+                    <div class="mind-node-icon">🎯</div><h4>El Propósito</h4>
+                    <p>Si no practicas los 4 niveles de la comprensión lectora, será muy difícil responder las preguntas de la escuela. ¡Pero aquí lo vas a aprender!</p>
+                    <ul><li>📚 En Historia: entender qué pasó</li><li>🔬 En Ciencias: entender experimentos</li><li>📖 En Literatura: conocer personajes</li><li>🧮 En Matemáticas: resolver problemas</li></ul>
+                </div>
+                <div class="mind-node">
+                    <div class="mind-node-icon">💡</div><h4>La Solución</h4>
+                    <p>La comprensión lectora es como un músculo: ¡se entrena! Con estos bloques y consejos, vas a reforzar tu habilidad.</p>
+                    <p><strong>¡Este bosque encantado es tu campo de entrenamiento!</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL LITERAL -->
+    <div class="modal-overlay" id="modal-literal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('modal-literal')">🏠</button>
+            <h2 class="modal-title">🔍 1. Comprensión Literal</h2>
+            <div class="mind-map-container">
+                <div class="mind-node">
+                    <div class="mind-node-icon">📖</div><h4>¿Qué es?</h4>
+                    <p>¡Es el nivel más fácil! Consiste en encontrar los datos que están escritos directamente en el texto.</p>
+                    <div class="highlight-box"><p><strong>Preguntas típicas:</strong> ¿Quién? ¿Qué? ¿Cuándo? ¿Dónde? ¿Cómo?</p></div>
+                </div>
+                <div class="mind-node">
+                    <div class="mind-node-icon">⚠️</div><h4>Si no lo practicas...</h4>
+                    <p>Te costará responder preguntas directas como: <em>¿Qué ocurrió? ¿Cuál es el procedimiento?</em></p>
+                </div>
+                <div class="mind-node">
+                    <div class="mind-node-icon">💡</div><h4>Tip para mejorar</h4>
+                    <p>Subraya las palabras clave mientras lees. Hazte preguntas básicas: ¿Quién es el personaje principal? ¿Dónde ocurre?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL INFERENCIAL -->
+    <div class="modal-overlay" id="modal-inferencial">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('modal-inferencial')">🏠</button>
+            <h2 class="modal-title">🧠 2. Comprensión Inferencial</h2>
+            <div class="mind-map-container">
+                <div class="mind-node">
+                    <div class="mind-node-icon">🔎</div><h4>¿Qué es?</h4>
+                    <p>¡Es como ser un súper detective! Aquí no lees las palabras exactas, sino que deduces lo que está pasando.</p>
+                    <div class="highlight-box"><p><strong>Ejemplo:</strong> Si el texto dice "Juan salió corriendo con paraguas", tú deduces que está lloviendo.</p></div>
+                </div>
+                <div class="mind-node">
+                    <div class="mind-node-icon">📉</div><h4>Si no lo practicas...</h4>
+                    <p>Te será difícil analizar ciencias o historia, deducir por qué pasan las cosas o predecir qué pasará después.</p>
+                </div>
+                <div class="mind-node">
+                    <div class="mind-node-icon">💡</div><h4>Tip para mejorar</h4>
+                    <p>Pregúntate: "¿Qué me quiere decir el autor sin decirlo directamente?". Piensa en lo que sabes del mundo.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CRITICA -->
+    <div class="modal-overlay" id="modal-critica">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('modal-critica')">🏠</button>
+            <h2 class="modal-title">⚖️ 3. Comprensión Crítica</h2>
+            <div class="mind-map-container">
+                <div class="mind-node">
+                    <div class="mind-node-icon">🤔</div><h4>¿Qué es?</h4>
+                    <p>Aquí no solo entiendes el texto, ¡también lo cuestionas! Te preguntas si lo que dice es verdad, justo o si hay otra forma de verlo.</p>
+                    <div class="highlight-box"><p><strong>Preguntas clave:</strong> ¿Estás de acuerdo con el autor? ¿Por qué?</p></div>
+                </div>
+                <div class="mind-node">
+                    <div class="mind-node-icon">❌</div><h4>Si no lo practicas...</h4>
+                    <p>No podrías analizar textos, dar tu opinión o desarrollar tus propias ideas.</p>
+                </div>
+                <div class="mind-node">
+                    <div class="mind-node-icon">💡</div><h4>Tip para mejorar</h4>
+                    <p>Conviértete en un detective de la verdad. Pregúntate: "¿Quién escribió esto? ¿Por qué lo dice?"</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL APRECIATIVA -->
+    <div class="modal-overlay" id="modal-apreciativa">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('modal-apreciativa')">🏠</button>
+            <h2 class="modal-title">❤️ 4. Comprensión Apreciativa</h2>
+            <div class="mind-map-container">
+                <div class="mind-node">
+                    <div class="mind-node-icon">🎨</div><h4>¿Qué es?</h4>
+                    <p>¡Es el nivel más bonito! Aquí conectas con tus sentimientos y disfrutas del texto como si fuera una obra de arte.</p>
+                    <div class="highlight-box"><p><strong>Preguntas clave:</strong> ¿Qué sentí al leer esto? ¿Me gustó? ¿Por qué?</p></div>
+                </div>
+                <div class="mind-node">
+                    <div class="mind-node-icon">😢</div><h4>Si no lo practicas...</h4>
+                    <p>No podrías disfrutar ni reflexionar sobre el mensaje o el estilo del texto.</p>
+                </div>
+                <div class="mind-node">
+                    <div class="mind-node-icon">🌟</div><h4>En resumen...</h4>
+                    <p>La comprensión lectora no solo sirve para responder preguntas, sino también para procesar información en cualquier materia.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DICCIONARIO -->
+    <div class="modal-overlay" id="modal-diccionario">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('modal-diccionario')">🏠</button>
+            <h2 class="modal-title">📖 Diccionario Mágico</h2>
+            <p style="text-align: center; color: var(--text-dim); margin-bottom: 15px; font-size: 1.1em;">¡Haz clic en una palabra para descubrir su significado!</p>
+            <div class="dict-grid">
+                <div class="dict-word-btn" onclick="openModal('modal-word-1')"><div class="dict-word-icon">📝</div><div class="dict-word-text">Literal</div></div>
+                <div class="dict-word-btn" onclick="openModal('modal-word-2')"><div class="dict-word-icon">🧩</div><div class="dict-word-text">Inferencial</div></div>
+                <div class="dict-word-btn" onclick="openModal('modal-word-3')"><div class="dict-word-icon">⚖️</div><div class="dict-word-text">Crítica</div></div>
+                <div class="dict-word-btn" onclick="openModal('modal-word-4')"><div class="dict-word-icon">❤️</div><div class="dict-word-text">Apreciativa</div></div>
+                <div class="dict-word-btn" onclick="openModal('modal-word-5')"><div class="dict-word-icon">🌍</div><div class="dict-word-text">Cultura</div></div>
+                <div class="dict-word-btn" onclick="openModal('modal-word-6')"><div class="dict-word-icon">🌿</div><div class="dict-word-text">Biodiversidad</div></div>
+                <div class="dict-word-btn" onclick="openModal('modal-word-7')"><div class="dict-word-icon">🏭</div><div class="dict-word-text">Industrial</div></div>
+                <div class="dict-word-btn" onclick="openModal('modal-word-8')"><div class="dict-word-icon">🗣️</div><div class="dict-word-text">Aculturación</div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-word-1">
+        <div class="modal-content" style="max-width: 600px; border-color: var(--gold);">
+            <button class="close-btn" onclick="closeModal('modal-word-1')">🏠</button>
+            <h2 class="modal-title" style="color: var(--gold);">📝 Literal</h2>
+            <p style="font-size: 1.2em; line-height: 1.7;"><strong>Significado:</strong> Que reproduce exactamente las palabras o el sentido de un texto original.</p>
+            <div class="highlight-box"><p><em>Ejemplo: "El niño lee el cuento y responde qué color era el gato".</em></p></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-word-2">
+        <div class="modal-content" style="max-width: 600px; border-color: var(--leaf-green);">
+            <button class="close-btn" onclick="closeModal('modal-word-2')">🏠</button>
+            <h2 class="modal-title">🧩 Inferencial</h2>
+            <p style="font-size: 1.2em; line-height: 1.7;"><strong>Significado:</strong> Que se deduce o se saca como consecuencia de algo.</p>
+            <div class="highlight-box"><p><em>Ejemplo: "Si el suelo está mojado, infiero que llovió".</em></p></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-word-3">
+        <div class="modal-content" style="max-width: 600px; border-color: var(--danger);">
+            <button class="close-btn" onclick="closeModal('modal-word-3')">🏠</button>
+            <h2 class="modal-title" style="color: var(--danger);">⚖️ Crítica</h2>
+            <p style="font-size: 1.2em; line-height: 1.7;"><strong>Significado:</strong> Capacidad de analizar y juzgar algo.</p>
+            <div class="highlight-box"><p><em>Ejemplo: "¿Estás de acuerdo con lo que dice el autor? ¿Por qué?".</em></p></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-word-4">
+        <div class="modal-content" style="max-width: 600px; border-color: var(--nikki-pink);">
+            <button class="close-btn" onclick="closeModal('modal-word-4')">🏠</button>
+            <h2 class="modal-title" style="color: var(--nikki-pink);">❤️ Apreciativa</h2>
+            <p style="font-size: 1.2em; line-height: 1.7;"><strong>Significado:</strong> Que valora o reconoce el mérito de algo.</p>
+            <div class="highlight-box"><p><em>Ejemplo: "Me gustó el poema porque me hizo sentir feliz".</em></p></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-word-5">
+        <div class="modal-content" style="max-width: 600px; border-color: #3498db;">
+            <button class="close-btn" onclick="closeModal('modal-word-5')">🏠</button>
+            <h2 class="modal-title" style="color: #3498db;">🌍 Cultura</h2>
+            <p style="font-size: 1.2em; line-height: 1.7;"><strong>Significado:</strong> Conjunto de costumbres, ideas, arte y forma de vida de un pueblo.</p>
+            <div class="highlight-box"><p><em>Ejemplo: La cultura maya tiene tradiciones muy antiguas.</em></p></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-word-6">
+        <div class="modal-content" style="max-width: 600px; border-color: var(--moss-green);">
+            <button class="close-btn" onclick="closeModal('modal-word-6')">🏠</button>
+            <h2 class="modal-title" style="color: var(--moss-green);">🌿 Biodiversidad</h2>
+            <p style="font-size: 1.2em; line-height: 1.7;"><strong>Significado:</strong> Variedad de seres vivos que existen en un lugar.</p>
+            <div class="highlight-box"><p><em>Ejemplo: La selva tiene una gran biodiversidad.</em></p></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-word-7">
+        <div class="modal-content" style="max-width: 600px; border-color: var(--wood-brown);">
+            <button class="close-btn" onclick="closeModal('modal-word-7')">🏠</button>
+            <h2 class="modal-title" style="color: var(--wood-brown);">🏭 Industrial</h2>
+            <p style="font-size: 1.2em; line-height: 1.7;"><strong>Significado:</strong> Relacionado con las fábricas y la producción de bienes.</p>
+            <div class="highlight-box"><p><em>Ejemplo: Una fábrica produce desechos industriales.</em></p></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-word-8">
+        <div class="modal-content" style="max-width: 600px; border-color: #9b59b6;">
+            <button class="close-btn" onclick="closeModal('modal-word-8')">🏠</button>
+            <h2 class="modal-title" style="color: #9b59b6;">🗣️ Aculturación</h2>
+            <p style="font-size: 1.2em; line-height: 1.7;"><strong>Significado:</strong> Proceso en el que un grupo adopta las costumbres de otro.</p>
+            <div class="highlight-box"><p><em>Ejemplo: Cuando un pueblo cambia su idioma original por el de los colonizadores.</em></p></div>
+        </div>
+    </div>
+
+    <!-- MODAL JUEGO -->
+    <div class="modal-overlay" id="modal-juego">
+        <div class="modal-content" style="border-color: var(--nikki-pink);">
+            <button class="close-btn" onclick="closeModal('modal-juego')">🏠</button>
+            <h2 class="modal-title" style="color: var(--nikki-pink); border-bottom-color: var(--nikki-pink);">🎮 ¡Juego de Preguntas!</h2>
+            <div id="game-area" class="game-container">
+                <div class="game-header">
+                    <span>Pregunta: <span id="question-counter">1</span> / 10</span>
+                    <span>🏆 Aciertos: <span id="score-counter">0</span></span>
+                </div>
+                <div class="game-question-box" id="question-text">Cargando pregunta...</div>
+                <div class="game-options" id="options-container"></div>
+            </div>
+            <div id="nikki-screen" class="nikki-container">
+                <div class="nikki-avatar">👦🏻✨</div>
+                <div class="nikki-message">
+                    <h3 style="color: var(--nikki-blue); margin-top: 0;">¡Felicidades! 🎉</h3>
+                    <p id="nikki-text">¡Has completado el desafío!</p>
+                </div>
+                <button onclick="restartGame()" style="margin-top: 15px; padding: 15px 30px; font-size: 1.2em; background: var(--nikki-blue); color: white; border: none; border-radius: 20px; cursor: pointer; font-family: inherit;">🔄 Jugar de Nuevo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL EJERCICIOS -->
+    <div class="modal-overlay" id="modal-ejercicios">
+        <div class="modal-content" style="border-color: var(--gold);">
+            <button class="close-btn" onclick="closeModal('modal-ejercicios')">🏠</button>
+            <div class="ejercicio-nav">
+                <button class="btn-nav" id="btn-anterior" onclick="hojaAnterior()">⬅️ Anterior</button>
+                <div class="titulo-hoja" id="titulo-hoja-actual">Hoja 1 de 10</div>
+                <button class="btn-nav" id="btn-siguiente" onclick="hojaSiguiente()">Siguiente ➡️</button>
+            </div>
+            <h2 class="modal-title" id="subtitulo-hoja">Hoja 1</h2>
+            <div class="ejercicio-contenido" id="ejercicio-contenido"></div>
+            <div style="display:flex; gap:10px; margin-top:10px; padding-top:10px; border-top: 2px dashed var(--moss-green);">
+                <button onclick="imprimirHojaActual()" style="flex:1; background: var(--danger); color: white; padding: 14px; border-radius: 20px; font-size: 1rem; font-weight: 700; border: none; cursor: pointer;">🖨️ Imprimir esta hoja</button>
+                <button onclick="imprimirTodasLasHojas()" id="btn-imprimir-todas" style="flex:1; background: linear-gradient(135deg, #7c3aed, #5b21b6); color: white; padding: 14px; border-radius: 20px; font-size: 1rem; font-weight: 700; border: none; cursor: pointer; display:none;">🖨️ Imprimir TODAS las hojas</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="pdf-loading" id="pdfLoading">
+        <div class="spinner"></div>
+        <div class="texto-carga">📚 Generando tus hojas de trabajo...</div>
+    </div>
+
+    <script>
+        const questions = [
+            { question: "¿Qué nivel de comprensión lectora identifica datos explícitos en el texto?", options: ["A) Comprensión Literal", "B) Comprensión Inferencial", "C) Comprensión Crítica"], correct: 0 },
+            { question: "Si un texto dice 'El suelo está mojado' y deduzco que llovió, ¿qué nivel uso?", options: ["A) Literal", "B) Inferencial", "C) Apreciativa"], correct: 1 },
+            { question: "¿Qué nivel implica evaluar la validez de los argumentos?", options: ["A) Literal", "B) Inferencial", "C) Crítica"], correct: 2 },
+            { question: "Conectar emocionalmente con el texto corresponde al nivel...", options: ["A) Apreciativo", "B) Crítico", "C) Literal"], correct: 0 },
+            { question: "¿Cuáles son las principales fuentes de contaminación de los ríos?", options: ["A) Solo desechos industriales", "B) Desechos industriales, agrícolas y domésticos", "C) La pérdida de biodiversidad"], correct: 1 },
+            { question: "Si una cultura pierde sus tradiciones originales, ¿qué podría pasar?", options: ["A) Se vuelve más fuerte", "B) Podría desaparecer o ser reemplazada", "C) No pasa nada"], correct: 1 },
+            { question: "¿Crees que la globalización siempre es perjudicial?", options: ["A) Sí, siempre destruye", "B) No siempre, puede serlo si no se respeta la diversidad", "C) Es totalmente positiva"], correct: 1 },
+            { question: "¿Qué significa la palabra 'Biodiversidad'?", options: ["A) Variedad de seres vivos", "B) Contaminación del agua", "C) Tipo de industria"], correct: 0 },
+            { question: "¿Qué se impone durante la aculturación forzosa?", options: ["A) Solo la religión", "B) La lengua, religión o costumbres", "C) Tradiciones originales"], correct: 1 },
+            { question: "¿Cuál es la mejor manera de usar las redes sociales en culturas tradicionales?", options: ["A) Para visibilizarlas sin presionar cambios", "B) Para obligarlos a cambiar", "C) No usarlas nunca"], correct: 0 }
+        ];
+
+        let currentQuestionIndex = 0, score = 0, isAnswered = false;
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            if (modalId === 'modal-juego') { restartGame(); }
+        }
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) { this.classList.remove('active'); document.body.style.overflow = 'auto'; }
+            });
+        });
+
+        function loadQuestion() {
+            isAnswered = false;
+            const questionData = questions[currentQuestionIndex];
+            document.getElementById('question-counter').textContent = currentQuestionIndex + 1;
+            document.getElementById('score-counter').textContent = score;
+            document.getElementById('question-text').textContent = questionData.question;
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            questionData.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'game-option-btn';
+                btn.textContent = option;
+                btn.onclick = () => selectAnswer(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selectedIndex, btn) {
+            if (isAnswered) return;
+            isAnswered = true;
+            const questionData = questions[currentQuestionIndex];
+            const buttons = document.querySelectorAll('.game-option-btn');
+            buttons.forEach(b => b.disabled = true);
+            if (selectedIndex === questionData.correct) {
+                score++;
+                btn.style.backgroundColor = "rgba(39,174,96,0.5)";
+                btn.style.borderColor = "#2ecc71";
+            } else {
+                btn.style.backgroundColor = "rgba(192,57,43,0.5)";
+                btn.style.borderColor = "#e74c3c";
+                buttons[questionData.correct].style.borderColor = "#2ecc71";
+            }
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) { setTimeout(loadQuestion, 800); }
+            else { setTimeout(showNikkiScreen, 800); }
+        }
+
+        function showNikkiScreen() {
+            document.getElementById('game-area').style.display = 'none';
+            document.getElementById('nikki-screen').style.display = 'flex';
+            let message = "";
+            if (score === 10) message = "¡Eres un GENIO de la comprensión lectora! 🏆";
+            else if (score >= 7) message = "¡Muy bien! 🌟 Tienes un gran potencial.";
+            else if (score >= 4) message = "¡Buen intento! 💪 La práctica hace al maestro.";
+            else message = "¡No te rindas! 🌱 Cada error es una oportunidad.";
+            document.getElementById('nikki-text').innerHTML = `${message}<br><br>Tu puntuación: <strong>${score} / 10</strong>`;
+        }
+
+        function restartGame() {
+            currentQuestionIndex = 0; score = 0;
+            document.getElementById('game-area').style.display = 'block';
+            document.getElementById('nikki-screen').style.display = 'none';
+            loadQuestion();
+        }
+
+        const CONFIG_EJERCICIOS = {
+            titulo: "Bosque de Comprensión Lectora",
+            subtitulo: "Aventura de Comprensión",
+            materia: "Lenguaje",
+            colorPrimario: [100, 255, 218],
+            colorSecundario: [46, 139, 87],
+            nombreArchivo: "Ejercicios_Bosque_Lector",
+            hojas: [
+                { titulo: "Hoja 1: Sopa de Letras - Niveles", tipo: "sopa", instrucciones: "Encuentra los 4 niveles y conceptos de la comprensión lectora.", contenido: { palabras: ["LITERAL","INFERENCIAL","CRITICA","APRECIATIVA","LECTURA","TEXTO","AUTOR","IDEAS","DEDUCIR","JUZGAR"], tamano: 14 } },
+                { titulo: "Hoja 2: Completar Oraciones", tipo: "completar", instrucciones: "Completa con las palabras del recuadro.", contenido: { banco: ["literal","inferencial","critica","apreciativa","cultura"], oraciones: ["La comprensión ___________ busca datos explícitos.","La comprensión ___________ lee entre líneas.","La comprensión ___________ evalúa el texto.","La comprensión ___________ valora emocionalmente.","La ___________ es parte importante del texto."] } },
+                { titulo: "Hoja 3: Relacionar Niveles", tipo: "relacionar", instrucciones: "Une cada nivel con su descripción.", contenido: { columnaA: ["Literal","Inferencial","Critica","Apreciativa"], columnaB: ["Emociones","Datos explicitos","Deducciones","Juicios"] } },
+                { titulo: "Hoja 4: Verdadero o Falso", tipo: "verdadero_falso", instrucciones: "Escribe V o F.", contenido: { items: ["Literal busca datos explícitos. ( )","Inferencial deduce. ( )","Critica solo describe. ( )","Apreciativa conecta emociones. ( )","Los 4 niveles importan. ( )","El literal es el más complejo. ( )","La crítica evalúa. ( )","La inferencial lee entre líneas. ( )","Se usan en todas las materias. ( )","Solo sirve para Lenguaje. ( )"] } },
+                { titulo: "Hoja 5: Preguntas de Comprensión", tipo: "preguntas", instrucciones: "Responde las siguientes preguntas.", contenido: { preguntas: ["¿Qué es la comprensión lectora?","¿Cuáles son los 4 niveles?","¿Qué hace el nivel inferencial?","¿Por qué importa el nivel crítico?","¿En qué materias se aplica la comprensión?"] } },
+                { titulo: "Hoja 6: Clasificar Preguntas", tipo: "clasificar", instrucciones: "Clasifica cada pregunta según el nivel al que pertenece.", contenido: { categorias: ["Literal","Inferencial","Critico"], palabras: ["¿Qué pasó?","¿Por qué?","¿Estás de acuerdo?","¿Quién es?","¿Qué pasará?","¿Es correcto?","¿Dónde?","¿Cómo se sintió?","¿Es justo?","¿Cuándo?"] } },
+                { titulo: "Hoja 7: Escribir Oraciones", tipo: "escribir", instrucciones: "Escribe una oración con cada palabra.", contenido: { palabras: ["Lectura","Comprensión","Literal","Inferencial","Crítica","Apreciativa","Texto","Autor","Ideas","Deducción"] } },
+                { titulo: "Hoja 8: Crucigrama Lector", tipo: "crucigrama", instrucciones: "Completa el crucigrama.", contenido: { palabras: [{ palabra: "LECTURA", pista: "Comprender textos" },{ palabra: "LITERAL", pista: "Datos explícitos" },{ palabra: "CRITICA", pista: "Evaluar" },{ palabra: "TEXTO", pista: "Conjunto de oraciones" },{ palabra: "AUTOR", pista: "Quien escribe" }] } },
+                { titulo: "Hoja 9: Escribe el Nombre Correcto", tipo: "nombre", instrucciones: "Observa cada pista y escribe el nivel o concepto correcto.", contenido: { items: [{ icono: "🔍", pista: "Nivel que busca datos explícitos en el texto", respuesta: "Literal" },{ icono: "🧠", pista: "Nivel que deduce lo que no está escrito", respuesta: "Inferencial" },{ icono: "⚖️", pista: "Nivel que evalúa y juzga el texto", respuesta: "Critica" },{ icono: "❤️", pista: "Nivel que conecta emocionalmente con el texto", respuesta: "Apreciativa" },{ icono: "📖", pista: "Proceso de entender lo que leemos", respuesta: "Comprension" },{ icono: "✍️", pista: "Persona que escribe el texto", respuesta: "Autor" }] } },
+                { titulo: "Hoja 10: Autoevaluación", tipo: "autoevaluacion", instrucciones: "Marca los aprendizajes que lograste.", contenido: { items: ["Entiendo la comprensión lectora.","Conozco los 4 niveles.","Identifico datos explícitos (literal).","Deduzco información (inferencial).","Evalúo un texto (crítica).","Conecto emocionalmente (apreciativa).","Uso comprensión en todas las materias.","Mejoro mi lectura cada día.","Disfruto leer.","La lectura me ayuda a aprender."] } }
+            ]
+        };
+
+        let hojaActual = 0;
+
+        function abrirEjercicios() {
+            hojaActual = 0;
+            renderHojaActual();
+            openModal('modal-ejercicios');
+        }
+
+        function renderHojaActual() {
+            const hoja = CONFIG_EJERCICIOS.hojas[hojaActual];
+            document.getElementById('titulo-hoja-actual').innerText = `Hoja ${hojaActual + 1} de ${CONFIG_EJERCICIOS.hojas.length}`;
+            document.getElementById('subtitulo-hoja').innerText = hoja.titulo;
+            document.getElementById('btn-anterior').disabled = hojaActual === 0;
+            document.getElementById('btn-siguiente').disabled = hojaActual === CONFIG_EJERCICIOS.hojas.length - 1;
+            const btnTodas = document.getElementById('btn-imprimir-todas');
+            if (hojaActual === CONFIG_EJERCICIOS.hojas.length - 1) btnTodas.style.display = 'block';
+            else btnTodas.style.display = 'none';
+            const cont = document.getElementById('ejercicio-contenido');
+            let html = `<div style="background:rgba(255,215,0,0.15); padding:12px 18px; border-radius:12px; margin-bottom:15px; border-left:5px solid var(--gold); color: var(--gold);"><strong>📋 Instrucciones:</strong> ${hoja.instrucciones}</div>`;
+            switch (hoja.tipo) {
+                case 'sopa': html += renderSopaInteractiva(hoja.contenido); break;
+                case 'completar': html += renderCompletarInteractivo(hoja.contenido); break;
+                case 'relacionar': html += renderRelacionarInteractivo(hoja.contenido); break;
+                case 'verdadero_falso': html += renderVFInteractivo(hoja.contenido); break;
+                case 'crucigrama': html += renderCrucigramaInteractivo(hoja.contenido); break;
+                case 'nombre': html += renderNombreInteractivo(hoja.contenido); break;
+                case 'preguntas': html += renderPreguntasInteractivo(hoja.contenido); break;
+                case 'clasificar': html += renderClasificarInteractivo(hoja.contenido); break;
+                case 'escribir': html += renderEscribirInteractivo(hoja.contenido); break;
+                case 'autoevaluacion': html += renderAutoInteractivo(hoja.contenido); break;
+            }
+            cont.innerHTML = html;
+            cont.scrollTop = 0;
+        }
+
+        function hojaAnterior() { if (hojaActual > 0) { hojaActual--; renderHojaActual(); } }
+        function hojaSiguiente() { if (hojaActual < CONFIG_EJERCICIOS.hojas.length - 1) { hojaActual++; renderHojaActual(); } }
+
+        function renderSopaInteractiva(cont) {
+            const tamano = cont.tamano;
+            const grid = Array(tamano).fill(null).map(() => Array(tamano).fill(''));
+            const dirs = [{ dx: 1, dy: 0 }, { dx: 0, dy: 1 }, { dx: 1, dy: 1 }, { dx: -1, dy: 1 }];
+            cont.palabras.forEach(palabra => {
+                let ok = false, int = 0;
+                while (!ok && int < 150) {
+                    const d = dirs[Math.floor(Math.random() * dirs.length)];
+                    const f = Math.floor(Math.random() * tamano);
+                    const c = Math.floor(Math.random() * tamano);
+                    let puede = true;
+                    for (let i = 0; i < palabra.length; i++) {
+                        const ff = f + i * d.dy, cc = c + i * d.dx;
+                        if (ff < 0 || ff >= tamano || cc < 0 || cc >= tamano) { puede = false; break; }
+                        if (grid[ff][cc] !== '' && grid[ff][cc] !== palabra[i]) { puede = false; break; }
+                    }
+                    if (puede) { for (let i = 0; i < palabra.length; i++) grid[f + i * d.dy][c + i * d.dx] = palabra[i]; ok = true; }
+                    int++;
+                }
+            });
+            const letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            for (let f = 0; f < tamano; f++) for (let c = 0; c < tamano; c++) if (grid[f][c] === '') grid[f][c] = letras[Math.floor(Math.random() * letras.length)];
+            let html = '<div style="text-align:center;"><div class="ejercicio-sopa" style="grid-template-columns: repeat(' + tamano + ', 34px); display:inline-grid;">';
+            for (let f = 0; f < tamano; f++) for (let c = 0; c < tamano; c++) html += `<div class="celda" onclick="this.classList.toggle('seleccionada')">${grid[f][c]}</div>`;
+            html += '</div></div>';
+            html += '<div style="background:rgba(255,215,0,0.15); padding:12px; border-radius:12px; margin-top:15px; color: var(--gold);"><strong>🔍 Palabras a buscar:</strong> ' + cont.palabras.join(' • ') + '</div>';
+            return html;
+        }
+
+        function renderCompletarInteractivo(cont) {
+            let html = '<div class="ejercicio-completar"><div class="banco">';
+            cont.banco.forEach((p, i) => html += `<span onclick="usarPalabra(this)" id="palabra-${i}">${p}</span>`);
+            html += '</div>';
+            cont.oraciones.forEach((o, i) => {
+                let oracionHTML = o.replace(/___________/g, `<span class="hueco" onclick="colocarPalabra(this)" id="hueco-${i}">___________</span>`);
+                html += `<div class="oracion"><strong>${i + 1}.</strong> ${oracionHTML}</div>`;
+            });
+            html += '</div>';
+            return html;
+        }
+        let palabraSeleccionada = null;
+        function usarPalabra(el) {
+            if (el.classList.contains('usada')) return;
+            document.querySelectorAll('.banco span').forEach(p => p.style.transform = 'scale(1)');
+            el.style.transform = 'scale(1.1)';
+            palabraSeleccionada = el;
+        }
+        function colocarPalabra(el) {
+            if (!palabraSeleccionada) return;
+            el.textContent = palabraSeleccionada.textContent;
+            el.classList.add('lleno');
+            palabraSeleccionada.classList.add('usada');
+            palabraSeleccionada = null;
+        }
+
+        function renderRelacionarInteractivo(cont) {
+            let html = '<div class="ejercicio-relacionar"><div class="columna">';
+            cont.columnaA.forEach((item, i) => html += `<div class="item" onclick="seleccionarItem(this)">${i + 1}. ${item}</div>`);
+            html += '</div><div class="columna">';
+            const colB = [...cont.columnaB].sort(() => Math.random() - 0.5);
+            colB.forEach((item, i) => html += `<div class="item" onclick="seleccionarItem(this)">${String.fromCharCode(65 + i)}. ${item}</div>`);
+            html += '</div></div>';
+            return html;
+        }
+        let itemSeleccionado = null;
+        function seleccionarItem(el) {
+            if (!itemSeleccionado) { itemSeleccionado = el; el.classList.add('seleccionado'); }
+            else {
+                if (itemSeleccionado === el) { el.classList.remove('seleccionado'); itemSeleccionado = null; return; }
+                itemSeleccionado.classList.remove('seleccionado'); itemSeleccionado.classList.add('conectado');
+                el.classList.add('conectado'); itemSeleccionado = null;
+            }
+        }
+
+        function renderVFInteractivo(cont) {
+            let html = '<div class="ejercicio-vf">';
+            cont.items.forEach((item, i) => {
+                html += `<div class="item"><span><strong>${i + 1}.</strong> ${item.replace('( )', '')}</span><div class="botones"><button class="btn-vf v" onclick="marcarVF(this)">V</button><button class="btn-vf f" onclick="marcarVF(this)">F</button></div></div>`;
+            });
+            html += '</div>';
+            return html;
+        }
+        function marcarVF(btn) {
+            btn.parentElement.querySelectorAll('.btn-vf').forEach(b => b.classList.remove('seleccionado'));
+            btn.classList.add('seleccionado');
+        }
+
+        function renderCrucigramaInteractivo(cont) {
+            let html = '<div class="ejercicio-crucigrama">';
+            cont.palabras.forEach((item, i) => {
+                html += `<div class="pista-row"><div class="num">${i + 1}</div><div class="pista">${item.pista}</div><div class="casillas">`;
+                for (let c = 0; c < item.palabra.length; c++) html += `<input type="text" maxlength="1" class="casilla" oninput="saltarSiguiente(this)">`;
+                html += `</div></div>`;
+            });
+            html += '</div>';
+            return html;
+        }
+        function saltarSiguiente(input) {
+            if (input.value.length === 1) {
+                const next = input.nextElementSibling;
+                if (next) next.focus();
+            }
+        }
+
+        function renderNombreInteractivo(cont) {
+            let html = '<div class="ejercicio-nombre">';
+            cont.items.forEach((item, i) => {
+                html += `<div class="item"><div class="pista-icono">${item.icono}</div><div class="descripcion"><strong>${i + 1}.</strong> ${item.pista}</div><input type="text" placeholder="Escribe aqui..."></div>`;
+            });
+            html += '</div>';
+            return html;
+        }
+
+        function renderPreguntasInteractivo(cont) {
+            let html = '<div class="ejercicio-preguntas">';
+            cont.preguntas.forEach((p, i) => {
+                html += `<div class="pregunta"><p><strong>${i + 1}.</strong> ${p}</p><textarea placeholder="Escribe tu respuesta aqui..."></textarea></div>`;
+            });
+            html += '</div>';
+            return html;
+        }
+
+        function renderClasificarInteractivo(cont) {
+            let html = '<div class="palabras-suelta">';
+            cont.palabras.forEach(p => html += `<span class="palabra-chip" onclick="seleccionarParaClasificar(this)">${p}</span>`);
+            html += '</div>';
+            html += '<p style="text-align:center; color: var(--gold); font-weight:700; margin-bottom:10px;">Selecciona una palabra y luego haz clic en su categoría.</p>';
+            html += '<div class="ejercicio-clasificar"><div class="categorias">';
+            cont.categorias.forEach((cat, i) => {
+                html += `<div class="categoria" onclick="colocarEnCategoria(${i})"><h5>${cat}</h5><div class="zona" id="zona-cat-${i}"></div></div>`;
+            });
+            html += '</div></div>';
+            return html;
+        }
+        let palabraParaClasificar = null;
+        function seleccionarParaClasificar(el) {
+            if (el.classList.contains('usada')) return;
+            if (palabraParaClasificar) palabraParaClasificar.style.borderColor = 'var(--gold)';
+            palabraParaClasificar = el;
+            el.style.borderColor = 'white';
+        }
+        function colocarEnCategoria(idx) {
+            if (!palabraParaClasificar) return;
+            const chip = palabraParaClasificar;
+            chip.style.background = 'rgba(100,255,218,0.3)'; chip.style.borderColor = 'var(--leaf-green)';
+            chip.classList.add('usada');
+            document.getElementById(`zona-cat-${idx}`).appendChild(chip);
+            palabraParaClasificar = null;
+        }
+
+        function renderEscribirInteractivo(cont) {
+            let html = '<div class="ejercicio-escribir">';
+            cont.palabras.forEach((p, i) => {
+                html += `<div class="palabra-bloque"><h5>${i + 1}. ${p}</h5><textarea placeholder="Escribe tu oración aquí..."></textarea></div>`;
+            });
+            html += '</div>';
+            return html;
+        }
+
+        function renderAutoInteractivo(cont) {
+            let html = '<div class="ejercicio-autoevaluacion">';
+            cont.items.forEach(item => {
+                html += `<label class="item"><input type="checkbox"><span>${item}</span></label>`;
+            });
+            html += '</div>';
+            return html;
+        }
+
+        // ═══════════════════════════════════════════════════════════════
+        // SISTEMA DE IMPRESIÓN PDF - FORMATO CARTA VERTICAL
+        // ═══════════════════════════════════════════════════════════════
+
+        async function imprimirHojaActual() {
+            const loading = document.getElementById('pdfLoading');
+            loading.classList.add('activo');
+            try {
+                const hoja = CONFIG_EJERCICIOS.hojas[hojaActual];
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'letter' });
+                const config = CONFIG_EJERCICIOS;
+                const anchoPag = doc.internal.pageSize.getWidth();
+                const altoPag = doc.internal.pageSize.getHeight();
+                const margen = 15;
+                dibujarEncabezado(doc, config, hoja.titulo, anchoPag, hojaActual + 1);
+                let y = 48;
+                doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.setTextColor(60, 60, 60);
+                doc.text('Nombre: _________________________________', margen, y);
+                doc.text('Fecha: _______________', anchoPag - margen - 45, y);
+                y += 8;
+                doc.text('Grado y Seccion: ______________________', margen, y);
+                doc.text('Punteo: _______ / 10', anchoPag - margen - 40, y);
+                y += 10;
+                doc.setDrawColor(config.colorPrimario[0], config.colorPrimario[1], config.colorPrimario[2]);
+                doc.setLineWidth(0.8); doc.line(margen, y, anchoPag - margen, y);
+                y += 8;
+                doc.setFontSize(11); doc.setFont('helvetica', 'bold');
+                doc.setTextColor(config.colorPrimario[0], config.colorPrimario[1], config.colorPrimario[2]);
+                doc.text('Instrucciones:', margen, y); y += 6;
+                doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40); doc.setFontSize(10);
+                const instr = doc.splitTextToSize(hoja.instrucciones, anchoPag - margen * 2);
+                doc.text(instr, margen, y); y += instr.length * 5 + 8;
+                dibujarPorTipo(doc, hoja, margen, y, anchoPag, config);
+                dibujarPiePagina(doc, config, anchoPag, altoPag, hojaActual + 1);
+                doc.save(`Hoja_${hojaActual + 1}_${config.nombreArchivo}.pdf`);
+                loading.classList.remove('activo');
+            } catch (error) {
+                console.error(error);
+                alert('Error al generar PDF.');
+                loading.classList.remove('activo');
+            }
+        }
+
+        async function imprimirTodasLasHojas() {
+            const loading = document.getElementById('pdfLoading');
+            loading.classList.add('activo');
+            try {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'letter' });
+                const config = CONFIG_EJERCICIOS;
+                const anchoPag = doc.internal.pageSize.getWidth();
+                const altoPag = doc.internal.pageSize.getHeight();
+                const margen = 15;
+                dibujarPortada(doc, config, anchoPag, altoPag);
+                for (let i = 0; i < config.hojas.length; i++) {
+                    doc.addPage();
+                    const hoja = config.hojas[i];
+                    dibujarEncabezado(doc, config, hoja.titulo, anchoPag, i + 1);
+                    let y = 48;
+                    doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.setTextColor(60, 60, 60);
+                    doc.text('Nombre: _________________________________', margen, y);
+                    doc.text('Fecha: _______________', anchoPag - margen - 45, y);
+                    y += 8;
+                    doc.text('Grado y Seccion: ______________________', margen, y);
+                    doc.text('Punteo: _______ / 10', anchoPag - margen - 40, y);
+                    y += 10;
+                    doc.setDrawColor(config.colorPrimario[0], config.colorPrimario[1], config.colorPrimario[2]);
+                    doc.setLineWidth(0.8); doc.line(margen, y, anchoPag - margen, y);
+                    y += 8;
+                    doc.setFontSize(11); doc.setFont('helvetica', 'bold');
+                    doc.setTextColor(config.colorPrimario[0], config.colorPrimario[1], config.colorPrimario[2]);
+                    doc.text('Instrucciones:', margen, y); y += 6;
+                    doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40); doc.setFontSize(10);
+                    const instr = doc.splitTextToSize(hoja.instrucciones, anchoPag - margen * 2);
+                    doc.text(instr, margen, y); y += instr.length * 5 + 8;
+                    dibujarPorTipo(doc, hoja, margen, y, anchoPag, config);
+                    dibujarPiePagina(doc, config, anchoPag, altoPag, i + 1);
+                }
+                doc.save(config.nombreArchivo + '_COMPLETO.pdf');
+                loading.classList.remove('activo');
+            } catch (error) { console.error(error); alert('Error al generar PDF.'); loading.classList.remove('activo'); }
+        }
+
+        function dibujarPorTipo(doc, hoja, margen, y, anchoPag, config) {
+            switch (hoja.tipo) {
+                case 'sopa': dibujarSopaLetras(doc, hoja.contenido, margen, y, anchoPag, config); break;
+                case 'completar': dibujarCompletar(doc, hoja.contenido, margen, y, anchoPag, config); break;
+                case 'relacionar': dibujarRelacionar(doc, hoja.contenido, margen, y, anchoPag, config); break;
+                case 'verdadero_falso': dibujarVerdaderoFalso(doc, hoja.contenido, margen, y, anchoPag, config); break;
+                case 'crucigrama': dibujarCrucigrama(doc, hoja.contenido, margen, y, anchoPag, config); break;
+                case 'nombre': dibujarNombre(doc, hoja.contenido, margen, y, anchoPag, config); break;
+                case 'preguntas': dibujarPreguntas(doc, hoja.contenido, margen, y, anchoPag, config); break;
+                case 'clasificar': dibujarClasificar(doc, hoja.contenido, margen, y, anchoPag, config); break;
+                case 'escribir': dibujarEscribir(doc, hoja.contenido, margen, y, anchoPag, config); break;
+                case 'autoevaluacion': dibujarAutoevaluacion(doc, hoja.contenido, margen, y, anchoPag, config); break;
+            }
+        }
+
+        function dibujarPortada(doc, config, anchoPag, altoPag) {
+            const [r, g, b] = config.colorPrimario;
+            const [r2, g2, b2] = config.colorSecundario;
+            doc.setFillColor(250, 248, 245); doc.rect(0, 0, anchoPag, altoPag, 'F');
+            doc.setFillColor(r2, g2, b2, 0.3); doc.circle(30, 30, 20, 'F'); doc.circle(anchoPag - 25, altoPag - 25, 25, 'F');
+            doc.setFillColor(255, 255, 255); doc.roundedRect(15, 60, anchoPag - 30, altoPag - 140, 8, 8, 'F');
+            doc.setDrawColor(r, g, b); doc.setLineWidth(2); doc.roundedRect(15, 60, anchoPag - 30, altoPag - 140, 8, 8, 'S');
+            doc.setFontSize(60); doc.text('📚', anchoPag / 2, 110, { align: 'center' });
+            doc.setFontSize(24); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+            const tit = doc.splitTextToSize(config.titulo, anchoPag - 50);
+            doc.text(tit, anchoPag / 2, 145, { align: 'center' });
+            doc.setFontSize(14); doc.setFont('helvetica', 'normal'); doc.setTextColor(80, 80, 80);
+            doc.text(config.subtitulo, anchoPag / 2, 170, { align: 'center' });
+            doc.setFillColor(250, 245, 235); doc.roundedRect(35, 190, anchoPag - 70, 50, 6, 6, 'F');
+            doc.setFontSize(12); doc.setTextColor(60, 60, 60); doc.setFont('helvetica', 'bold');
+            doc.text('CONTENIDO:', anchoPag / 2, 205, { align: 'center' });
+            doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
+            doc.text('10 Hojas de trabajo imprimibles', anchoPag / 2, 215, { align: 'center' });
+            doc.text('Sopa, completar, relacionar, crucigrama,', anchoPag / 2, 222, { align: 'center' });
+            doc.text('preguntas, escribir el nombre y mas', anchoPag / 2, 229, { align: 'center' });
+            doc.setFontSize(14); doc.setFont('helvetica', 'bold'); doc.setTextColor(r2, g2, b2);
+            doc.text('Materia: ' + config.materia, anchoPag / 2, 260, { align: 'center' });
+            doc.setFontSize(10); doc.setFont('helvetica', 'italic'); doc.setTextColor(100, 100, 100);
+            doc.text('Material educativo - Formato Carta Vertical', anchoPag / 2, altoPag - 15, { align: 'center' });
+        }
+
+        function dibujarEncabezado(doc, config, titulo, anchoPag, numHoja) {
+            const [r, g, b] = config.colorPrimario;
+            doc.setFillColor(r, g, b); doc.rect(0, 0, anchoPag, 20, 'F');
+            doc.setFontSize(9); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
+            doc.text(config.titulo, 15, 8);
+            doc.text('Hoja ' + numHoja + ' de 10', anchoPag - 15, 8, { align: 'right' });
+            doc.text(config.subtitulo, 15, 15);
+            doc.setFontSize(15); doc.setTextColor(r, g, b);
+            doc.text(titulo, anchoPag / 2, 33, { align: 'center' });
+        }
+
+        function dibujarPiePagina(doc, config, anchoPag, altoPag, numHoja) {
+            const [r, g, b] = config.colorPrimario;
+            doc.setDrawColor(r, g, b); doc.setLineWidth(0.5);
+            doc.line(15, altoPag - 15, anchoPag - 15, altoPag - 15);
+            doc.setFontSize(8); doc.setFont('helvetica', 'italic'); doc.setTextColor(120, 120, 120);
+            doc.text('Material educativo - Guatemala', 15, altoPag - 10);
+            doc.text('Pagina ' + numHoja + ' de 10', anchoPag - 15, altoPag - 10, { align: 'right' });
+        }
+
+        function dibujarSopaLetras(doc, contenido, margenX, margenY, anchoPag, config) {
+            const [r, g, b] = config.colorPrimario;
+            const tamano = contenido.tamano, celdasTam = 8;
+            const gridAncho = tamano * celdasTam;
+            const startX = (anchoPag - gridAncho) / 2, startY = margenY + 5;
+            const grid = Array(tamano).fill(null).map(() => Array(tamano).fill(''));
+            const dirs = [{ dx: 1, dy: 0 }, { dx: 0, dy: 1 }, { dx: 1, dy: 1 }, { dx: -1, dy: 1 }];
+            contenido.palabras.forEach(palabra => {
+                let ok = false, int = 0;
+                while (!ok && int < 150) {
+                    const d = dirs[Math.floor(Math.random() * dirs.length)];
+                    const f = Math.floor(Math.random() * tamano);
+                    const c = Math.floor(Math.random() * tamano);
+                    let puede = true;
+                    for (let i = 0; i < palabra.length; i++) {
+                        const ff = f + i * d.dy, cc = c + i * d.dx;
+                        if (ff < 0 || ff >= tamano || cc < 0 || cc >= tamano) { puede = false; break; }
+                        if (grid[ff][cc] !== '' && grid[ff][cc] !== palabra[i]) { puede = false; break; }
+                    }
+                    if (puede) { for (let i = 0; i < palabra.length; i++) grid[f + i * d.dy][c + i * d.dx] = palabra[i]; ok = true; }
+                    int++;
+                }
+            });
+            const letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            for (let f = 0; f < tamano; f++) for (let c = 0; c < tamano; c++) if (grid[f][c] === '') grid[f][c] = letras[Math.floor(Math.random() * letras.length)];
+            doc.setFontSize(10); doc.setFont('helvetica', 'bold');
+            for (let f = 0; f < tamano; f++) for (let c = 0; c < tamano; c++) {
+                const x = startX + c * celdasTam, y = startY + f * celdasTam;
+                doc.setDrawColor(200, 200, 200); doc.setLineWidth(0.3); doc.rect(x, y, celdasTam, celdasTam);
+                doc.setTextColor(40, 40, 40); doc.text(grid[f][c], x + celdasTam / 2, y + celdasTam / 2 + 1, { align: 'center' });
+            }
+            const listaY = startY + gridAncho + 12;
+            doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+            doc.text('Palabras a buscar:', margenX, listaY);
+            doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+            let x = margenX, y = listaY + 7;
+            contenido.palabras.forEach(p => { if (x > anchoPag - margenX - 35) { x = margenX; y += 6; } doc.text('[ ] ' + p, x, y); x += 35; });
+        }
+
+        function dibujarCompletar(doc, contenido, margenX, margenY, anchoPag, config) {
+            const [r, g, b] = config.colorPrimario;
+            doc.setFillColor(255, 245, 200); doc.roundedRect(margenX, margenY, anchoPag - margenX * 2, 20, 4, 4, 'F');
+            doc.setDrawColor(200, 180, 100); doc.setLineWidth(0.8); doc.roundedRect(margenX, margenY, anchoPag - margenX * 2, 20, 4, 4, 'S');
+            doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+            doc.text('Banco de palabras:', margenX + 5, margenY + 7);
+            doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+            let xB = margenX + 5, yB = margenY + 14;
+            contenido.banco.forEach(p => {
+                doc.setFillColor(255, 255, 255); doc.roundedRect(xB, yB - 4, doc.getTextWidth(p) + 6, 6, 2, 2, 'F');
+                doc.setDrawColor(150, 150, 150); doc.roundedRect(xB, yB - 4, doc.getTextWidth(p) + 6, 6, 2, 2, 'S');
+                doc.text(p, xB + 3, yB); xB += doc.getTextWidth(p) + 12;
+            });
+            let y = margenY + 35;
+            doc.setFontSize(11); doc.setTextColor(40, 40, 40);
+            contenido.oraciones.forEach((o, i) => {
+                doc.setFont('helvetica', 'bold'); doc.text((i + 1) + '.', margenX, y);
+                doc.setFont('helvetica', 'normal');
+                const lineas = doc.splitTextToSize(o, anchoPag - margenX * 2 - 10);
+                doc.text(lineas, margenX + 8, y); y += lineas.length * 6 + 8;
+            });
+        }
+
+        function dibujarRelacionar(doc, contenido, margenX, margenY, anchoPag, config) {
+            const [r, g, b] = config.colorPrimario;
+            const yInicio = margenY + 8, esp = 18;
+            doc.setFontSize(11); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+            doc.text('COLUMNA A', margenX + 30, yInicio, { align: 'center' });
+            doc.text('COLUMNA B', anchoPag - margenX - 60, yInicio, { align: 'center' });
+            doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+            contenido.columnaA.forEach((item, i) => {
+                const y = yInicio + 12 + i * esp;
+                doc.setFillColor(240, 249, 255); doc.roundedRect(margenX, y - 5, 100, 12, 3, 3, 'F');
+                doc.setDrawColor(r, g, b); doc.setLineWidth(0.5); doc.roundedRect(margenX, y - 5, 100, 12, 3, 3, 'S');
+                doc.text((i + 1) + '. ' + item, margenX + 5, y + 2);
+            });
+            const colB = [...contenido.columnaB].sort(() => Math.random() - 0.5);
+            colB.forEach((item, i) => {
+                const y = yInicio + 12 + i * esp;
+                const xB = anchoPag - margenX - 100;
+                doc.setFillColor(255, 245, 240); doc.roundedRect(xB, y - 5, 100, 12, 3, 3, 'F');
+                doc.setDrawColor(200, 100, 100); doc.roundedRect(xB, y - 5, 100, 12, 3, 3, 'S');
+                doc.text(String.fromCharCode(65 + i) + '. ' + item, xB + 5, y + 2);
+            });
+        }
+
+        function dibujarVerdaderoFalso(doc, contenido, margenX, margenY, anchoPag, config) {
+            const [r, g, b] = config.colorPrimario;
+            doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+            doc.text('Escribe V (Verdadero) o F (Falso):', margenX, margenY);
+            let y = margenY + 12;
+            doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+            contenido.items.forEach((item, i) => {
+                const lineas = doc.splitTextToSize(item, anchoPag - margenX * 2 - 15);
+                doc.setFont('helvetica', 'bold'); doc.text((i + 1) + '.', margenX, y);
+                doc.setFont('helvetica', 'normal'); doc.text(lineas, margenX + 8, y);
+                y += lineas.length * 6 + 6;
+            });
+        }
+
+        function dibujarCrucigrama(doc, contenido, margenX, margenY, anchoPag, config) {
+            const [r, g, b] = config.colorPrimario;
+            doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+            doc.text('PISTAS:', margenX, margenY);
+            let y = margenY + 10;
+            doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+            contenido.palabras.forEach((item, i) => {
+                doc.setFont('helvetica', 'bold'); doc.text((i + 1) + '.', margenX, y);
+                doc.setFont('helvetica', 'normal');
+                doc.text(item.pista + ' (' + item.palabra.length + ' letras)', margenX + 8, y);
+                const xC = anchoPag - margenX - (item.palabra.length * 8);
+                for (let c = 0; c < item.palabra.length; c++) {
+                    doc.setDrawColor(150, 150, 150); doc.setLineWidth(0.4); doc.rect(xC + c * 8, y - 5, 7, 7);
+                }
+                y += 12;
+            });
+        }
+
+        function dibujarNombre(doc, contenido, margenX, margenY, anchoPag, config) {
+            const [r, g, b] = config.colorPrimario;
+            let y = margenY + 5;
+            contenido.items.forEach((item, i) => {
+                doc.setFillColor(254, 243, 199);
+                doc.roundedRect(margenX, y - 3, anchoPag - margenX * 2, 22, 4, 4, 'F');
+                doc.setDrawColor(245, 158, 11);
+                doc.setLineWidth(0.6);
+                doc.roundedRect(margenX, y - 3, anchoPag - margenX * 2, 22, 4, 4, 'S');
+                doc.setFillColor(r, g, b);
+                doc.circle(margenX + 8, y + 8, 4, 'F');
+                doc.setFontSize(9); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
+                doc.text(String(i + 1), margenX + 8, y + 10, { align: 'center' });
+                doc.setFontSize(20);
+                doc.text(item.icono, margenX + 22, y + 12);
+                doc.setFontSize(11); doc.setFont('helvetica', 'normal'); doc.setTextColor(120, 53, 15);
+                const desc = doc.splitTextToSize(item.pista, 90);
+                doc.text(desc, margenX + 35, y + 8);
+                doc.setDrawColor(120, 53, 15); doc.setLineWidth(0.5);
+                doc.line(anchoPag - margenX - 60, y + 15, anchoPag - margenX - 5, y + 15);
+                doc.setFontSize(8); doc.setFont('helvetica', 'italic'); doc.setTextColor(150, 100, 50);
+                doc.text('Respuesta:', anchoPag - margenX - 60, y + 12);
+                y += 30;
+            });
+        }
+
+        function dibujarPreguntas(doc, contenido, margenX, margenY, anchoPag, config) {
+            const [r, g, b] = config.colorPrimario;
+            let y = margenY + 5;
+            contenido.preguntas.forEach((pregunta, i) => {
+                doc.setFillColor(r, g, b); doc.circle(margenX + 4, y - 2, 4, 'F');
+                doc.setFontSize(9); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
+                doc.text(String(i + 1), margenX + 4, y, { align: 'center' });
+                doc.setFontSize(11); doc.setTextColor(40, 40, 40);
+                const lineas = doc.splitTextToSize(pregunta, anchoPag - margenX * 2 - 15);
+                doc.text(lineas, margenX + 12, y); y += lineas.length * 6 + 6;
+                doc.setDrawColor(200, 200, 200); doc.setLineWidth(0.4);
+                for (let l = 0; l < 3; l++) { doc.line(margenX + 12, y, anchoPag - margenX, y); y += 6; }
+                y += 6;
+            });
+        }
+
+        function dibujarClasificar(doc, contenido, margenX, margenY, anchoPag, config) {
+            const [r, g, b] = config.colorPrimario;
+            doc.setFillColor(240, 245, 255); doc.roundedRect(margenX, margenY, anchoPag - margenX * 2, 25, 4, 4, 'F');
+            doc.setDrawColor(100, 130, 200); doc.roundedRect(margenX, margenY, anchoPag - margenX * 2, 25, 4, 4, 'S');
+            doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(r, g, b);
+            doc.text('Palabras para clasificar:', margenX + 5, margenY + 7);
+            doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+            let x = margenX + 5, y = margenY + 16;
+            contenido.palabras.forEach(p => {
+                if (x > anchoPag - margenX - 30) { x = margenX + 5; y += 7; }
+                doc.text('* ' + p, x, y); x += doc.getTextWidth(p) + 15;
+            });
+            const yTabla = margenY + 35;
+            const anchoCol = (anchoPag - margenX * 2) / contenido.categorias.length;
+            contenido.categorias.forEach((cat, i) => {
+                const xCol = margenX + i * anchoCol;
+                doc.setFillColor(r, g, b); doc.rect(xCol, yTabla, anchoCol - 3, 10, 'F');
+                doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
+                doc.text(cat, xCol + anchoCol / 2 - 1.5, yTabla + 7, { align: 'center' });
+                doc.setDrawColor(150, 150, 150); doc.setLineWidth(0.4);
+                for (let f = 0; f < 6; f++) doc.rect(xCol, yTabla + 10 + f * 10, anchoCol - 3, 10);
+            });
+        }
+
+        function dibujarEscribir(doc, contenido, margenX, margenY, anchoPag, config) {
+            const [r, g, b] = config.colorPrimario;
+            let y = margenY + 5;
+            contenido.palabras.forEach(palabra => {
+                doc.setFillColor(r, g, b); doc.roundedRect(margenX, y - 4, doc.getTextWidth(palabra) + 16, 8, 3, 3, 'F');
+                doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
+                doc.text(palabra, margenX + 8, y + 1);
+                doc.setDrawColor(180, 180, 180); doc.setLineWidth(0.4);
+                y += 12; doc.line(margenX, y, anchoPag - margenX, y); y += 10;
+            });
+        }
+
+        function dibujarAutoevaluacion(doc, contenido, margenX, margenY, anchoPag, config) {
+            const [r, g, b] = config.colorPrimario;
+            doc.setFontSize(10); doc.setFont('helvetica', 'italic'); doc.setTextColor(100, 100, 100);
+            doc.text('Marca con un check si cumpliste:', margenX, margenY);
+            let y = margenY + 12;
+            doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+            contenido.items.forEach(item => {
+                doc.setDrawColor(r, g, b); doc.setLineWidth(0.8); doc.rect(margenX, y - 4, 6, 6);
+                const lineas = doc.splitTextToSize(item, anchoPag - margenX * 2 - 15);
+                doc.text(lineas, margenX + 10, y); y += lineas.length * 6 + 5;
+            });
+            y += 15;
+            doc.setDrawColor(100, 100, 100); doc.setLineWidth(0.5);
+            doc.line(margenX + 20, y, margenX + 90, y);
+            doc.line(anchoPag - margenX - 90, y, anchoPag - margenX - 20, y);
+            doc.setFontSize(9);
+            doc.text('Firma del estudiante', margenX + 55, y + 5, { align: 'center' });
+            doc.text('Firma del maestro/a', anchoPag - margenX - 55, y + 5, { align: 'center' });
+        }
+    </script>
+</body>
+</html>
